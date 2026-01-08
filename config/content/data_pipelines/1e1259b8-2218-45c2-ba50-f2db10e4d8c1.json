@@ -1,0 +1,75 @@
+{
+    "_links": {
+        "self": {
+            "href": "https:\/\/unihelp.ddev.site\/fi\/admin\/content\/datasets\/manage\/8?_format=hal_json"
+        },
+        "type": {
+            "href": "https:\/\/unihelp.ddev.site\/rest\/type\/data_pipelines\/json_api:uri"
+        }
+    },
+    "id": [
+        {
+            "value": 8
+        }
+    ],
+    "uuid": [
+        {
+            "value": "1e1259b8-2218-45c2-ba50-f2db10e4d8c1"
+        }
+    ],
+    "source": [
+        {
+            "value": "json_api:uri"
+        }
+    ],
+    "name": [
+        {
+            "value": "Studies Helsinki Articles Dataset (EN)"
+        }
+    ],
+    "machine_name": [
+        {
+            "value": "studies_helsinki_articles_dataset_en"
+        }
+    ],
+    "pipeline": [
+        {
+            "value": "studies_helsinki_articles_pipeline_en"
+        }
+    ],
+    "published": [
+        {
+            "value": true
+        }
+    ],
+    "status": [
+        {
+            "value": "initial"
+        }
+    ],
+    "destinations": [
+        {
+            "target_id": "elasticsearch"
+        }
+    ],
+    "batch_size": [
+        {
+            "value": 10
+        }
+    ],
+    "invalid_values": [
+        {
+            "value": "retain"
+        }
+    ],
+    "json_api_uri": [
+        {
+            "uri": "https:\/\/gw.api.helsinki.fi\/guide-cms-api\/en\/node\/article?fields[node--article]=title,path,changed,body,status,langcode,field_article_paragraph,field_article_domain&include=field_article_paragraph,field_article_domain,field_article_paragraph.field_paragraph_degree_programme,field_article_paragraph.field_paragraph_faculty&sort=-changed&jsonapi_include=1",
+            "title": "",
+            "options": []
+        }
+    ],
+    "_dcd_metadata": {
+        "export_timestamp": 1763673642
+    }
+}

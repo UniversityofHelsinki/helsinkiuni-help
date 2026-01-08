@@ -1,0 +1,40 @@
+uuid: c9b90f7f-7dcd-498a-a469-9dfbd2e6fb82
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_paragraphs
+    - paragraphs.paragraphs_type.card
+    - paragraphs.paragraphs_type.cards
+  module:
+    - entity_reference_revisions
+id: paragraph.cards.field_paragraphs
+field_name: field_paragraphs
+entity_type: paragraph
+bundle: cards
+label: Paragraphs
+description: 'Use the Card paragraph to display a group of card items'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:paragraph'
+  handler_settings:
+    target_bundles:
+      card: card
+    negate: 0
+    target_bundles_drag_drop:
+      card:
+        weight: 5
+        enabled: true
+      cards:
+        weight: 7
+        enabled: false
+      link_list:
+        weight: 7
+        enabled: false
+      social_link:
+        weight: 8
+        enabled: false
+field_type: entity_reference_revisions

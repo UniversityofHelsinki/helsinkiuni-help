@@ -1,0 +1,14 @@
+uuid: c7eb4f35-f537-496f-a654-eaa7640d2011
+langcode: en
+status: true
+dependencies:
+  config:
+    - key.key.efecte_api_key_test
+    - webform.webform.feedback
+id: efecte_feedback_api_key_test
+label: 'Efecte feedback API key TEST'
+config_type: webform
+config_prefix: webform.webform
+config_name: feedback
+config_item: handlers.efecte_test.settings.efecte_api_key
+key_id: efecte_api_key_test

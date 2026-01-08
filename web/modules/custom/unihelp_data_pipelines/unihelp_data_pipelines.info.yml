@@ -1,0 +1,9 @@
+name: 'Unihelp Data Pipelines'
+type: module
+description: 'Provides configuration and services related to data pipeline functionality'
+package: Unihelp
+core_version_requirement: ^10 || ^11
+dependencies:
+  - data_pipelines:data_pipelines
+  - data_pipelines_elasticsearch:data_pipelines_elasticsearch
+  - ai_provider_azure:ai_provider_azure

@@ -1,0 +1,12 @@
+@use 'text/body' as body;
+
+.main {
+  display: flex;
+  margin: var(--ds-spacing-large) auto;
+  padding: 0;
+  width: 100%;
+
+  p {
+    @include body.body-text(large);
+  }
+}

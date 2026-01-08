@@ -1,0 +1,11 @@
+uuid: 816da753-bffa-4db2-85f5-5164ab5d10e3
+langcode: en
+status: true
+dependencies:
+  module:
+    - paragraphs
+id: paragraph.footer
+label: Footer
+description: 'View mode for elements in footer section.'
+targetEntityType: paragraph
+cache: true

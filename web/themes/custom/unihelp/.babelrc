@@ -1,0 +1,13 @@
+{
+  "presets": [
+    [
+      "@babel/preset-env",
+      {
+        "useBuiltIns": "usage",
+        "corejs": 3,
+        "targets": "defaults, IE 11, > 0.5% in CN, > 0.5% in RU, not dead"
+      }
+    ],
+    "@babel/preset-react"
+  ]
+}

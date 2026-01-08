@@ -1,0 +1,13 @@
+uuid: edb7aa05-c7d2-40df-ab40-5b8bae4058f1
+langcode: en
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: MvQPTbQx0Vxwy0ordSHyixdZmLCMpvMdLD69dlwkrKc
+id: user
+label: User
+tags:
+  canonical_url: '[user:url]'
+  description: '[site:name]'
+  robots: noindex
+  title: '[user:display-name] | [site:name]'

@@ -1,0 +1,81 @@
+{#
+/**
+ * @file
+ * Theme override for a select element.
+ *
+ * Available variables:
+ * - attributes: HTML attributes for the <select> tag.
+ * - options: The <option> element children.
+ *
+ * @see template_preprocess_select()
+ */
+#}
+
+{# <ds-select
+  id="{{ attributes.id }}"
+  ds-label="{{ element['#title'] }}"
+  ds-placeholder="{{ attributes.placeholder }}"
+  ds-variant="default"
+  ds-clearable=""
+  ds-error-text=""
+  ds-value="{{ attributes.value }}"
+  class="{{ attributes.class | join(' ') }}"
+  style="width: 100%;"
+  {% if element['#_required'] %}ds-required="true"{% endif %}
+>
+  {% for option in options %}
+    {% if option.type == 'optgroup' %}
+      <ds-optgroup ds-label="{{ option.label }}">
+        {% for sub_option in option.options %}
+          <ds-option ds-value="{{ sub_option.value }}"{% if sub_option.selected %} selected{% endif %}>{{ sub_option.label }}</ds-option>
+        {% endfor %}
+      </ds-optgroup>
+    {% elseif option.type == 'option' %}
+      <ds-option ds-value="{{ option.value }}"{% if option.selected %} selected{% endif %}>{{ option.label }}</ds-option>
+    {% endif %}
+  {% endfor %}
+</ds-select>
+
+<select
+  id="{{ attributes.id }}-native"
+  name="{{ attributes.name }}"
+  class="form-select"
+  data-drupal-selector="{{ attributes['data-drupal-selector'] }}"
+  {% if attributes['data-drupal-states'] is defined and attributes['data-drupal-states'] %}
+    data-drupal-states="{{ attributes['data-drupal-states']|raw }}"
+  {% endif %}
+>
+  <option value="">{{ element['#empty_option']|default('- Valitse -') }}</option>
+  {% for option in options %}
+    {% if option.type == 'optgroup' %}
+      <optgroup label="{{ option.label }}">
+        {% for sub_option in option.options %}
+          <option value="{{ sub_option.value }}" {{ sub_option.selected ? 'selected="selected"' }}>{{ sub_option.label }}</option>
+        {% endfor %}
+      </optgroup>
+    {% elseif option.type == 'option' %}
+      <option value="{{ option.value }}" {{ option.selected ? 'selected="selected"' }}>{{ option.label }}</option>
+    {% endif %}
+  {% endfor %}
+</select> #}
+
+<div class="form-select-wrapper">
+  <select{{ attributes.addClass('ds-custom-select') }}>
+    {% for option in options %}
+      {% if option.type == 'optgroup' %}
+        <optgroup label="{{ option.label }}">
+          {% for sub_option in option.options %}
+            <option value="{{ sub_option.value }}" {{ sub_option.selected ? ' selected="selected"' }}>{{ sub_option.label }}</option>
+          {% endfor %}
+        </optgroup>
+      {% elseif option.type == 'option' %}
+        <option value="{{ option.value }}" {{ option.selected ? ' selected="selected"' }}>{{ option.label }}</option>
+      {% endif %}
+    {% endfor %}
+  </select>
+  <ds-icon ds-name="keyboard_arrow_down"></ds-icon>
+</div>
+<div class="form-error-message">
+  <ds-icon ds-name="warning_fill" ds-color="--ds-palette-red-70"></ds-icon>
+  <span class="form-error-message-text"></span>
+</div>

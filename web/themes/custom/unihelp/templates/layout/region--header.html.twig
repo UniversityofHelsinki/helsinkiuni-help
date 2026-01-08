@@ -1,0 +1,9 @@
+{% if content %}
+	<nav{{attributes.addClass('region--'~region)}} aria-label="{{ 'Main navigation'|t }}">
+		{{ elements.unihelp_site_branding }}
+		<div class="{{ 'region--'~region ~'__navigation' }}">
+			{{ elements.unihelp_main_menu }}
+			{{ elements.unihelp_language_switcher }}
+		</div>
+	</nav>
+{% endif %}

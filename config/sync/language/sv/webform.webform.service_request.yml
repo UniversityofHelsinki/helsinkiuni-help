@@ -1,0 +1,91 @@
+title: 'HelsinkiUni Help serviceförfrågan'
+elements: |
+  has_user_account:
+    '#title': 'Har du Helsingfors universitets användaruppgifter?'
+  user_account_login_text:
+    '#markup': '<h2>Lämna en servicebegäran i serviceportalen</h2><p>För att lämna en servicebegäran måste du logga in med dina universitetsuppgifter.</p><p><a href="https://help.helsinki.fi/ess/home/panel:categorization/1113928387/1113927439" target="_blank">Lämna en servicebegäran</a></p>'
+  request_form:
+    '#title': Servicebegäranformulär
+    '#description': '<p>Om du inte har Helsingfors universitets användaruppgifter kan du lämna en servicebegäran med formuläret nedan.</p>'
+  role:
+    '#title': 'Jag är...'
+    '#options':
+      applicant_applied: 'Sökande: Jag har skickat in en ansökan'
+      applicant_not_applied: 'Sökande: Jag planerar att ansöka till Helsingfors universitet'
+      student_open_university: 'Studerande vid öppna universitetet'
+      other: Annat
+  contact:
+    '#title': Kontaktuppgifter
+  first_name:
+    '#title': Förnamn
+  last_name:
+    '#title': Efternamn
+  email:
+    '#title': E-postadress
+    '#help': '<p>Ange den e-postadress där du vill få ett svar.</p>'
+  request_details:
+    '#title': 'Begärans detaljer'
+  programme_applicant_applied:
+    '#title': 'Vilket program har du sökt till?'
+  programme_applicant_not_applied:
+    '#title': 'Vilket program planerar du att söka till?'
+  subject_applicant_applied:
+    '#title': 'Vad gäller din fråga?'
+    '#options':
+      application_form: Ansökningsblankett
+      language_skills: Språkkunskaper
+      attachments: Bilagor
+      results: 'Publicering av resultat/att ta emot studieplats'
+      exam: Inträdesprov
+      exam_individual: 'Inträdesprov: individuella arrangemang'
+      other: 'Något annat'
+  subject_applicant_not_applied:
+    '#title': 'Vad gäller din fråga?'
+    '#options':
+      application_form: Ansökningsblankett
+      language_skills: Språkkunskaper
+      attachments: Bilagor
+      application_criteria: Behörighet
+      exam: Inträdesprov
+      exam_individual: 'Inträdesprov: individuella arrangemang'
+      additional_competence: 'Att skaffa behörighet och avlägga tilläggsexamina'
+      other: 'Något annat'
+  subject_student_open_university:
+    '#title': 'Vad gäller din fråga?'
+    '#options':
+      question: 'Frågor om studier'
+      registration: Registrering
+      certificate: Intyg
+      other: 'Annat ärende'
+  information_international_bachelor_language_skills:
+    '#message_message': '<p>Har du läst anvisningarna om internationell antagning? <a href="https://www.helsinki.fi/en/admissions-and-education/apply-bachelors-and-masters-programmes/apply-bachelors-programmes/proving-your-english-language-skills" target="_blank">Gå till anvisningarna →</a></p>'
+  information_international_bachelor_attachments:
+    '#message_message': '<p>Har du läst anvisningarna om internationell antagning? <a href="https://www.helsinki.fi/en/admissions-and-education/apply-bachelors-and-masters-programmes/apply-bachelors-programme-science/required-application-enclosures" target="_blank">Gå till anvisningarna →</a></p>'
+  information_international_bachelor_results:
+    '#message_message': '<p>Har du läst anvisningarna om internationell antagning? <a href="https://www.helsinki.fi/en/admissions-and-education/apply-bachelors-and-masters-programmes/apply-bachelors-programmes/guide-accepted-and-rejected-applicants" target="_blank">Gå till anvisningarna →</a></p>'
+  information_international_master_language_skills:
+    '#message_message': '<p>Har du läst anvisningarna om internationell antagning? <a href="https://www.helsinki.fi/sv/utbildning-och-undervisning/sok-till-kandidat-och-magisterprogram/sok-till-internationella-magisterprogram/hur-man-visar-sina-kunskaper-i-det-svenska-spraket" target="_blank">Gå till anvisningarna →</a></p>'
+  information_international_master_attachments:
+    '#message_message': '<p>Har du läst anvisningarna om internationell antagning? <a href="https://www.helsinki.fi/sv/utbildning-och-undervisning/sok-till-kandidat-och-magisterprogram/sok-till-internationella-magisterprogram/ansokningsbilagor-i-antagningen" target="_blank">Gå till anvisningarna →</a></p>'
+  information_international_master_results:
+    '#message_message': '<p>Har du läst anvisningarna om internationell antagning? <a href="https://www.helsinki.fi/sv/utbildning-och-undervisning/sok-till-kandidat-och-magisterprogram/sok-till-internationella-magisterprogram/anvisningar-till-sokande-som-antagits-och-sokande-som-inte-antagits" target="_blank">Gå till anvisningarna →</a></p>'
+  message:
+    '#title': 'Skriv ditt meddelande här'
+    '#help': '<div class="webform-element-description" id="edit-message--description">Obs! Skriv inte personuppgifter (t.ex. personbeteckning eller annan konfidentiell information).</div>'
+  contacted_before:
+    '#title': 'Har du kontaktat oss tidigare?'
+    '#help': '<p>Ange också om du kontaktade oss per telefon, chatt eller e-post.</p>'
+  attachments:
+    '#title': Bilagor
+  attachment_files:
+    '#title': Bilagefiler
+  privacy_policy_agree:
+    '#title': 'Jag godkänner behandlingen av mina uppgifter enligt dataskyddsbeskrivningen'
+    '#description': '<p><a href="https://www.helsinki.fi/sv/om-oss/behandling-av-uppgifter-vid-universitetet/dataskydd" target="_blank">Dataskyddsbeskrivning</a></p>'
+  actions:
+    '#title': 'Skicka meddelande'
+    '#submit__label': 'Skicka meddelande'
+settings:
+  confirmation_title: 'Servicebegäran har skickats!'
+  confirmation_message: '<p>Servicebegäran har skickats!</p><p>Du får en bekräftelse på mottagandet av din servicebegäran till den e-postadress du angav. Vi svarar på ditt meddelande så snart som möjligt.</p>'
+  form_exception_message: '<p>Detta formulär är för närvarande inte tillgängligt. Försök igen senare.</p>'

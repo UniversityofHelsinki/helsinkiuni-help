@@ -1,0 +1,75 @@
+{
+    "_links": {
+        "self": {
+            "href": "https:\/\/unihelp.ddev.site\/fi\/admin\/content\/datasets\/manage\/10?_format=hal_json"
+        },
+        "type": {
+            "href": "https:\/\/unihelp.ddev.site\/rest\/type\/data_pipelines\/xml:uri"
+        }
+    },
+    "id": [
+        {
+            "value": 10
+        }
+    ],
+    "uuid": [
+        {
+            "value": "3fc723eb-08f0-4c17-8b7b-b79a6d219385"
+        }
+    ],
+    "source": [
+        {
+            "value": "xml:uri"
+        }
+    ],
+    "name": [
+        {
+            "value": "Flamma Dataset (fi)"
+        }
+    ],
+    "machine_name": [
+        {
+            "value": "flamma_dataset_fi"
+        }
+    ],
+    "pipeline": [
+        {
+            "value": "flamma_pipeline_fi"
+        }
+    ],
+    "published": [
+        {
+            "value": true
+        }
+    ],
+    "status": [
+        {
+            "value": "initial"
+        }
+    ],
+    "destinations": [
+        {
+            "target_id": "elasticsearch"
+        }
+    ],
+    "batch_size": [
+        {
+            "value": 10
+        }
+    ],
+    "invalid_values": [
+        {
+            "value": "retain"
+        }
+    ],
+    "xml_uri": [
+        {
+            "uri": "https:\/\/flamma.helsinki.fi\/o\/rest\/v1\/sitemap\/fi",
+            "title": "",
+            "options": []
+        }
+    ],
+    "_dcd_metadata": {
+        "export_timestamp": 1763673642
+    }
+}

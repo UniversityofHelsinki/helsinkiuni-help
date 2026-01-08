@@ -1,0 +1,45 @@
+uuid: d5fb2bbd-2947-4dfd-bc2a-cebc15deadfe
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_content_elements
+    - node.type.landing_page
+    - paragraphs.paragraphs_type.cards
+    - paragraphs.paragraphs_type.unitube_link
+  module:
+    - entity_reference_revisions
+id: node.landing_page.field_content_elements
+field_name: field_content_elements
+entity_type: node
+bundle: landing_page
+label: 'Content elements'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:paragraph'
+  handler_settings:
+    target_bundles:
+      cards: cards
+      unitube_link: unitube_link
+    negate: 0
+    target_bundles_drag_drop:
+      card:
+        weight: 5
+        enabled: false
+      cards:
+        weight: 7
+        enabled: true
+      link_list:
+        weight: 7
+        enabled: false
+      social_link:
+        weight: 8
+        enabled: false
+      unitube_link:
+        weight: 10
+        enabled: true
+field_type: entity_reference_revisions

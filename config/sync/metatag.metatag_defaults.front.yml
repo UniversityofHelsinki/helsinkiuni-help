@@ -1,0 +1,13 @@
+uuid: 875cf042-1cc7-409a-9369-fd70f11a73d5
+langcode: en
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: 1noCXlegCr5HFehQRF1ViXy1jhU1jZ_sNN99a8Sj5jo
+id: front
+label: 'Front page'
+tags:
+  canonical_url: '[site:url]'
+  description: 'HelsinkiUni Help is a new multi-channel service mode employed by University Services at the university of Helsinki.'
+  shortlink: '[site:url]'
+  title: 'HelsinkiUni Help'

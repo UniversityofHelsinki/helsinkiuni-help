@@ -1,0 +1,38 @@
+@use '../mixins/mixins' as mx;
+
+.system-tabs {
+  ul {
+    @include mx.listReset;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    border-bottom: var(--ds-borderWidth-thin) solid var(--ds-palette-black-10);
+
+    li {
+      margin: 0;
+      padding: 0;
+
+      a {
+        display: inline-block;
+        padding: var(--ds-spacing-xSmall) 1.25rem;
+        color: var(--ds-textColor-link);
+        font-weight: 600;
+        border-bottom: var(--ds-borderWidth-thin) solid transparent;
+        text-decoration: none;
+        transition: all 0.2s ease-in-out;
+
+        &.is-active {
+          color: var(--ds-textColor-link);
+          border-color: var(--ds-textColor-link);
+        }
+
+        &:hover,
+        &:focus {
+          background-color: var(--ds-palette-white);
+          color: var(--ds-textColor-link-hover);
+          border-color: var(--ds-textColor-link-hover);
+        }
+      }
+    }
+  }
+}

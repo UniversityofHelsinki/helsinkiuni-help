@@ -1,0 +1,14 @@
+uuid: acd603b3-b30f-440b-890a-d3f06e542df5
+langcode: en
+status: true
+dependencies:
+  config:
+    - key.key.usercentrics_settings_id
+    - usercentrics.settings
+id: usercentrics_settings_id
+label: 'Usercentrics Settings ID'
+config_type: system.simple
+config_prefix: ''
+config_name: usercentrics.settings
+config_item: settings_id
+key_id: usercentrics_settings_id

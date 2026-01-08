@@ -1,0 +1,144 @@
+<?php
+
+/**
+ * @file
+ * Functions to support theming.
+ */
+
+require_once 'functions/block.inc';
+require_once 'functions/paragraph.inc';
+require_once 'functions/field.inc';
+require_once 'functions/form.inc';
+
+/**
+ * Load the Webpack asset manifest for hashed filenames.
+ *
+ * Returns an empty array if the manifest is missing or invalid, so the
+ * library overrides can safely fall back to the original filenames.
+ */
+function unihelp_get_asset_manifest(): array {
+  static $manifest = NULL;
+
+  if ($manifest !== NULL) {
+    return $manifest;
+  }
+
+  $manifest_path = __DIR__ . '/dist/asset-manifest.json';
+
+  if (!file_exists($manifest_path)) {
+    $manifest = [];
+    return $manifest;
+  }
+
+  $manifest_json = file_get_contents($manifest_path);
+  $decoded = json_decode($manifest_json, TRUE);
+
+  if (!is_array($decoded)) {
+    $manifest = [];
+    return $manifest;
+  }
+
+  $manifest = $decoded;
+  return $manifest;
+}
+
+/**
+ * Get the first asset of a given type from the manifest.
+ *
+ * The manifest groups assets per entry (main, bundle, search, styles).
+ * We only need the first item for each type because Webpack is set up
+ * to emit a single JS and CSS per entry in this theme.
+ */
+function unihelp_manifest_first(array $manifest, string $entry, string $type): ?string {
+  if (!isset($manifest[$entry][$type][0])) {
+    return NULL;
+  }
+
+  $relative_path = ltrim($manifest[$entry][$type][0], '/');
+  return 'dist/' . $relative_path;
+}
+
+/**
+ * Override library asset paths to use hashed bundles from the manifest.
+ *
+ * Behavior:
+ * - If a hashed asset is present, we swap just that entry to the hashed path.
+ * - If the manifest is missing/empty, we leave the original library assets
+ *   untouched so contrib modules (e.g. usercentrics) stay compatible.
+ * - Attributes ensure Drupal still treats these as files while setting
+ *   type="module" and defer where needed.
+ */
+function unihelp_library_info_alter(array &$libraries, $extension): void {
+  if ($extension !== 'unihelp') {
+    return;
+  }
+
+  $manifest = unihelp_get_asset_manifest();
+
+  $main_js = unihelp_manifest_first($manifest, 'main', 'js');
+  $styles_css = unihelp_manifest_first($manifest, 'styles', 'css');
+  $bundle_js = unihelp_manifest_first($manifest, 'bundle', 'js');
+  $search_js = unihelp_manifest_first($manifest, 'search', 'js');
+
+  if (isset($libraries['global-styling'])) {
+    $original_js = $libraries['global-styling']['js'] ?? [];
+    $original_css_theme = $libraries['global-styling']['css']['theme'] ?? [];
+    $fonts_entry = $original_css_theme['fonts/fonts.css'] ?? [];
+
+    if ($main_js) {
+      $original_js = [
+        $main_js => [
+          'type' => 'file',
+          'attributes' => [
+            'type' => 'module',
+            'defer' => TRUE,
+          ],
+          'minified' => TRUE,
+        ],
+      ];
+    }
+
+    if ($styles_css) {
+      $original_css_theme = [
+        $styles_css => ['minified' => TRUE],
+      ];
+      if (!empty($fonts_entry)) {
+        $original_css_theme['fonts/fonts.css'] = $fonts_entry;
+      }
+    }
+
+    $libraries['global-styling']['js'] = $original_js;
+    $libraries['global-styling']['css']['theme'] = $original_css_theme;
+  }
+
+  if (isset($libraries['ds-components'])) {
+    $component_css = $libraries['ds-components']['css']['theme'] ?? [];
+
+    if ($bundle_js) {
+      $libraries['ds-components']['js'] = [
+        $bundle_js => [
+          'type' => 'file',
+          'minified' => TRUE,
+          'attributes' => [
+            'type' => 'module',
+          ],
+        ],
+      ];
+    }
+
+    $libraries['ds-components']['css']['theme'] = $component_css;
+  }
+
+  if (isset($libraries['search-app']) && $search_js) {
+    $libraries['search-app']['js'] = [
+      $search_js => [
+        'type' => 'file',
+        'attributes' => [
+          'type' => 'module',
+          'defer' => TRUE,
+        ],
+        'minified' => TRUE,
+      ],
+    ];
+  }
+}

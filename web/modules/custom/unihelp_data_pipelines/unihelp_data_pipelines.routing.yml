@@ -1,0 +1,7 @@
+unihelp_data_pipelines.settings:
+  path: '/admin/config/system/settings'
+  defaults:
+    _title: 'Unihelp Data Pipelines Settings'
+    _form: 'Drupal\unihelp_data_pipelines\Form\SettingsForm'
+  requirements:
+    _permission: 'administer site configuration'

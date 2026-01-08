@@ -1,0 +1,33 @@
+$external-link: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960' width='16px' height='16px' fill='%23005a94' role='img' aria-label='open_in_new'%3E%3Cpath d='M95-95v-771h364v95H189v582h582v-270h95v364H95Zm310-244-65-66 366-366H519v-95h347v347h-95v-186L405-339Z'%3E%3C/path%3E%3C/svg%3E");
+
+a {
+  color: var(--ds-textColor-link);
+  text-decoration: none;
+
+  &:hover,
+  &:focus {
+    color: var(--ds-textColor-link-hover);
+  }
+
+  &:active {
+    color: var(--ds-textColor-link-active);
+  }
+
+  &:focus-visible {
+    outline-color: var(--ds-textColor-default);
+  }
+}
+
+.link--external:not(.footer-link-list a) {
+  display: inline-flex;
+  align-items: center;
+  color: var(--ds-textColor-link);
+
+  &:after {
+    content: $external-link;
+    width: 1rem;
+    height: 1.5rem;
+    display: inline-block;
+    margin-left: 0.25rem;
+  }
+}

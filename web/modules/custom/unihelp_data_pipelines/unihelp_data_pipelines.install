@@ -1,0 +1,127 @@
+<?php
+
+/**
+ * @file
+ * The unihelp data pipelines install file.
+ */
+
+use Drupal\Core\Field\BaseFieldDefinition;
+use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\link\LinkItemInterface;
+
+/**
+ * Implements hook_install().
+ */
+function unihelp_data_pipelines_install() {
+  $entity_definition_update_manager = \Drupal::entityDefinitionUpdateManager();
+
+  $uri_field_storage_definition = BaseFieldDefinition::create('link')
+    ->setLabel(new TranslatableMarkup('Remote URL'))
+    ->setDescription(new TranslatableMarkup('The URL of the remote dataset.'))
+    ->setRequired(TRUE)
+    ->setSettings([
+      'link_type' => LinkItemInterface::LINK_EXTERNAL,
+      'title' => DRUPAL_DISABLED,
+    ])
+    ->setDisplayOptions('form', [
+      'type' => 'link_default',
+    ]);
+
+  // Install field storage for all source types.
+  $entity_definition_update_manager->installFieldStorageDefinition('json_api_uri', 'data_pipelines', 'data_pipelines', $uri_field_storage_definition);
+  $entity_definition_update_manager->installFieldStorageDefinition('xml_uri', 'data_pipelines', 'data_pipelines', $uri_field_storage_definition);
+  $entity_definition_update_manager->installFieldStorageDefinition('json_uri_timestamp_uri', 'data_pipelines', 'data_pipelines', $uri_field_storage_definition);
+  $entity_definition_update_manager->installFieldStorageDefinition('sitemap_xml_uri', 'data_pipelines', 'data_pipelines', $uri_field_storage_definition);
+}
+
+/**
+ * Implements hook_update_N().
+ *
+ * Add the storage for the remote URL field.
+ */
+function unihelp_data_pipelines_update_8001() {
+  $entity_definition_update_manager = \Drupal::entityDefinitionUpdateManager();
+
+  $uri_field_storage_definition = BaseFieldDefinition::create('link')
+    ->setLabel(new TranslatableMarkup('Remote URL'))
+    ->setDescription(new TranslatableMarkup('The URL of the remote dataset.'))
+    ->setRequired(TRUE)
+    ->setSettings([
+      'link_type' => LinkItemInterface::LINK_EXTERNAL,
+      'title' => DRUPAL_DISABLED,
+    ])
+    ->setDisplayOptions('form', [
+      'type' => 'link_default',
+    ]);
+
+  $entity_definition_update_manager->installFieldStorageDefinition('json_api_uri', 'data_pipelines', 'data_pipelines', $uri_field_storage_definition);
+}
+
+/**
+ * Implements hook_update_N().
+ *
+ * Add the storage for the remote URL field for XML resource.
+ */
+function unihelp_data_pipelines_update_8002() {
+  $entity_definition_update_manager = \Drupal::entityDefinitionUpdateManager();
+
+  $uri_field_storage_definition = BaseFieldDefinition::create('link')
+    ->setLabel(new TranslatableMarkup('Remote URL'))
+    ->setDescription(new TranslatableMarkup('The URL of the remote dataset.'))
+    ->setRequired(TRUE)
+    ->setSettings([
+      'link_type' => LinkItemInterface::LINK_EXTERNAL,
+      'title' => DRUPAL_DISABLED,
+    ])
+    ->setDisplayOptions('form', [
+      'type' => 'link_default',
+    ]);
+
+  $entity_definition_update_manager->installFieldStorageDefinition('xml_uri', 'data_pipelines', 'data_pipelines', $uri_field_storage_definition);
+}
+
+/**
+ * Implements hook_update_N().
+ *
+ * Add the storage for the remote URL field for JSON URI Timestamp resource.
+ */
+function unihelp_data_pipelines_update_8003() {
+  $entity_definition_update_manager = \Drupal::entityDefinitionUpdateManager();
+
+  $uri_field_storage_definition = BaseFieldDefinition::create('link')
+    ->setLabel(new TranslatableMarkup('Remote URL'))
+    ->setDescription(new TranslatableMarkup('The URL of the remote dataset.'))
+    ->setRequired(TRUE)
+    ->setSettings([
+      'link_type' => LinkItemInterface::LINK_EXTERNAL,
+      'title' => DRUPAL_DISABLED,
+    ])
+    ->setDisplayOptions('form', [
+      'type' => 'link_default',
+    ]);
+
+  $entity_definition_update_manager->installFieldStorageDefinition('json_uri_timestamp_uri', 'data_pipelines', 'data_pipelines', $uri_field_storage_definition);
+}
+
+/**
+ * Implements hook_update_N().
+ *
+ * Add the storage for the remote URL field for sitemap XML resource.
+ */
+function unihelp_data_pipelines_update_8004() {
+  $entity_definition_update_manager = \Drupal::entityDefinitionUpdateManager();
+
+  $uri_field_storage_definition = BaseFieldDefinition::create('link')
+    ->setLabel(new TranslatableMarkup('Remote URL'))
+    ->setDescription(new TranslatableMarkup('The URL of the remote dataset.'))
+    ->setRequired(TRUE)
+    ->setSettings([
+      'link_type' => LinkItemInterface::LINK_EXTERNAL,
+      'title' => DRUPAL_DISABLED,
+    ])
+    ->setDisplayOptions('form', [
+      'type' => 'link_default',
+    ]);
+
+  $entity_definition_update_manager->installFieldStorageDefinition('sitemap_xml_uri', 'data_pipelines', 'data_pipelines', $uri_field_storage_definition);
+}

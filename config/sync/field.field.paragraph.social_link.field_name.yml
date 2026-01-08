@@ -1,0 +1,19 @@
+uuid: 2490b714-0513-4d24-bdd8-d84f06405d32
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_name
+    - paragraphs.paragraphs_type.social_link
+id: paragraph.social_link.field_name
+field_name: field_name
+entity_type: paragraph
+bundle: social_link
+label: Name
+description: "Add name for the social media link icon. This is not visible in UI but will be used to set the icon from Design System. Available values include:\r\n<ul>\r\n<li>facebook</li>\r\n<li>instagram</li>\r\n<li>linkedin</li>\r\n<li>tiktok</li>\r\n<li>youtube</li>\r\n<li>bluesky</li>\r\n</ul>"
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

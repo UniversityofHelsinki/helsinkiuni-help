@@ -1,0 +1,28 @@
+title: 'HelsinkiUni Help -palaute'
+elements: |
+  feedback_form:
+    '#title': 'Palautelomake'
+  feedback_details:
+    '#title': 'Palautteen tiedot'
+  subject:
+    '#title': 'Mihin asiaan palautteesi liittyy?'
+    '#options':
+      search: Hakukone
+      service_request: Palvelupyyntö
+      issue: 'Muu vikatilanne'
+      other: 'Muu palaute'
+  message:
+    '#title': 'Kirjoita viestisi tähän'
+    '#help': '<p>Huom! Ethän kirjoita henkilötietoja (esim. henkilötunnusta tai muita luottamuksellisia tietoja).</p>'
+  contact:
+    '#title': Yhteystiedot
+  email:
+    '#title': Sähköpostiosoite
+    '#help': '<p>Kirjoita sähköpostiosoite, jos haluat vastauksen palautteeseesi.</p>'
+  attachments:
+    '#title': Liitteet
+  attachment_files:
+    '#title': Liitteet
+settings:
+  confirmation_message: '<p>Palaute lähetetty onnistuneesti!</p><p>Jos olet ilmoittanut sähköpostiosoitteesi, saat vahvistuksen palautteen vastaanottamisesta. Vastaamme viestiisi mahdollisimman pian.</p>'
+  form_exception_message: '<p>Tämä lomake ei ole tällä hetkellä käytettävissä. Yritä myöhemmin uudelleen.</p>'

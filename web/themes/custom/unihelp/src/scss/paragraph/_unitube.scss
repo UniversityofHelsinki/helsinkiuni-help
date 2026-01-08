@@ -1,0 +1,100 @@
+@use '@uh-design-system/component-library/dist/styles/mixins.scss' as mixins;
+
+/**
+ * Visual Layout and Element Order:
+ *
+ * The `.unitube--paragraph` component arranges its direct child elements in the following layout:
+ *
+ * 1. **Order of Elements:**
+ *    - The expected structure inside `.unitube--paragraph` is:
+ *         .unitube--image
+ *         .unitube--text-content
+ *      This means the image section is placed before the text section in the HTML source order.
+ *
+ * 2. **Mobile/Small Screens:**
+ *    - The layout is a single vertical column.
+ *    - The `.unitube--image` always appears on top, spanning the full width of the container.
+ *    - The `.unitube--text-content` appears directly below the image, also taking up the full width.
+ *    - All elements are separated by a medium vertical gap (`gap: var(--ds-spacing-medium)`).
+ *
+ * 3. **Large Screens and Up:**
+ *    - The layout switches to a horizontal row using Flexbox.
+ *    - The `.unitube--image` is displayed on the left, occupying 50% of the container’s width.
+ *    - The `.unitube--text-content` is displayed on the right, also at 50% width, creating an even two-column layout.
+ *    - Both sections are vertically stretched to align with each other, maintaining visual symmetry.
+ *    - Within `.unitube--text-content`, items (such as headings, paragraphs, or buttons) are stacked vertically, centered, and spaced apart using the design system’s gap variables.
+ *
+ * 4. **Content Inside Sections:**
+ *    - The `.unitube--image` typically contains just an `<img>` tag, ensuring the image fills the space with a fixed aspect ratio and no distortion.
+ *    - The `.unitube--text-content` can contain any combination of headings (`h2`), paragraphs (`p`), and links (`ds-link`), all center-aligned.
+ *    - Links (`ds-link`) within this area are styled for visual emphasis and remain accessible on hover.
+ *    - Headings and paragraphs have their default margins removed for a tidier stack.
+ *
+ * 5. **Flexibility:**
+ *    - If any of the main sections are omitted (for example, a missing image or text section), the component still gracefully displays the present section using the available width.
+ */
+
+.content-elements {
+  .content-element:last-child {
+    .unitube--paragraph {
+      border-top: 1px solid var(--ds-borderColor-light);
+      padding-top: var(--ds-spacing-large);
+    }
+  }
+}
+
+.unitube--paragraph {
+  margin: var(--ds-spacing-medium) auto;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  max-width: 1376px;
+  gap: var(--ds-spacing-medium);
+
+  @include mixins.dsBreakpointUpFrom('large') {
+    flex-direction: row;
+  }
+
+  ds-link {
+    background-color: black;
+    padding: var(--ds-spacing-2xSmall);
+
+    &:hover {
+      background-color: var(--ds-bgColor-black-hover);
+    }
+  }
+
+  .unitube--image {
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      aspect-ratio: 16 / 10;
+    }
+
+    @include mixins.dsBreakpointUpFrom('large') {
+      width: 50%;
+    }
+  }
+
+  .unitube--text-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    gap: var(--ds-spacing-medium);
+
+    @include mixins.dsBreakpointUpFrom('large') {
+      gap: var(--ds-spacing-large);
+      width: 50%;
+    }
+
+    h2,
+    p {
+      margin: 0;
+    }
+  }
+}

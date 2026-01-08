@@ -1,0 +1,8 @@
+settings:
+  plugins:
+    ckeditor5_codeBlock:
+      languages:
+        0:
+          label: 'Ren text'
+        5:
+          label: Skillnad

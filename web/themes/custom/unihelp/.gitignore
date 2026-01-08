@@ -1,0 +1,12 @@
+# Node and npm
+node_modules
+npm-debug.log
+
+# Distribution folder
+dist/
+
+# Other
+.DS_Store
+
+# Ignore font files as they are sourced from the component library
+fonts/**/*.ttf

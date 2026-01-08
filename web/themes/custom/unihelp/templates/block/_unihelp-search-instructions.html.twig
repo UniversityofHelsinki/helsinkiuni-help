@@ -1,0 +1,56 @@
+{# This file is not in use currently, but will be used later for a modal implementation of the search instructions. #}
+{# @todo: implement modal functionality in drupal and JS #}
+{% if body_text %}
+  <div class="search-header__instructions">
+    <ds-button
+      type="button"
+      id="help-modal-trigger"
+      class="help-modal-trigger"
+      ds-colour="black"
+      ds-variant="supplementary"
+      ds-icon="help_fill"
+      ds-size="small"
+      aria-label="{{ 'Show help'|t }}"
+    >
+      {{ 'Instructions'|t }}
+    </ds-button>
+
+    <div id="help-modal-overlay" class="help-modal-overlay" style="display:none;">
+      <div class="help-modal-box">
+        <div class="help-modal-header">
+          <ds-icon ds-name="help_fill" ds-size="1.5rem"></ds-icon>
+          <p>
+            <strong>{{ 'Instructions'|t }}</strong>
+            {{ 'Intelligent search engine'|t }}
+          </p>
+          <ds-button
+            type="button"
+            id="help-modal-close"
+            class="help-modal-close"
+            ds-colour="black"
+            ds-variant="supplementary"
+            ds-icon="close"
+            ds-size="large"
+            aria-label="{{ 'Close help'|t }}"
+          >
+            {{ 'Close'|t }}
+          </ds-button>
+        </div>
+        <div class="help-modal-content">
+          {{ body_text }}
+        </div>
+      </div>
+    </div>
+
+    <ds-link
+      ds-colour="black"
+      ds-variant="standalone"
+      ds-icon="mail_fill"
+      ds-icon-position="start"
+      ds-weight="semibold"
+      ds-href="{{ link_url }}"
+      ds-text="{{ link_text }}"
+      ds-size="small"
+    ></ds-link>
+  </div>
+{% endif %}

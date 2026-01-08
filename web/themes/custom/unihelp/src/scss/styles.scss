@@ -1,0 +1,11 @@
+@charset "UTF-8";
+
+@use '@uh-design-system/component-library/dist/styles/mixins.scss' as mixins;
+@use 'mixins/_index.scss';
+@use 'base/_index.scss' as baseIndex;
+@use 'content/_index.scss' as contentIndex;
+@use 'form/_index.scss' as formIndex;
+@use 'layout/_index.scss' as layoutIndex;
+@use 'navigation/_index.scss' as navigationIndex;
+@use 'paragraph/_index.scss' as paragraphIndex;
+@use 'search/_index.scss' as searchIndex;

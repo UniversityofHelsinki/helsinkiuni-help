@@ -1,0 +1,11 @@
+{% if content %}
+  <div{{ attributes.addClass('region--' ~ region) }}>
+    <div class="layout-content">
+      {{ drupal_entity("block", "unihelp_footer_content") }}
+    </div>
+    <span class="separator"></span>
+    <div class="layout-content">
+      {{ drupal_entity("block", "unihelp_footer_menu") }}
+    </div>
+  </div>
+{% endif %}

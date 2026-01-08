@@ -1,0 +1,10 @@
+_core:
+  default_config_hash: 6Yb8b5XX05jzqNyabrIQ4FmUlhqUuk7avJx7-AVGf8I
+site_key: c6865170-772c-4292-a42e-f9cc838c9254
+secret_key: PLACEHOLDER_SECRET_KEY_MANAGED_VIA_KEY_MODULE
+hcaptcha_src: 'https://hcaptcha.com/1/api.js'
+widget:
+  theme: ''
+  size: ''
+  tabindex: 0
+  max_score: 0.8

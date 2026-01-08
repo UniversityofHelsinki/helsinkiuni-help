@@ -1,0 +1,8 @@
+uuid: 8233d321-0239-440f-8b72-67d9a9a7fcef
+langcode: en
+status: true
+dependencies: {  }
+id: footer
+label: Footer
+revision: true
+description: 'A block for footer content.'

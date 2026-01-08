@@ -1,0 +1,19 @@
+uuid: 0f8efb95-ae85-4b87-9481-6d815f427b27
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.footer
+    - field.storage.block_content.field_contact_information
+id: block_content.footer.field_contact_information
+field_name: field_contact_information
+entity_type: block_content
+bundle: footer
+label: 'Contact information'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long

@@ -1,0 +1,22 @@
+uuid: 110986fc-6814-45cf-bb08-b7f3a828646f
+langcode: en
+status: true
+dependencies:
+  config:
+    - paragraphs.paragraphs_type.unitube_link
+id: paragraph.unitube_link.status
+field_name: status
+entity_type: paragraph
+bundle: unitube_link
+label: Published
+description: ''
+required: false
+translatable: false
+default_value:
+  -
+    value: 1
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean

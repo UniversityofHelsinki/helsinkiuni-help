@@ -1,0 +1,28 @@
+.data-drupal-message {
+  margin-bottom: var(--ds-spacing-medium);
+  font-weight: var(--ds-fontWeight-semibold);
+
+  div[role="contentinfo"] {
+    padding: var(--ds-spacing-small);
+  }
+
+  div.status {
+    background-color: var(--ds-bgColor-attention);
+    border: 1px solid var(--ds-borderColor-attention);
+  }
+
+  div.error {
+    background-color: var(--ds-bgColor-danger);
+    border: 1px solid var(--ds-borderColor-danger);
+  }
+
+  div.info {
+    background-color: var(--ds-bgColor-info);
+    border: 1px solid var(--ds-borderColor-info);
+  }
+
+  div.success {
+    background-color: var(--ds-bgColor-success);
+    border: 1px solid var(--ds-borderColor-success);
+  }
+}

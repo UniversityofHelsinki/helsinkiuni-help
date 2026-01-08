@@ -1,0 +1,2 @@
+label: 'Päivämäärä pitkässä muodossa'
+pattern: 'l, F j, Y - H:i'

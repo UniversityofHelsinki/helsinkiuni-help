@@ -1,0 +1,36 @@
+{#
+/**
+ * @file
+ * Theme override to display a menu.
+ *
+ * Available variables:
+ * - menu_name: The machine name of the menu.
+ * - items: A nested list of menu items. Each menu item contains:
+ *   - attributes: HTML attributes for the menu item.
+ *   - below: The menu item child items.
+ *   - title: The menu link title.
+ *   - url: The menu link URL, instance of \Drupal\Core\Url
+ *   - localized_options: Menu link localized options.
+ *   - is_expanded: TRUE if the link has visible children within the current
+ *     menu tree.
+ *   - is_collapsed: TRUE if the link has children within the current menu tree
+ *     that are not currently visible.
+ *   - in_active_trail: TRUE if the link is in the active trail.
+ */
+#}
+
+{% for item in items %}
+  {% set url_obj = item.url %}
+
+  <ds-link
+    ds-colour="white"
+    ds-href="{{ url_obj }}"
+    {% if url_obj.isExternal is defined and url_obj.isExternal() %}
+      ds-target="_blank"
+    {% else %}
+      ds-target="_self"
+    {% endif %}
+    ds-text="{{ item.title }}"
+    ds-size="medium"
+  ></ds-link>
+{% endfor %}

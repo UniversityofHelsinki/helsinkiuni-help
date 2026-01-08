@@ -1,0 +1,25 @@
+uuid: 31e63bc1-a669-4658-a634-13a004292c5b
+langcode: en
+status: true
+dependencies:
+  module:
+    - system
+    - unihelp_search
+  theme:
+    - unihelp
+id: unihelp_search
+theme: unihelp
+region: content
+weight: -5
+provider: null
+plugin: unihelp_search_block
+settings:
+  id: unihelp_search_block
+  label: 'Ask AI-helper'
+  label_display: visible
+  provider: unihelp_search
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: '<front>'

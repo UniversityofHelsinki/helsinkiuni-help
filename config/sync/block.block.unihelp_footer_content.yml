@@ -1,0 +1,25 @@
+uuid: 1376792e-52b6-46cc-81ca-e62de2a94c6f
+langcode: en
+status: true
+dependencies:
+  content:
+    - 'block_content:footer:32e25b83-1871-4e0e-aead-4b79c27ad240'
+  module:
+    - block_content
+  theme:
+    - unihelp
+id: unihelp_footer_content
+theme: unihelp
+region: footer
+weight: 0
+provider: null
+plugin: 'block_content:32e25b83-1871-4e0e-aead-4b79c27ad240'
+settings:
+  id: 'block_content:32e25b83-1871-4e0e-aead-4b79c27ad240'
+  label: 'Footer content'
+  label_display: '0'
+  provider: block_content
+  status: true
+  info: ''
+  view_mode: full
+visibility: {  }

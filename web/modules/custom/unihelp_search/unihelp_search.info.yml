@@ -1,0 +1,5 @@
+name: UniHelp Search
+type: module
+description: Provides a React based search interface using Elasticsearch
+package: Unihelp
+core_version_requirement: ^10 || ^11

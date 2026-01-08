@@ -1,0 +1,32 @@
+<?php
+
+/**
+ * @file
+ * Primary module hooks for UniHelp Search module.
+ */
+
+/**
+ * Implements hook_theme().
+ */
+function unihelp_search_theme($existing, $type, $theme, $path) {
+  return [
+    'unihelp_search' => [
+      'variables' => [
+        'params' => NULL,
+      ],
+    ],
+  ];
+}
+
+/**
+ * Implements hook_page_attachments().
+ */
+function unihelp_search_page_attachments(array &$attachments) {
+  // If your variable is in $settings in settings.php:
+  $links = \Drupal::service('settings')->get('search_instructions_links');
+
+  // Attach to drupalSettings for frontend access.
+  if ($links) {
+    $attachments['#attached']['drupalSettings']['searchInstructionsLinks'] = $links;
+  }
+}

@@ -1,0 +1,373 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "UniHelpStudiesResponse",
+  "type": "object",
+  "required": [
+    "entities",
+    "parameters"
+  ],
+  "properties": {
+    "entities": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "title": "DegreeProgrammeNode",
+            "type": "object",
+            "required": [
+              "id",
+              "bundle",
+              "title",
+              "timestamp"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "description": "Content ID. Integer prefixed with 'node:'.",
+                "example": "node:1400"
+              },
+              "bundle": {
+                "type": "string",
+                "enum": [
+                  "degree_programme"
+                ],
+                "description": "Machine name for the content entity bundle."
+              },
+              "title": {
+                "$ref": "#/definitions/Translated"
+              },
+              "timestamp": {
+                "type": "string",
+                "description": "Unix timestamp of last update or content creation.",
+                "example": "1704290690"
+              },
+              "ingress": {
+                "$ref": "#/definitions/Translated"
+              },
+              "type_id": {
+                "$ref": "#/definitions/TextTerm"
+              },
+              "teaching_languages": {
+                "type": "array",
+                "description": "Teaching language terms.",
+                "items": {
+                  "$ref": "#/definitions/TextTerm"
+                }
+              },
+              "doctoral_school": {
+                "description": "Doctoral school information or false if not available.",
+                "oneOf": [
+                  {
+                    "$ref": "#/definitions/TextTerm"
+                  },
+                  {
+                    "type": "boolean"
+                  }
+                ]
+              },
+              "degree_application_period": {
+                "type": "array",
+                "description": "List of degree application periods.",
+                "items": {
+                  "$ref": "#/definitions/DegreeApplicationPeriodTerm"
+                }
+              },
+              "url": {
+                "$ref": "#/definitions/Translated"
+              },
+              "rendered": {
+                "$ref": "#/definitions/Translated"
+              },
+              "image": {
+                "$ref": "#/definitions/Translated"
+              },
+              "course_codes": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "ID": {
+                      "type": "string",
+                      "example": "HISM-G5111"
+                    }
+                  },
+                  "required": [
+                    "ID"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "additionalProperties": true
+          },
+          {
+            "title": "DegreeProgrammeGroup",
+            "type": "object",
+            "required": [
+              "id",
+              "bundle",
+              "title",
+              "timestamp"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "description": "Content ID. Integer prefixed with 'group:'.",
+                "example": "group:140"
+              },
+              "bundle": {
+                "type": "string",
+                "enum": [
+                  "degree_programme_group"
+                ],
+                "description": "Machine name for the content entity bundle."
+              },
+              "title": {
+                "$ref": "#/definitions/Translated"
+              },
+              "timestamp": {
+                "type": "string",
+                "description": "Unix timestamp of last update or content creation.",
+                "example": "1704290690"
+              },
+              "degree_tuition_fee": {
+                "type": "string",
+                "description": "Tuition fee for the degree, in Euro."
+              },
+              "teaching_language_details": {
+                "type": "array",
+                "description": "List of teaching language details.",
+                "items": {
+                  "$ref": "#/definitions/TextTerm"
+                }
+              },
+              "type_id": {
+                "$ref": "#/definitions/TextTerm"
+              },
+              "units_and_disciplines": {
+                "type": "array",
+                "description": "Units and disciplines terms.",
+                "items": {
+                  "$ref": "#/definitions/TextTerm"
+                }
+              },
+              "teaching_languages": {
+                "type": "array",
+                "description": "Teaching language terms.",
+                "items": {
+                  "$ref": "#/definitions/TextTerm"
+                }
+              },
+              "degree_application_period": {
+                "type": "array",
+                "description": "List of degree application periods.",
+                "items": {
+                  "$ref": "#/definitions/DegreeApplicationPeriodTerm"
+                }
+              },
+              "url": {
+                "$ref": "#/definitions/Translated"
+              },
+              "ingress": {
+                "$ref": "#/definitions/Translated"
+              },
+              "rendered": {
+                "$ref": "#/definitions/Translated"
+              },
+              "image": {
+                "$ref": "#/definitions/Translated"
+              },
+              "course_codes": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "ID": {
+                      "type": "string",
+                      "example": "HISM-G5111"
+                    }
+                  },
+                  "required": [
+                    "ID"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "additionalProperties": true
+          },
+          {
+            "title": "ContentNode",
+            "type": "object",
+            "required": [
+              "id",
+              "bundle",
+              "title",
+              "timestamp"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "description": "Content ID. Integer prefixed with 'node:'.",
+                "example": "node:1400"
+              },
+              "bundle": {
+                "type": "string",
+                "enum": [
+                  "content_page",
+                  "landing_page",
+                  "article",
+                  "language_requirement"
+                ],
+                "description": "Machine name for the content entity bundle."
+              },
+              "title": {
+                "$ref": "#/definitions/Translated"
+              },
+              "timestamp": {
+                "type": "string",
+                "description": "Unix timestamp of last update or content creation.",
+                "example": "1704290690"
+              },
+              "group_id": {
+                "type": "string",
+                "description": "ID of the group the node belongs to. Not present if not part of a group."
+              },
+              "group_title": {
+                "$ref": "#/definitions/Translated"
+              },
+              "ingress": {
+                "$ref": "#/definitions/Translated"
+              },
+              "url": {
+                "$ref": "#/definitions/Translated"
+              },
+              "rendered": {
+                "$ref": "#/definitions/Translated"
+              },
+              "image": {
+                "$ref": "#/definitions/Translated"
+              },
+              "course_codes": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "ID": {
+                      "type": "string",
+                      "example": "HISM-G5111"
+                    }
+                  },
+                  "required": [
+                    "ID"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "additionalProperties": true
+          }
+        ]
+      }
+    },
+    "parameters": {
+      "type": "object",
+      "description": "Metadata of the query used and total items in the response.",
+      "required": [
+        "timestamp",
+        "limit",
+        "count"
+      ],
+      "properties": {
+        "timestamp": {
+          "type": "integer",
+          "description": "Timestamp used for the query.",
+          "example": 1697113107
+        },
+        "limit": {
+          "type": "integer",
+          "description": "Limit used for the query.",
+          "example": 5
+        },
+        "count": {
+          "type": "integer",
+          "description": "Total number of items in the response.",
+          "example": 6
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "definitions": {
+    "Translated": {
+      "type": "object",
+      "description": "Localized strings keyed by two-letter language codes.",
+      "properties": {
+        "fi": {
+          "type": "string"
+        },
+        "sv": {
+          "type": "string"
+        },
+        "en": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "TextTerm": {
+      "type": "object",
+      "description": "Taxonomy term with localized labels.",
+      "required": [
+        "id"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "example": "taxonomy_term:851"
+        },
+        "fi": {
+          "type": "string",
+          "example": "Ympäristö ja ympäristön suojelu"
+        },
+        "sv": {
+          "type": "string",
+          "example": "Miljö och hållbarhet"
+        },
+        "en": {
+          "type": "string",
+          "example": "Environment and sustainability"
+        }
+      },
+      "additionalProperties": false
+    },
+    "DegreeApplicationPeriodTerm": {
+      "type": "object",
+      "required": [
+        "id",
+        "start",
+        "end",
+        "is_paid"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "example": "taxonomy_term:851"
+        },
+        "start": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "end": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "is_paid": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

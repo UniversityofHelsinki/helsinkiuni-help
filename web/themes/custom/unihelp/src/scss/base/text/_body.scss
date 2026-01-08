@@ -1,0 +1,45 @@
+@use 'sass:map';
+@use '@uh-design-system/component-library/dist/styles/mixins.scss' as mixins;
+
+// Body text size map: token name => (medium, mobile)
+//
+// Using design system variables for font sizes.
+// https://designsystem.helsinki.fi/2de013a32/p/818f5c-typography/b/262184
+//
+$body-text-sizes: (
+  2xLarge: (
+    medium: var(--ds-fontSize-22),
+    mobile: var(--ds-fontSize-20)
+  ),
+  xLarge: (
+    medium: var(--ds-fontSize-20),
+    mobile: var(--ds-fontSize-18)
+  ),
+  large: (
+    medium: var(--ds-fontSize-18),
+    mobile: var(--ds-fontSize-16)
+  ),
+  medium: (
+    medium: var(--ds-fontSize-16),
+    mobile: var(--ds-fontSize-14)
+  ),
+  small: (
+    medium: var(--ds-fontSize-14),
+    mobile: var(--ds-fontSize-12)
+  )
+);
+
+@mixin body-text($size) {
+  font-size: map.get(map.get($body-text-sizes, $size), mobile);
+
+  @include mixins.dsBreakpointUpFrom('medium') {
+    font-size: map.get(map.get($body-text-sizes, $size), medium);
+  }
+}
+
+// Usage examples:
+//  @include body-text(2xLarge);
+//  @include body-text(xLarge);
+//  @include body-text(large);
+//  @include body-text(medium);
+//  @include body-text(small);

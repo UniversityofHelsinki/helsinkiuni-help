@@ -1,0 +1,16 @@
+<ds-radio-button
+  ds-id="{{ attributes.id }}"
+  ds-value="{{ attributes.value }}"
+  ds-text="{{ element['#title']|default('Default Label') }}"
+  {% if element['#_required'] %}ds-required="true"{% endif %}
+  {% if attributes.checked %}checked ds-checked="true" aria-checked="true"{% endif %}
+></ds-radio-button>
+
+<input{{ attributes
+  .addClass('ds-radio-native','visually-hidden')
+  .setAttribute('style', 'display: none;')
+  .setAttribute('type','radio')
+  .setAttribute('data-ds-radio', attributes.id)
+  .setAttribute('id', attributes.id ~ '-native')
+}}>
+{{ children }}

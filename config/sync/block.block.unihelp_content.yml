@@ -1,0 +1,22 @@
+uuid: b4f60065-52f8-4dca-9a41-8b092d430ec5
+langcode: en
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - unihelp
+_core:
+  default_config_hash: erQSEZF2XUjNmgTl0uNRBzmg18ZGXwUcw2FhApoeuHk
+id: unihelp_content
+theme: unihelp
+region: content
+weight: -4
+provider: null
+plugin: system_main_block
+settings:
+  id: system_main_block
+  label: 'Main page content'
+  label_display: '0'
+  provider: system
+visibility: {  }

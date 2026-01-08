@@ -1,0 +1,10 @@
+uuid: 6b9423d4-7b97-4ae0-be1a-9bd64af94240
+langcode: en
+status: true
+dependencies: {  }
+id: link_list
+label: 'Link list'
+icon_uuid: null
+icon_default: null
+description: '<em>Link list</em> is a paragraph for creating a collection of links.'
+behavior_plugins: {  }

@@ -1,0 +1,15 @@
+unihelp_configuration.configuration:
+  path: '/admin/config/system/unihelp-configuration'
+  defaults:
+    _title: 'Unihelp Site Configuration'
+    _form: 'Drupal\unihelp_configuration\Form\ConfigurationForm'
+  requirements:
+    _permission: 'administer site configuration'
+
+unihelp_configuration.excluded_urls:
+  path: '/unihelp-configuration/api/excluded-urls'
+  defaults:
+    _title: 'Excluded URLs'
+    _controller: '\Drupal\unihelp_configuration\Controller\UnihelpConfigurationController::getExcludedUrls'
+  requirements:
+    _permission: 'access content'

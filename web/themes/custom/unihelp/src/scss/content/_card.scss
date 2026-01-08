@@ -1,0 +1,8 @@
+.card-contact-content {
+  display: flex;
+  flex-direction: column;
+  margin: var(--ds-spacing-small);
+  margin-top: 0;
+  align-items: flex-start;
+  gap: var(--ds-spacing-small);
+}

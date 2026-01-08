@@ -1,0 +1,22 @@
+uuid: b4f7c94e-ce5e-414b-864e-90fc71ea9009
+langcode: en
+status: true
+dependencies:
+  theme:
+    - unihelp
+_core:
+  default_config_hash: nGE3EoPQQaQCuqTUtZgw0-KIzmrqdKDzdNQf2JyPUt4
+id: unihelp_primary_local_tasks
+theme: unihelp
+region: top
+weight: -8
+provider: null
+plugin: local_tasks_block
+settings:
+  id: local_tasks_block
+  label: 'Primary tabs'
+  label_display: '0'
+  provider: core
+  primary: true
+  secondary: false
+visibility: {  }

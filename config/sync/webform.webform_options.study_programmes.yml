@@ -1,0 +1,21 @@
+uuid: 0ee7cfc2-4c37-42d4-b982-eda6606ed675
+langcode: en
+status: true
+dependencies: {  }
+id: study_programmes
+label: 'Study programmes'
+category: University
+likert: false
+options: |-
+  joint_applications_bachelor: Joint application bachelor's programmes
+  joint_applications_master: Joint application master's programmes
+  international_bachelor: International bachelor's programmes
+  international_master: International master's programmes
+  open_university: Open university route application
+  doctoral_programme: Doctoral programmes
+  medicine_specialist: Specialist medical and dental application
+  teacher_pedagogical_studies: Teacher's pedagogical studies
+  teacher_special_education: Separate special education teacher studies
+  interdisciplinary_studies: Interdisciplinary studies
+  transfer_student_application: Transfer student application
+  other: Other / I don't know

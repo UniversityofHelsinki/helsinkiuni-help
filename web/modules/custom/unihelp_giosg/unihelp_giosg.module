@@ -1,0 +1,24 @@
+<?php
+
+/**
+ * @file
+ * Primary module hooks for UniHelp Giosg module.
+ *
+ * This module integrates the Giosg chat widget into the site by injecting
+ * the necessary JavaScript on all non-administrative pages.
+ */
+
+/**
+ * Implements hook_page_attachments().
+ *
+ * Attaches the Giosg chat widget library to non-administrative pages.
+ */
+function unihelp_giosg_page_attachments(array &$attachments) {
+  // Check if the current route is an admin route.
+  $is_admin = \Drupal::service('router.admin_context')->isAdminRoute();
+
+  // Only attach the library on non-admin pages.
+  if (!$is_admin) {
+    $attachments['#attached']['library'][] = 'unihelp_giosg/giosg_widget';
+  }
+}

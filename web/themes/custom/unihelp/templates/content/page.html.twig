@@ -1,0 +1,47 @@
+{#
+  Based on 'core/themes/stable9/templates/layout/page.html.twig'.
+#}
+{% set hasSidebarAttribute = hasSidebar? "true": "false" %}
+{% set type = contentType ? 'content' : 'group' %}
+
+<div class="layout-container">
+
+  <ds-store ds-language="{{ language.getId }}"></ds-store>
+
+	{{ page.top }}
+
+	<header class="header">
+    <a href="#main-content" class="visually-hidden focusable">
+      {{ 'Skip to main content'|t }}
+    </a>
+    <ds-ribbon 
+      ds-site-name="{{ 'University of Helsinki'|t }}" 
+      ds-data-url="https://cdn.jsdelivr.net/npm/@uh-design-system/component-library@1.1.0/dist/data.json" 
+      style="z-index: 100;"
+      ></ds-ribbon>
+		<div class="layout-content">
+			{{ page.header }}
+		</div>
+	</header>
+
+	{{ page.primary_menu }}
+	{{ page.secondary_menu }}
+
+	{{ page.breadcrumb }}
+
+	{{ page.highlighted }}
+
+	{{ page.help }}
+	<main class="main">
+		<a id="main-content" tabindex="-1"></a>
+		<div class="layout-content">
+			{{ page.content|without('unihelp_searchhelptext') }}
+		</div>
+	</main>
+
+	{% if page.footer %}
+		<footer class="footer">
+			{{ page.footer }}
+		</footer>
+	{% endif %}
+</div>

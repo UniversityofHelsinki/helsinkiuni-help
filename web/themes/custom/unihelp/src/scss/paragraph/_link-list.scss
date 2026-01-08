@@ -1,0 +1,42 @@
+@use '@base/text/headings' as headings;
+@use '@uh-design-system/component-library/dist/styles/mixins.scss' as mixins;
+
+.paragraph--link-list {
+  display: flex;
+  flex-direction: column;
+
+  > .field--title {
+    @include headings.heading(xSmall);
+    text-transform: uppercase;
+
+    @include mixins.dsBreakpointUpFrom('medium') {
+      margin-bottom: var(--ds-spacing-xSmall);
+    }
+  }
+
+  .field--links {
+    display: flex;
+    flex-direction: column;
+
+    &--item {
+      border-bottom: 1px solid var(--ds-borderColor-light);
+      width: 100%;
+
+      a {
+        align-items: flex-end;
+        color: var(--ds-textColor-white);
+        display: inline-flex;
+        gap: var(--ds-spacing-small);
+        justify-content: space-between;
+        padding: var(--ds-spacing-small) 0;
+        text-decoration: none;
+        width: 100%;
+
+        &:hover,
+        &:focus {
+          text-decoration: underline;
+        }
+      }
+    }
+  }
+}

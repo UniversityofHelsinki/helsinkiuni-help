@@ -1,0 +1,23 @@
+<div class="unitube--paragraph paragraph">
+  <div class="unitube--text-content">
+    <h2 class="ds-heading-xl">{{ content.field_title }}</h2>
+
+    <p>{{ content.field_description_text|render|striptags|trim }}</p>
+
+    <ds-link
+      ds-variant="standalone"
+      ds-colour="white"
+      ds-href="{{ content.field_link.0['#url'] }}"
+      ds-text="{{ content.field_link.0['#title'] }}"
+      ds-size="medium"
+      ds-icon="play_arrow_fill"
+      ds-icon-position="start"
+      ds-target="_blank"
+    ></ds-link>
+  </div>
+
+  <div class="unitube--image">
+    {{ content.field_image }}
+  </div>
+
+</div>

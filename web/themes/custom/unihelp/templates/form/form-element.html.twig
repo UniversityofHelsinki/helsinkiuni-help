@@ -1,0 +1,154 @@
+{#
+/**
+ * @file
+ * Default theme implementation for a form element.
+ *
+ * Available variables:
+ * - attributes: HTML attributes for the containing element.
+ * - errors: (optional) Any errors for this form element, may not be set.
+ * - prefix: (optional) The form element prefix, may not be set.
+ * - suffix: (optional) The form element suffix, may not be set.
+ * - required: The required marker, or empty if the associated form element is
+ *   not required.
+ * - type: The type of the element.
+ * - name: The name of the element.
+ * - label: A rendered label element.
+ * - label_display: Label display setting. It can be 'before', 'after', or
+ *   'invisible'.
+ * - description: (optional) A list of description properties containing:
+ *   - content: A description of the form element, may not be set.
+ *   - attributes: (optional) A list of HTML attributes to apply to the
+ *     description content wrapper. Will only be set when description is set.
+ * - description_display: Description display setting. It can be 'before' or
+ *   'after'.
+ * - disabled: True if the element is disabled.
+ * - title_display: Title display setting.
+ *
+ * @see template_preprocess_form_element()
+ */
+#}
+
+{# Radio buttons and radio button groups #}
+{% if type == 'radio' %}
+  {# Single radio button - let DS component handle the label #}
+  {%
+    set classes = [
+      'form-item',
+      'js-form-item',
+      'form-type-' ~ type|clean_class,
+      name ? 'form-item-' ~ name|clean_class,
+      disabled == 'disabled' ? 'form-disabled',
+      errors ? 'form-item--error'
+    ]
+  %}
+  <div{{ attributes.addClass(classes) }}>
+    {# Don't render the original label - ds-radio-button handles accessibility internally #}
+    {{ children }}
+
+    {% if errors %}
+      <div class="form-item__error-message">
+        {{ errors }}
+      </div>
+    {% endif %}
+  </div>
+{% elseif type == 'radios' %}
+  {# Radio button group - let DS radio-button-group handle everything #}
+  {%
+    set classes = [
+      'form-item',
+      'js-form-item',
+      'form-type-' ~ type|clean_class,
+      name ? 'form-item-' ~ name|clean_class,
+      disabled == 'disabled' ? 'form-disabled',
+      errors ? 'form-item--error'
+    ]
+  %}
+  <div{{ attributes.addClass(classes) }}>
+    {{ children }}
+
+    {% if errors %}
+      <div class="form-item__error-message">
+        {{ errors }}
+      </div>
+    {% endif %}
+  </div>
+{% elseif type in ['textfield', 'email', 'password', 'search', 'tel', 'url', 'number'] %}
+  {# Text inputs - show label if DS component is not used #}
+  {%
+    set classes = [
+      'form-item',
+      'js-form-item',
+      'form-type-' ~ type|clean_class,
+      name ? 'form-item-' ~ name|clean_class,
+      disabled == 'disabled' ? 'form-disabled',
+      errors ? 'form-item--error'
+    ]
+  %}
+  <div{{ attributes.addClass(classes) }}>
+    {% if label_display in ['before', 'invisible'] %}
+      {{ label }}
+    {% endif %}
+    
+    {{ children }}
+    
+    {% if label_display == 'after' %}
+      {{ label }}
+    {% endif %}
+    
+    {% if errors %}
+      <div class="form-item__error-message">
+        {{ errors }}
+      </div>
+    {% endif %}
+    
+    {% if description_display == 'after' and description.content %}
+      <div{{ description.attributes.addClass('form-item__description') }}>
+        {{ description.content }}
+      </div>
+    {% endif %}
+  </div>
+{% else %}
+  {# Standard form element rendering #}
+  {%
+    set classes = [
+      'form-item',
+      'js-form-item',
+      'form-type-' ~ type|clean_class,
+      name ? 'form-item-' ~ name|clean_class,
+      title_display not in ['after', 'before'] ? 'form-no-label',
+      disabled == 'disabled' ? 'form-disabled',
+      errors ? 'form-item--error'
+    ]
+  %}
+  <div{{ attributes.addClass(classes) }}>
+    {% if label_display in ['before', 'invisible'] %}
+      {{ label }}
+    {% endif %}
+
+    {% if prefix is not empty %}
+      <span class="form-item__prefix">{{ prefix }}</span>
+    {% endif %}
+
+    {{ children }}
+
+    {% if suffix is not empty %}
+      <span class="form-item__suffix">{{ suffix }}</span>
+    {% endif %}
+
+    {% if label_display == 'after' %}
+      {{ label }}
+    {% endif %}
+
+    {% if errors %}
+      <div class="form-item__error-message">
+        {{ errors }}
+      </div>
+    {% endif %}
+
+    {% if description_display == 'after' and description.content %}
+      <div{{ description.attributes.addClass('form-item__description') }}>
+        {{ description.content }}
+      </div>
+    {% endif %}
+  </div>
+{% endif %}

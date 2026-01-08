@@ -1,0 +1,15 @@
+uuid: e859a094-f556-4313-9ed4-8598da86a4c4
+langcode: en
+status: true
+dependencies: {  }
+id: elasticsearch
+label: Elasticsearch
+destination: unihelp_elasticsearch
+destinationSettings:
+  url: 'http://elasticsearch:9200'
+  username: ''
+  password: ''
+  prefix: ''
+  shards: '1'
+  replicas: '2'
+  chunk_size: '5'

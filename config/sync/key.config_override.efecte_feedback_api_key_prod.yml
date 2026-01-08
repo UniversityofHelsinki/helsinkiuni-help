@@ -1,0 +1,14 @@
+uuid: 028c617e-83ca-4c91-b18e-5adc038d7258
+langcode: en
+status: true
+dependencies:
+  config:
+    - key.key.efecte_api_key
+    - webform.webform.feedback
+id: efecte_feedback_api_key_prod
+label: 'Efecte feedback API key PROD'
+config_type: webform
+config_prefix: webform.webform
+config_name: feedback
+config_item: handlers.efecte_prod.settings.efecte_api_key
+key_id: efecte_api_key

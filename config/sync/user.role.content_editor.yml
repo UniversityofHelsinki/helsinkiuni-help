@@ -1,0 +1,80 @@
+uuid: 75944223-b99a-4aab-8931-9815888be56e
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.footer
+    - node.type.article
+    - node.type.landing_page
+    - node.type.page
+    - taxonomy.vocabulary.tags
+  module:
+    - block_content
+    - comment
+    - content_translation
+    - contextual
+    - file
+    - locale
+    - menu_link_content
+    - node
+    - paragraphs
+    - path
+    - system
+    - taxonomy
+    - toolbar
+_core:
+  default_config_hash: e_wG1u7SrGaJbY2-Szgbgl-c8T3kdirU3uTNq2c_QJQ
+id: content_editor
+label: 'Content editor'
+weight: 2
+is_admin: false
+permissions:
+  - 'access administration pages'
+  - 'access block library'
+  - 'access content overview'
+  - 'access contextual links'
+  - 'access files overview'
+  - 'access toolbar'
+  - 'administer menu'
+  - 'administer url aliases'
+  - 'create article content'
+  - 'create content translations'
+  - 'create landing_page content'
+  - 'create page content'
+  - 'create terms in tags'
+  - 'create url aliases'
+  - 'delete any article content'
+  - 'delete article revisions'
+  - 'delete content translations'
+  - 'delete own article content'
+  - 'delete own files'
+  - 'delete own landing_page content'
+  - 'delete own page content'
+  - 'delete page revisions'
+  - 'edit any article content'
+  - 'edit any footer block content'
+  - 'edit any landing_page content'
+  - 'edit any page content'
+  - 'edit own article content'
+  - 'edit own comments'
+  - 'edit own landing_page content'
+  - 'edit own page content'
+  - 'edit terms in tags'
+  - 'revert all revisions'
+  - 'revert any footer block content revisions'
+  - 'translate article node'
+  - 'translate block_content'
+  - 'translate editable entities'
+  - 'translate interface'
+  - 'translate landing_page node'
+  - 'translate menu_link_content'
+  - 'translate page node'
+  - 'translate paragraph'
+  - 'update content translations'
+  - 'view all revisions'
+  - 'view any footer block content history'
+  - 'view article revisions'
+  - 'view landing_page revisions'
+  - 'view own unpublished content'
+  - 'view page revisions'
+  - 'view the administration theme'

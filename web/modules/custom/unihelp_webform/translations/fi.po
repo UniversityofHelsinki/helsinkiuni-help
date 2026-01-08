@@ -1,0 +1,95 @@
+# Finnish translations for unihelp_webform module
+msgid ""
+msgstr ""
+"Project-Id-Version: unihelp_webform\n"
+"POT-Creation-Date: 2025-11-06 12:00+0000\n"
+"Language: fi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# Plugin labels and descriptions (EfecteWebformHandler.php)
+msgid "Efecte"
+msgstr "Efecte"
+
+msgid "Unihelp"
+msgstr "Unihelp"
+
+msgid "Post data to Efecte."
+msgstr "Lähetä tiedot Efecteen."
+
+# Configuration form fields
+msgid "Efecte Endpoint base URL"
+msgstr "Efecte API:n perus-URL"
+
+msgid "Efecte API Key"
+msgstr "Efecte API-avain"
+
+msgid "Subject"
+msgstr "Aihe"
+
+msgid "The subject line for the Efecte ticket. You can use webform tokens like [webform_submission:values:field_name]."
+msgstr "Efecte-tiketin aiherivi. Voit käyttää lomakkeen tokeneita kuten [webform_submission:values:kentan_nimi]."
+
+msgid "Message body template"
+msgstr "Viestipohja"
+
+msgid "Template for the message body. You can use webform tokens like [webform_submission:values:field_name]."
+msgstr "Viestin pohja. Voit käyttää lomakkeen tokeneita kuten [webform_submission:values:kentan_nimi]."
+
+msgid "Field mappings"
+msgstr "Kenttämääritykset"
+
+# Configuration form description (long text)
+msgid "Define conditional field mappings based on form field values in YAML format. Leave empty if no conditional routing is needed.<br><strong>Format:</strong><pre>-\n  fields:\n    supportGroup: \"SG-STUDENTS\"\n    unit: \"UNIT-ACADEMIC\"\n  condition:\n    - role: student\n-\n  fields:\n    categoryLevel1: \"CAT-123\"\n    supportGroup: \"SG-STAFF\"\n    unit: \"UNIT-ADMIN\"\n  condition:\n    - role: staff\n      department: IT\n-\n  fields:\n    supportGroup: \"SG-DOCTORAL\"\n    unit: \"UNIT-RESEARCH\"\n  condition:\n    - role: applicant_applied\n      programme_applicant_applied: doctoral_programme\n    - or\n    - role: applicant_not_applied\n      programme_applicant_not_applied: doctoral_programme\n-\n  fields:\n    supportGroup: \"SG-GENERAL\"\n    unit: \"UNIT-GENERAL\"\n  # No condition = always matches (useful as fallback)</pre>Use <code>fields</code> to define fields and their values. Use <code>condition</code> array with field conditions. Include <code>or</code> as array item for OR logic. Omit <code>condition</code> to always match (useful for fallback). Priority is determined by array order (first = highest priority)."
+msgstr "Määritä ehdolliset kenttämääritykset lomakekenttiä vastaaviksi YAML-muodossa. Jätä tyhjäksi, jos ehdollista reititystä ei tarvita.<br><strong>Muoto:</strong><pre>-\n  fields:\n    supportGroup: \"SG-STUDENTS\"\n    unit: \"UNIT-ACADEMIC\"\n  condition:\n    - role: student\n-\n  fields:\n    categoryLevel1: \"CAT-123\"\n    supportGroup: \"SG-STAFF\"\n    unit: \"UNIT-ADMIN\"\n  condition:\n    - role: staff\n      department: IT\n-\n  fields:\n    supportGroup: \"SG-DOCTORAL\"\n    unit: \"UNIT-RESEARCH\"\n  condition:\n    - role: applicant_applied\n      programme_applicant_applied: doctoral_programme\n    - or\n    - role: applicant_not_applied\n      programme_applicant_not_applied: doctoral_programme\n-\n  fields:\n    supportGroup: \"SG-GENERAL\"\n    unit: \"UNIT-GENERAL\"\n  # Ei ehtoa = aina täsmää (hyödyllinen vararatkaisuna)</pre>Käytä <code>fields</code>-avainta määrittääksesi kentät ja niiden arvot. Käytä <code>condition</code>-listaa kenttäehdoille. Lisää <code>or</code> listan elementtinä TAI-logiikkaa varten. Jätä <code>condition</code> pois jos haluat aina täsmätä (hyödyllinen vararatkaisuna). Prioriteetti määräytyy listan järjestyksen mukaan (ensimmäinen = korkein prioriteetti)."
+
+# Validation error messages
+msgid "Invalid YAML format. Must be an array of mappings."
+msgstr "Virheellinen YAML-muoto. Täytyy olla määritysten lista."
+
+msgid "Mapping @index must be an object with keys."
+msgstr "Määritys @index täytyy olla objekti avaimilla."
+
+msgid "Mapping @index is missing required field: fields (must be an array)"
+msgstr "Määritys @index puuttuu pakollinen kenttä: fields (täytyy olla lista)"
+
+msgid "Mapping @index: condition must be an array"
+msgstr "Määritys @index: condition täytyy olla lista"
+
+msgid "Mapping @index, condition @condition_index: empty condition object"
+msgstr "Määritys @index, ehto @condition_index: tyhjä ehto-objekti"
+
+msgid "Mapping @index, condition @condition_index: must be either \"or\" or a condition object"
+msgstr "Määritys @index, ehto @condition_index: täytyy olla joko \"or\" tai ehto-objekti"
+
+msgid "Invalid YAML format: @error"
+msgstr "Virheellinen YAML-muoto: @error"
+
+# Form validation messages
+msgid "Personal identity codes are not allowed in form submissions. Please remove any such codes from your input."
+msgstr "Henkilötunnuksia ei sallita lomakkeen lähetyksissä. Poista kaikki henkilötunnukset syötteestäsi."
+
+# Form submission messages
+msgid "There was an error submitting the form. Please try again later."
+msgstr "Lomakkeen lähetyksessä tapahtui virhe. Yritä myöhemmin uudelleen."
+
+msgid "Your request has been sent successfully."
+msgstr "Pyyntösi on lähetetty onnistuneesti."
+
+# Hook warning messages (UnihelpWebformHooks.php)
+msgid "Warning: Production Efecte handler is enabled in a non-production environment (@env)."
+msgstr "Varoitus: Tuotannon Efecte-käsittelijä on käytössä ei-tuotantoympäristössä (@env)."
+
+msgid "This form is disabled because a production Efecte handler is enabled in a non-production environment."
+msgstr "Tämä lomake on poistettu käytöstä, koska tuotannon Efecte-käsittelijä on käytössä ei-tuotantoympäristössä."
+
+# Summary display
+msgid "Endpoint: %url<br>Field mappings: %mappings"
+msgstr "Päätepiste: %url<br>Kenttämääritykset: %mappings"
+
+msgid "Enabled"
+msgstr "Käytössä"
+
+msgid "None"
+msgstr "Ei mitään"

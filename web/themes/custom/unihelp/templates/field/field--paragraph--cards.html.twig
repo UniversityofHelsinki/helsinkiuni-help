@@ -1,0 +1,5 @@
+<ul class="cards--paragraph paragraph {{ card_type == 'article' ? 'cards--paragraph--article' : 'cards--paragraph--default' }}">
+  {% for item in items %}
+    <li class="cards--paragraph__item">{{ item.content }}</li>
+  {% endfor %}
+</ul>

@@ -1,0 +1,84 @@
+@use '@uh-design-system/component-library/dist/styles/mixins.scss' as mixins;
+
+html {
+  box-sizing: border-box;
+  height: 100%;
+  font-family: var(--ds-fontFamily-body);
+  font-size: var(--ds-fontSize-16);
+  font-weight: var(--ds-fontWeight-regular);
+  letter-spacing: var(--ds-letterSpacing--wide);
+  line-height: var(--ds-lineHeight-large);
+}
+
+*,
+*:before,
+*:after {
+  box-sizing: inherit;
+}
+
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+main {
+  width: 100%;
+}
+
+figure {
+  margin: 0;
+}
+
+.separator {
+  border-bottom: 1px solid var(--ds-borderColor-light);
+  content: "";
+  display: block;
+  margin: var(--ds-spacing-large) 0;
+  width: 100%;
+}
+
+/* Some base sizes etc to help CLS on mobile. */
+
+.hero:not(:defined) {
+  @media screen and (max-width: 768px) {
+    min-height: 400px;
+  }
+}
+.hero__image-container {
+  @media screen and (max-width: 768px) {
+    aspect-ratio: 16 / 10;
+  }
+}
+
+.hero__content-container {
+  @media screen and (max-width: 768px) {
+    min-height: 250px;
+  }
+}
+
+.site-header__actions {
+  @media screen and (max-width: 768px) {
+    > * {
+      min-width: 44px;
+      min-height: 56px;
+    }
+  }
+}
+
+#block-breadcrumbs-2 {
+  main-content-wrapper:not(:defined) {
+    min-height: 60px;
+  }
+}
+
+.is-hidden {
+  display: none;
+  visibility: hidden;
+}
+
+.site-title {
+  margin-bottom: 0;
+  padding-bottom: var(--ds-spacing-large);
+  border-bottom: 1px solid var(--ds-borderColor-light);
+}

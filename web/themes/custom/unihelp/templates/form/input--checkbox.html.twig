@@ -1,0 +1,26 @@
+{% set title_string = element['#title']|render %}
+
+<ds-checkbox
+  ds-id="{{ attributes.id }}"
+  ds-name="{{ attributes.name }}"
+  {% if not title_is_html %}
+    ds-text="{{ title_string|striptags }}"
+  {% endif %}
+  ds-assistive-text="{{ title_string|striptags }}"
+  {% if element['#_required'] %}ds-required="true"{% endif %}
+>
+  {% if title_is_html %}
+    {{ title_string|raw }}
+  {% endif %}
+</ds-checkbox>
+
+<input
+  type="checkbox"
+  style="display: none;"
+  id="{{ attributes.id }}-native"
+  name="{{ attributes.name }}"
+  value="{{ attributes.value }}"
+  {% if attributes.checked %}checked{% endif %}
+  data-drupal-selector="{{ attributes['data-drupal-selector'] }}"
+>
+{{ children }}

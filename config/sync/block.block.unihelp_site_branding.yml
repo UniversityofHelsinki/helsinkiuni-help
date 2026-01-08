@@ -1,0 +1,25 @@
+uuid: 319eae7d-5728-49a1-a23a-d9a8178988a9
+langcode: en
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - unihelp
+_core:
+  default_config_hash: n_nlgjggHVfQt2H__zvLOKB2YtjPDbQ5tHijF9LE1aM
+id: unihelp_site_branding
+theme: unihelp
+region: header
+weight: -8
+provider: null
+plugin: system_branding_block
+settings:
+  id: system_branding_block
+  label: 'Site branding'
+  label_display: '0'
+  provider: system
+  use_site_logo: true
+  use_site_name: true
+  use_site_slogan: false
+visibility: {  }

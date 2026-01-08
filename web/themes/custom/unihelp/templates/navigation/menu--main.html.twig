@@ -1,0 +1,248 @@
+{#
+/**
+ * @file
+ * Theme override to display a menu.
+ *
+ * Available variables:
+ * - menu_name: The machine name of the menu.
+ * - items: A nested list of menu items. Each menu item contains:
+ *   - attributes: HTML attributes for the menu item.
+ *   - below: The menu item child items.
+ *   - title: The menu link title.
+ *   - url: The menu link URL, instance of \Drupal\Core\Url
+ *   - localized_options: Menu link localized options.
+ *   - is_expanded: TRUE if the link has visible children within the current
+ *     menu tree.
+ *   - is_collapsed: TRUE if the link has children within the current menu tree
+ *     that are not currently visible.
+ *   - in_active_trail: TRUE if the link is in the active trail.
+ */
+#}
+{% import _self as menus %}
+
+{# Desktop nav (shows ≥ breakpoint) #}
+<div class="site-nav" aria-label="Main">
+	{{ menus.desktop_links(items, attributes.addClass('nav__list'), 0) }}
+</div>
+
+<ds-button 
+  class="hamburger js-nav-open"
+  aria-expanded="false"
+  ds-variant="primary"
+  ds-colour="white" 
+  ds-icon="menu"
+  ds-icon-only="true"
+  aria-label="{{ 'Open menu'|t }}"
+  aria-controls="mobileNav"
+  aria-expanded="false"
+  ds-hidden-assistive-text="{{ 'Open menu'|t }}">
+</ds-button>
+
+<div
+  class="drawer"
+  id="mobileNav"
+  tabindex="-1"
+  {% if not is_mobile_nav_open %}hidden{% endif %}
+>
+	<div class="drawer__header">
+
+    {# JS focustrap wont work if we use ds-button here #}
+    <button
+      class="drawer__close js-nav-close"
+      type="button"
+      aria-label="{{ 'Close menu'|t }}"
+      tabindex="-1">
+        {{ 'Close'|t }}
+      <ds-icon ds-name="close" ds-size="1"></ds-icon>
+    </button>
+
+  </div>
+	<nav class="drawer__nav" aria-label="Mobile">
+		{{ menus.mobile_links(items, attributes.setAttribute('id', null).setAttribute('role', null).addClass('drawer__list'), 0) }}
+	</nav>
+</div>
+<div class="drawer__overlay" id="navOverlay" hidden></div>
+
+{# Macros #}
+{% macro desktop_links(items, attributes, menu_level) %}
+  {% import _self as menus %}
+  {% if items %}
+    {% if menu_level == 0 %}
+      <ul class="nav__list">
+    {% else %}
+      <ul class="nav__submenu dropdown-list js-dropdown-list" id="{{ attributes.id|default('submenu-' ~ menu_level ~ '-0') }}">
+    {% endif %}
+    {% for item in items %}
+      {% set has_children = item.below is not empty %}
+      {% set li_classes = ['nav__item'] %}
+      {% if has_children %}
+        {% set li_classes = li_classes|merge(['has-children']) %}
+      {% endif %}
+      {% if item.in_active_trail %}
+        {% set li_classes = li_classes|merge(['is-active']) %}
+      {% endif %}
+      {% set submenu_id = 'submenu-' ~ menu_level ~ '-' ~ loop.index %}
+
+      <li{{item.attributes.addClass(li_classes)}}>
+        {% if has_children %}
+          <div class="nav__parent dropdown js-dropdown" aria-haspopup="true">
+            {% if item.url.routeName != '<nolink>' %}
+              <ds-link
+                ds-text="{{ item.title }}"
+                ds-variant="standalone"
+                ds-colour="black"
+                ds-weight="semibold"
+                class="nav__link"
+                ds-href="{{ item.url.toString }}"
+                {% if item.url.isExternal is defined and item.url.isExternal() %}
+                  ds-target="_blank"
+                {% else %}
+                  ds-target="_self"
+                {% endif %}
+              >
+              </ds-link>
+            {% endif %}
+
+            <ds-button
+              ds-content="{{ item.title ~ ' ' ~ 'additional options'|t }}"
+              class="js-dropdown-toggle nav__toggle {% if item.url.isRouted and item.url.routeName == '<nolink>' %}nav__nolink{% endif %}"
+              ds-variant="primary"
+              ds-colour="white"
+              ds-icon-position="end"
+              ds-icon="keyboard_arrow_down"
+              ds-size="1.2rem"
+              ds-weight="normal"
+              aria-label="{{ item.title ~ ' ' ~ 'additional options'|t }}"
+              aria-controls="{{ submenu_id }}"
+              aria-expanded="false">
+              {% if item.url.isRouted and item.url.routeName == '<nolink>' %}
+                <span>
+                  {{ item.title }}
+                </span>
+              {% endif %}
+            </ds-button>
+            {{ menus.desktop_links(item.below, create_attribute({'id': submenu_id, 'class': 'nav__submenu dropdown-list js-dropdown-list'}), menu_level + 1) }}
+          </div>
+        {% else %}
+          <ds-link
+            ds-text="{{ item.title }}"
+            ds-variant="standalone"
+            {% if menu_level > 0 %}
+              ds-icon="chevron_forward"
+              ds-icon-position="start"
+            {% endif %}
+            ds-colour="{% if menu_level > 0 %}blue{% else %}black{% endif %}"
+            ds-weight="semibold"
+            class="{% if menu_level > 0 %}nav__sublink{% else %}nav__link{% endif %}"
+            ds-href="{{ item.url.toString }}"
+            {% if item.url.isExternal is defined and item.url.isExternal() %}
+              ds-target="_blank"
+            {% else %}
+              ds-target="_self"
+            {% endif %}
+            >
+          </ds-link>
+        {% endif %}
+      </li>
+    {% endfor %}
+    </ul>
+  {% endif %}
+{% endmacro %}
+
+{% macro mobile_links(items, attributes, menu_level) %}
+  {% import _self as menus %}
+  {% if items %}
+    {% if menu_level == 0 %}
+      <ul{{attributes}}>
+    {% else %}
+      <ul class="drawer__submenu" id="{{ attributes.id|default('md-sub-' ~ menu_level) }}">
+    {% endif %}
+      {% for item in items %}
+        {% set has_children = item.below is not empty %}
+        {% set li_classes = ['drawer__item'] %}
+        {% if has_children %}
+          {% set li_classes = li_classes|merge(['has-children']) %}
+        {% endif %}
+        {% if item.in_active_trail %}
+          {% set li_classes = li_classes|merge(['is-active']) %}
+        {% endif %}
+        {% set submenu_id = 'md-sub-' ~ menu_level ~ '-' ~ loop.index %}
+
+        <li{{item.attributes.addClass(li_classes)}}>
+          {% if has_children %}
+            {% if item.url.isRouted and item.url.routeName == '<nolink>' %}
+              <span class="drawer__nolink">
+                {{ item.title }}
+              </span>
+            {% else %}
+              {% set drawer_tabindex = '-1' %}
+              {% if menu_level == 0 %}
+                <ds-link-with-arrow
+                  ds-text="{{ item.title }}"
+                  ds-variant="standalone"
+                  ds-colour="white"
+                  ds-weight="normal"
+                  ds-icon-position="end"
+                  ds-full-width="true"
+                  class="drawer__link drawer__link--1st-level"
+                  role="button"
+                  ds-href="{{ item.url.toString }}"
+                  {% if item.url.isExternal is defined and item.url.isExternal() %}
+                    ds-target="_blank"
+                  {% else %}
+                    ds-target="_self"
+                  {% endif %}
+                  aria-expanded="false"
+                  aria-controls="{{ submenu_id }}"
+                  tabindex="-1">
+                </ds-link-with-arrow>
+              {% endif %}
+            {% endif %}
+            {{ menus.mobile_links(item.below, create_attribute({'id': submenu_id}), menu_level + 1) }}
+          {% else %}
+            {% set drawer_tabindex = '-1' %}
+            {% if menu_level > 0 %}
+              <ds-link
+                ds-text="{{ item.title }}"
+                ds-variant="standalone"
+                ds-colour="blue"
+                ds-weight="normal"
+                ds-icon="chevron_forward"
+                ds-icon-position="start"
+                class="drawer__link drawer__link--below"
+                role="button"
+                ds-href="{{ item.url.toString }}"
+                {% if item.url.isExternal is defined and item.url.isExternal() %}
+                  ds-target="_blank"
+                {% else %}
+                  ds-target="_self"
+                {% endif %}
+                tabindex="-1">
+              </ds-link>
+            {% else %}
+              <ds-link-with-arrow
+                ds-text="{{ item.title }}"
+                ds-variant="standalone"
+                ds-colour="white"
+                ds-weight="normal"
+                ds-icon-position="end"
+                ds-full-width="true"
+                class="drawer__link drawer__link--1st-level"
+                role="button"
+                ds-href="{{ item.url.toString }}"
+                {% if item.url.isExternal is defined and item.url.isExternal() %}
+                  ds-target="_blank"
+                {% else %}
+                  ds-target="_self"
+                {% endif %}
+                aria-expanded="false"
+                aria-controls="{{ submenu_id }}"
+                tabindex="-1">
+              </ds-link-with-arrow>
+            {% endif %}
+          {% endif %}
+        </li>
+      {% endfor %}
+      </ul>
+  {% endif %}
+{% endmacro %}

@@ -1,0 +1,615 @@
+uuid: b14efbcc-48ad-4da4-959e-77d31d10bc9f
+langcode: en
+status: open
+dependencies:
+  module:
+    - unihelp_webform
+weight: 0
+open: null
+close: null
+uid: 1
+template: false
+archive: false
+id: service_request
+title: 'HelsinkiUni Help service request'
+description: ''
+categories: {  }
+elements: |-
+  has_user_account:
+    '#type': radios
+    '#title': 'Do you have University of Helsinki credentials?'
+    '#title_display': none
+    '#options': yes_no
+    '#required': true
+    '#attributes':
+      data-analytics-action: 'Step 1: Yes/No'
+  user_account_login:
+    '#type': container
+    '#states':
+      visible:
+        ':input[name="has_user_account"]':
+          value: 'Yes'
+    user_account_login_text:
+      '#type': webform_markup
+      '#markup': '<h2 class="ds-heading-xl">Submit a service request in the service request portal</h2><p>To submit a service request, you must log in with your university credentials.</p><p><a href="https://help.helsinki.fi/ess/home/panel:categorization/1113928387/1113927439" target="_blank">Submit a service request</a></p>'
+  request_form:
+    '#type': fieldset
+    '#title': 'Service request form'
+    '#description': '<p>If you do not have University of Helsinki credentials, you can submit a service request using the form below.</p>'
+    '#description_display': before
+    '#states':
+      visible:
+        ':input[name="has_user_account"]':
+          value: 'No'
+    '#attributes':
+      class:
+        - service-request-form-wrapper
+    role:
+      '#type': select
+      '#title': 'I am...'
+      '#options':
+        applicant_applied: 'Applicant: I have submitted an application'
+        applicant_not_applied: 'Applicant: I am planning to apply to the University of Helsinki'
+        student_open_university: 'Open University student'
+        other: Other
+      '#required': true
+      '#attributes':
+        data-analytics-action: 'Step 2: Form Type'
+    contact:
+      '#type': fieldset
+      '#title': 'Contact details'
+      '#title_display': invisible
+      first_name:
+        '#type': textfield
+        '#title': 'First name'
+        '#required': true
+        '#attributes':
+          data-analytics-action: 'Step 3: Contact information filled'
+      last_name:
+        '#type': textfield
+        '#title': 'Last name'
+        '#required': true
+        '#attributes':
+          data-analytics-action: 'Step 3: Contact information filled'
+      email:
+        '#type': email
+        '#title': 'Email address'
+        '#help': '<p>Enter the email address where you want to receive a response.</p>'
+        '#required': true
+        '#attributes':
+          data-analytics-action: 'Step 3: Contact information filled'
+    request_details:
+      '#type': fieldset
+      '#title': 'Request details'
+      '#title_display': invisible
+      programme_applicant_applied:
+        '#type': select
+        '#title': 'Which programme have you applied to?'
+        '#options': study_programmes
+        '#states':
+          visible:
+            ':input[name="role"]':
+              value: applicant_applied
+      programme_applicant_not_applied:
+        '#type': select
+        '#title': 'Which programme are you planning to apply to?'
+        '#options': study_programmes
+        '#states':
+          visible:
+            ':input[name="role"]':
+              value: applicant_not_applied
+      subject_applicant_applied:
+        '#type': select
+        '#title': 'What is your question about?'
+        '#options':
+          application_form: 'Application form'
+          language_skills: 'Language skills'
+          attachments: Attachments
+          results: 'Publication of results/accepting a study place'
+          exam: 'Entrance exams'
+          exam_individual: 'Entrance exams: individual arrangements'
+          other: 'Something else'
+        '#required': true
+        '#states':
+          visible:
+            ':input[name="role"]':
+              value: applicant_applied
+      subject_applicant_not_applied:
+        '#type': select
+        '#title': 'What is your question about?'
+        '#options':
+          application_form: 'Application form'
+          language_skills: 'Language skills'
+          attachments: Attachments
+          application_criteria: Eligibility
+          exam: 'Entrance exams'
+          exam_individual: 'Entrance exams: individual arrangements'
+          additional_competence: 'Acquiring qualifications and completing additional degrees'
+          other: 'Something else'
+        '#required': true
+        '#states':
+          visible:
+            ':input[name="role"]':
+              value: applicant_not_applied
+      subject_student_open_university:
+        '#type': select
+        '#title': 'What is your question about?'
+        '#options':
+          question: 'Questions about studies'
+          registration: Registration
+          certificate: Certificates
+          other: 'Other matter'
+        '#required': true
+        '#states':
+          visible:
+            ':input[name="role"]':
+              value: student_open_university
+      information_international_bachelor_language_skills:
+        '#type': webform_message
+        '#states':
+          visible:
+            - ':input[name="subject_applicant_applied"]':
+                value: language_skills
+              ':input[name="programme_applicant_applied"]':
+                value: international_bachelor
+            - or
+            - ':input[name="subject_applicant_not_applied"]':
+                value: language_skills
+              ':input[name="programme_applicant_not_applied"]':
+                value: international_bachelor
+        '#attributes':
+          class:
+            - form-results-info-text
+        '#message_type': info
+        '#message_message': '<p>Have you read the instructions related to international admissions? <a href="https://www.helsinki.fi/en/admissions-and-education/apply-bachelors-and-masters-programmes/apply-bachelors-programmes/proving-your-english-language-skills" target="_blank">Go to instructions →</a></p>'
+      information_international_bachelor_attachments:
+        '#type': webform_message
+        '#states':
+          visible:
+            - ':input[name="subject_applicant_applied"]':
+                value: attachments
+              ':input[name="programme_applicant_applied"]':
+                value: international_bachelor
+            - or
+            - ':input[name="subject_applicant_not_applied"]':
+                value: attachments
+              ':input[name="programme_applicant_not_applied"]':
+                value: international_bachelor
+        '#attributes':
+          class:
+            - form-results-info-text
+        '#message_type': info
+        '#message_message': '<p>Have you read the instructions related to international admissions? <a href="https://www.helsinki.fi/en/admissions-and-education/apply-bachelors-and-masters-programmes/apply-bachelors-programme-science/required-application-enclosures" target="_blank">Go to instructions →</a></p>'
+      information_international_bachelor_results:
+        '#type': webform_message
+        '#states':
+          visible:
+            - ':input[name="subject_applicant_applied"]':
+                value: results
+              ':input[name="programme_applicant_applied"]':
+                value: international_bachelor
+        '#attributes':
+          class:
+            - form-results-info-text
+        '#message_type': info
+        '#message_message': '<p>Have you read the instructions related to international admissions? <a href="https://www.helsinki.fi/en/admissions-and-education/apply-bachelors-and-masters-programmes/apply-bachelors-programmes/guide-accepted-and-rejected-applicants" target="_blank">Go to instructions →</a></p>'
+      information_international_master_language_skills:
+        '#type': webform_message
+        '#states':
+          visible:
+            - ':input[name="subject_applicant_applied"]':
+                value: language_skills
+              ':input[name="programme_applicant_applied"]':
+                value: international_master
+            - or
+            - ':input[name="subject_applicant_not_applied"]':
+                value: language_skills
+              ':input[name="programme_applicant_not_applied"]':
+                value: international_master
+        '#attributes':
+          class:
+            - form-results-info-text
+        '#message_type': info
+        '#message_message': '<p>Have you read the instructions related to international admissions? <a href="https://www.helsinki.fi/en/admissions-and-education/apply-bachelors-and-masters-programmes/apply-international-masters-programmes/proving-your-english-language-skills" target="_blank">Go to instructions →</a></p>'
+      information_international_master_attachments:
+        '#type': webform_message
+        '#states':
+          visible:
+            - ':input[name="subject_applicant_applied"]':
+                value: attachments
+              ':input[name="programme_applicant_applied"]':
+                value: international_master
+            - or
+            - ':input[name="subject_applicant_not_applied"]':
+                value: attachments
+              ':input[name="programme_applicant_not_applied"]':
+                value: international_master
+        '#attributes':
+          class:
+            - form-results-info-text
+        '#message_type': info
+        '#message_message': '<p>Have you read the instructions related to international admissions? <a href="https://www.helsinki.fi/en/admissions-and-education/apply-bachelors-and-masters-programmes/apply-international-masters-programmes/required-application-attachments" target="_blank">Go to instructions →</a></p>'
+      information_international_master_results:
+        '#type': webform_message
+        '#states':
+          visible:
+            - ':input[name="subject_applicant_applied"]':
+                value: results
+              ':input[name="programme_applicant_applied"]':
+                value: international_master
+        '#attributes':
+          class:
+            - form-results-info-text
+        '#message_type': info
+        '#message_message': '<p>Have you read the instructions related to international admissions? <a href="https://www.helsinki.fi/en/admissions-and-education/apply-bachelors-and-masters-programmes/apply-international-masters-programmes/guide-accepted-and-rejected-applicants" target="_blank">Go to instructions →</a></p>'
+      message:
+        '#type': textarea
+        '#title': 'Write your message here'
+        '#help': '<div class="webform-element-description" id="edit-message--description">Note! Please do not write personal data (e.g. personal identity code or other confidential information).</div>'
+        '#required': true
+      contacted_before:
+        '#type': textfield
+        '#title': 'Have you contacted us before?'
+        '#help': '<p>Please also indicate whether you contacted us by phone, chat or email.</p>'
+        '#states':
+          visible:
+            - ':input[name="role"]':
+                value: applicant_applied
+            - or
+            - ':input[name="role"]':
+                value: other
+    attachments:
+      '#type': fieldset
+      '#title': Attachments
+      '#title_display': invisible
+      attachment_files:
+        '#type': managed_file
+        '#title': 'Attachment files'
+        '#multiple': true
+        '#max_filesize': '10'
+        '#file_extensions': 'jpg jpeg png pdf doc docx'
+    privacy_policy_agree:
+      '#type': checkbox
+      '#title': 'I accept the processing of my data in accordance with the privacy policy'
+      '#description': '<p><a target="_blank" href="https://www.helsinki.fi/en/about-us/processing-data-university/data-protection">Privacy Policy</a></p>'
+      '#required': true
+    captcha_wrapper:
+      '#type': fieldset
+      '#title': Captcha
+      '#title_display': invisible
+      captcha:
+        '#type': captcha
+    actions:
+      '#type': webform_actions
+      '#title': 'Submit button(s)'
+      '#submit__label': 'Send request'
+css: ''
+javascript: ''
+settings:
+  ajax: false
+  ajax_scroll_top: form
+  ajax_progress_type: ''
+  ajax_effect: ''
+  ajax_speed: null
+  page: true
+  page_submit_path: ''
+  page_confirm_path: ''
+  page_theme_name: ''
+  form_title: source_entity_webform
+  form_submit_once: false
+  form_open_message: ''
+  form_close_message: ''
+  form_exception_message: '<p>This form is currently unavailable. Please try again later.</p>'
+  form_previous_submissions: true
+  form_confidential: false
+  form_confidential_message: ''
+  form_disable_remote_addr: false
+  form_convert_anonymous: false
+  form_prepopulate: false
+  form_prepopulate_source_entity: false
+  form_prepopulate_source_entity_required: false
+  form_prepopulate_source_entity_type: ''
+  form_unsaved: false
+  form_disable_back: false
+  form_submit_back: false
+  form_disable_autocomplete: false
+  form_novalidate: false
+  form_disable_inline_errors: false
+  form_required: false
+  form_autofocus: false
+  form_details_toggle: false
+  form_reset: false
+  form_access_denied: default
+  form_access_denied_title: ''
+  form_access_denied_message: ''
+  form_access_denied_attributes: {  }
+  form_file_limit: ''
+  form_file_limit_message: ''
+  form_attributes:
+    data-analytics-category: Unihelp_ServiceRequest
+    data-analytics-identifier-field: role
+  form_method: ''
+  form_action: ''
+  share: false
+  share_node: false
+  share_theme_name: ''
+  share_title: true
+  share_page_body_attributes: {  }
+  submission_label: ''
+  submission_exception_message: ''
+  submission_locked_message: ''
+  submission_log: false
+  submission_excluded_elements: {  }
+  submission_exclude_empty: false
+  submission_exclude_empty_checkbox: false
+  submission_views: {  }
+  submission_views_replace: {  }
+  submission_user_columns: {  }
+  submission_user_duplicate: false
+  submission_access_denied: default
+  submission_access_denied_title: ''
+  submission_access_denied_message: ''
+  submission_access_denied_attributes: {  }
+  previous_submission_message: ''
+  previous_submissions_message: ''
+  autofill: false
+  autofill_message: ''
+  autofill_excluded_elements: {  }
+  wizard_progress_bar: true
+  wizard_progress_pages: false
+  wizard_progress_percentage: false
+  wizard_progress_link: false
+  wizard_progress_states: false
+  wizard_start_label: ''
+  wizard_preview_link: false
+  wizard_confirmation: true
+  wizard_confirmation_label: ''
+  wizard_auto_forward: true
+  wizard_auto_forward_hide_next_button: false
+  wizard_keyboard: true
+  wizard_track: ''
+  wizard_prev_button_label: ''
+  wizard_next_button_label: ''
+  wizard_toggle: false
+  wizard_toggle_show_label: ''
+  wizard_toggle_hide_label: ''
+  wizard_page_type: container
+  wizard_page_title_tag: h2
+  preview: 0
+  preview_label: ''
+  preview_title: ''
+  preview_message: ''
+  preview_attributes: {  }
+  preview_excluded_elements: {  }
+  preview_exclude_empty: true
+  preview_exclude_empty_checkbox: false
+  draft: none
+  draft_multiple: false
+  draft_auto_save: false
+  draft_saved_message: ''
+  draft_loaded_message: ''
+  draft_pending_single_message: ''
+  draft_pending_multiple_message: ''
+  confirmation_type: none
+  confirmation_url: ''
+  confirmation_title: 'Service request sent successfully!'
+  confirmation_message: '<p>Service request sent successfully!</p><p>You will receive a confirmation of the service request to the email address you provided. We will respond to your message as soon as possible.</p>'
+  confirmation_attributes: {  }
+  confirmation_back: false
+  confirmation_back_label: ''
+  confirmation_back_attributes: {  }
+  confirmation_exclude_query: false
+  confirmation_exclude_token: false
+  confirmation_update: false
+  limit_total: null
+  limit_total_interval: null
+  limit_total_message: ''
+  limit_total_unique: false
+  limit_user: null
+  limit_user_interval: null
+  limit_user_message: ''
+  limit_user_unique: false
+  entity_limit_total: null
+  entity_limit_total_interval: null
+  entity_limit_user: null
+  entity_limit_user_interval: null
+  purge: none
+  purge_days: null
+  results_disabled: true
+  results_disabled_ignore: false
+  results_customize: false
+  token_view: false
+  token_update: false
+  token_delete: false
+  serial_disabled: false
+access:
+  create:
+    roles:
+      - anonymous
+      - authenticated
+    users: {  }
+    permissions: {  }
+  view_any:
+    roles: {  }
+    users: {  }
+    permissions: {  }
+  update_any:
+    roles: {  }
+    users: {  }
+    permissions: {  }
+  delete_any:
+    roles: {  }
+    users: {  }
+    permissions: {  }
+  purge_any:
+    roles: {  }
+    users: {  }
+    permissions: {  }
+  view_own:
+    roles: {  }
+    users: {  }
+    permissions: {  }
+  update_own:
+    roles: {  }
+    users: {  }
+    permissions: {  }
+  delete_own:
+    roles: {  }
+    users: {  }
+    permissions: {  }
+  administer:
+    roles: {  }
+    users: {  }
+    permissions: {  }
+  test:
+    roles: {  }
+    users: {  }
+    permissions: {  }
+  configuration:
+    roles: {  }
+    users: {  }
+    permissions: {  }
+handlers:
+  efecte_local:
+    id: efecte_webform_handler
+    handler_id: efecte_local
+    label: 'Efecte service request LOCAL'
+    notes: 'Handler for posting data to localhost (mock API)'
+    status: false
+    conditions: {  }
+    weight: 2
+    settings:
+      efecte_endpoint_url: 'http://host.docker.internal:3001'
+      efecte_api_key: placeholder_local_api_key
+      subject: '[webform_submission:webform:title] – [webform_submission:values:role] – [webform_submission:values:subject_applicant_applied][webform_submission:values:subject_applicant_not_applied][webform_submission:values:subject_student_open_university]'
+      message_body: "[webform_submission:values:role]\r\n[webform_submission:values:programme_applicant_applied][webform_submission:values:programme_applicant_not_applied]\r\n[webform_submission:values:subject_applicant_applied][webform_submission:values:subject_applicant_not_applied][webform_submission:values:subject_student_open_university]\r\n[webform_submission:values:contacted_before]\r\n\r\n[webform_submission:values:message]"
+      field_mappings:
+        -
+          fields:
+            supportGroup: SG-00000186
+            unit: UNIT-00000008
+          condition:
+            -
+              role: applicant_applied
+              programme_applicant_applied: doctoral_programme
+            - or
+            -
+              role: applicant_not_applied
+              programme_applicant_not_applied: doctoral_programme
+        -
+          fields:
+            supportGroup: SG-00000236
+            unit: UNIT-00000008
+          condition:
+            -
+              role: applicant_applied
+              programme_applicant_applied: international_master
+            - or
+            -
+              role: applicant_not_applied
+              programme_applicant_not_applied: international_master
+        -
+          fields:
+            supportGroup: SG-00000096
+            unit: UNIT-00000008
+          condition:
+            -
+              role: applicant_applied
+            - or
+            -
+              role: applicant_not_applied
+        -
+          fields:
+            supportGroup: SG-00000188
+            unit: UNIT-00000008
+          condition:
+            -
+              role: student_open_university
+        -
+          fields:
+            supportGroup: SG-00000604
+            unit: UNIT-00000118
+          condition:
+            -
+              role: other
+  efecte_prod:
+    id: efecte_webform_handler
+    handler_id: efecte_prod
+    label: 'Efecte service request PROD'
+    notes: 'Handler for posting data to Efecte production API'
+    status: false
+    conditions: {  }
+    weight: 0
+    settings:
+      efecte_endpoint_url: 'https://gw.api.helsinki.fi/efecte/'
+      efecte_api_key: PLACEHOLDER_API_KEY_MANAGED_VIA_KEY_MODULE
+      subject: '[webform_submission:webform:title] – [webform_submission:values:role] – [webform_submission:values:subject_applicant_applied][webform_submission:values:subject_applicant_not_applied][webform_submission:values:subject_student_open_university]'
+      message_body: "[webform_submission:values:role]\r\n[webform_submission:values:programme_applicant_applied][webform_submission:values:programme_applicant_not_applied]\r\n[webform_submission:values:subject_applicant_applied][webform_submission:values:subject_applicant_not_applied][webform_submission:values:subject_student_open_university]\r\n[webform_submission:values:contacted_before]\r\n\r\n[webform_submission:values:message]"
+      field_mappings:
+        -
+          fields:
+            supportGroup: SG-00000186
+            unit: UNIT-00000008
+          condition:
+            -
+              role: applicant_applied
+              programme_applicant_applied: doctoral_programme
+            - or
+            -
+              role: applicant_not_applied
+              programme_applicant_not_applied: doctoral_programme
+        -
+          fields:
+            supportGroup: SG-00000236
+            unit: UNIT-00000008
+          condition:
+            -
+              role: applicant_applied
+              programme_applicant_applied: international_master
+            - or
+            -
+              role: applicant_not_applied
+              programme_applicant_not_applied: international_master
+        -
+          fields:
+            supportGroup: SG-00000096
+            unit: UNIT-00000008
+          condition:
+            -
+              role: applicant_applied
+            - or
+            -
+              role: applicant_not_applied
+        -
+          fields:
+            supportGroup: SG-00000188
+            unit: UNIT-00000008
+          condition:
+            -
+              role: student_open_university
+        -
+          fields:
+            supportGroup: SG-00000604
+            unit: UNIT-00000118
+          condition:
+            -
+              role: other
+  efecte_test:
+    id: efecte_webform_handler
+    handler_id: efecte_test
+    label: 'Efecte service request TEST'
+    notes: 'Handler for posting data to Efecte test API'
+    status: false
+    conditions: {  }
+    weight: 1
+    settings:
+      efecte_endpoint_url: 'https://gw-api-test.it.helsinki.fi/efecte/'
+      efecte_api_key: PLACEHOLDER_API_KEY_MANAGED_VIA_KEY_MODULE
+      subject: '[webform_submission:webform:title] – [webform_submission:values:role] – [webform_submission:values:subject_applicant_applied][webform_submission:values:subject_applicant_not_applied][webform_submission:values:subject_student_open_university]'
+      message_body: "[webform_submission:values:role]\r\n[webform_submission:values:programme_applicant_applied][webform_submission:values:programme_applicant_not_applied]\r\n[webform_submission:values:subject_applicant_applied][webform_submission:values:subject_applicant_not_applied][webform_submission:values:subject_student_open_university]\r\n[webform_submission:values:contacted_before]\r\n\r\n[webform_submission:values:message]"
+      field_mappings:
+        -
+          fields:
+            supportGroup: SG-00000219
+            unit: UNIT-9
+variants: {  }

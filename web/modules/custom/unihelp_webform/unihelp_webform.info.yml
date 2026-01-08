@@ -1,0 +1,11 @@
+name: 'UniHelp Webform'
+type: module
+description: 'Webform extensions for UniHelp.'
+package: Unihelp
+core_version_requirement: ^11.1
+
+dependencies:
+  - webform:webform
+
+interface translation project: unihelp_webform
+interface translation server pattern: modules/custom/unihelp_webform/translations/%language.po

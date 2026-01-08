@@ -1,0 +1,9 @@
+uuid: 2ebaec7d-b77f-4298-ab0b-ad850bb6cc64
+langcode: en
+status: true
+dependencies: {  }
+id: sv
+label: Swedish
+direction: ltr
+weight: -9
+locked: false

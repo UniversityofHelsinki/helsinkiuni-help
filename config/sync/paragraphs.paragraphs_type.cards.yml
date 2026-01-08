@@ -1,0 +1,10 @@
+uuid: f2d4bdc3-04aa-49af-adcc-2e5566c58484
+langcode: en
+status: true
+dependencies: {  }
+id: cards
+label: Cards
+icon_uuid: null
+icon_default: null
+description: ''
+behavior_plugins: {  }

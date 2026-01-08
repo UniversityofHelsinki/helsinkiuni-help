@@ -1,0 +1,2 @@
+label: Nimi
+description: "Lisää nimi some-linkin kuvakkeelle. Kenttää ei näytetä käyttöliittymässä vaan sitä käytetään kuvakkeen valitsemiseen Design Systeemistä. Saatavilla oleviin arvoihin kuuluu: \r\n<ul>\r\n<li>facebook</li>\r\n<li>instagram</li>\r\n<li>linkedin</li>\r\n<li>tiktok</li>\r\n<li>youtube</li>\r\n<li>bluesky</li>\r\n</ul>"

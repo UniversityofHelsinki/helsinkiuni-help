@@ -1,0 +1,31 @@
+@use '@uh-design-system/component-library/dist/styles/mixins.scss' as mixins;
+
+.breadcrumbs {
+  display: flex;
+  position: relative;
+  width: auto;
+
+  .breadcrumb-container {
+    display: flex;
+    font-family: var(--main-font-family);
+    flex-wrap: wrap;
+    list-style-type: none;
+    margin: 0;
+    padding: 20px 0 16px;
+
+    @include mixins.dsBreakpointUpFrom('medium') {
+      padding: 24px 0 16px;
+    }
+  }
+
+  .breadcrumb-item {
+    font-size: 0.9375rem;
+    line-height: 20px;
+    align-items: center;
+    display: flex;
+    font-weight: 600;
+    font-family: var(--main-font-family);
+    margin-bottom: var(--ds-spacing-xSmall);
+    letter-spacing: -0.5px;
+  }
+}

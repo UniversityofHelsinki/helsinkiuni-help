@@ -1,0 +1,315 @@
+# Swedish translations for unihelp theme
+msgid ""
+msgstr ""
+"Project-Id-Version: unihelp\n"
+"POT-Creation-Date: 2025-11-10 12:00+0000\n"
+"Language: sv\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# Form validation messages (i18n/index.js)
+msgctxt "form"
+msgid "This field is required."
+msgstr "Detta fält är obligatoriskt."
+
+msgctxt "form"
+msgid "Please enter a valid email address."
+msgstr "Ange en giltig e-postadress."
+
+msgctxt "form"
+msgid "Please enter a valid phone number."
+msgstr "Ange ett giltigt telefonnummer."
+
+msgctxt "form"
+msgid "This field is too short."
+msgstr "Detta fält är för kort."
+
+msgctxt "form"
+msgid "This field is too long."
+msgstr "Detta fält är för långt."
+
+msgctxt "form"
+msgid "Please match the requested format."
+msgstr "Matcha det begärda formatet."
+
+msgctxt "form"
+msgid "Please check this field."
+msgstr "Kontrollera detta fält."
+
+msgctxt "form"
+msgid "Fill in this field."
+msgstr "Fyll i detta fält."
+
+# Search UI (i18n/index.js)
+msgctxt ""
+msgid "University of Helsinki"
+msgstr "Helsingfors universitet"
+
+msgctxt ""
+msgid "This AI-powered search engine crawls the University of Helsinki website (helsinki.fi), the Studies Service and Instructions for Teaching websites as well as the Flamma intranet for information. The search does not cover the Helsinki University Library or IT Centre websites."
+msgstr "Sökmotorn söker med hjälp av AI efter information på Helsingfors universitets huvudsida (helsinki.fi), i delen Instruktioner i Studietjänsten, på Flamma och i Instruktioner för undervisning. Sökfunktionen söker inte efter anvisningar eller information på Helsingfors universitets biblioteks eller IT-Helpdesks sidor."
+
+msgctxt ""
+msgid "Give feedback"
+msgstr "Ge feedback"
+
+msgctxt "search"
+msgid "Read more"
+msgstr "Läs mer"
+
+msgctxt "search"
+msgid "Please note that this is an AI-generated summary and it may occasionally contain errors. It is always a good idea to verify important information from the original sources."
+msgstr "Observera att detta är en AI-genererad sammanfattning och att den ibland kan innehålla fel. Det är alltid en bra idé att verifiera viktig information från de ursprungliga källorna."
+
+msgctxt "search"
+msgid "Close"
+msgstr "Stäng"
+
+msgctxt "search"
+msgid "This is an AI-generated summary, which may contain errors."
+msgstr "Detta är en AI-genererad sammanfattning som kan innehålla fel."
+
+msgctxt "search"
+msgid "The information has been retrieved from the University of Helsinki main website (helsinki.fi), Flamma, and Study Services."
+msgstr "Informationen har hämtats från Helsingfors universitets huvudsida (helsinki.fi), Flamma och Studietjänster."
+
+msgctxt "search"
+msgid "Attention:"
+msgstr "Observera:"
+
+msgctxt "search"
+msgid "This summary was generated using AI and may contain errors. Sources include the University of Helsinki website (helsinki.fi), as well as Flamma and Study Services."
+msgstr "Denna sammanfattning har skapats med hjälp av AI och kan innehålla fel. Källor inkluderar Helsingfors universitets webbplats (helsinki.fi) samt Flamma- och Studietjänster."
+
+msgctxt "search"
+msgid "Filter accordion expanded."
+msgstr "Filtermeny expanderad."
+
+msgctxt "search"
+msgid "Filter accordion collapsed."
+msgstr "Filtermeny kollapsad."
+
+msgctxt "search"
+msgid "Filters changed"
+msgstr "Filter ändrade."
+
+msgctxt "search"
+msgid "Select filters to use the function."
+msgstr "Välj filter för att använda funktionen."
+
+msgctxt "search"
+msgid "No filters selected"
+msgstr "Inga filter valda"
+
+msgctxt "search"
+msgid "Clear active filters"
+msgstr "Rensa aktiva filter"
+
+msgctxt "search"
+msgid "All"
+msgstr "Alla"
+
+msgctxt "search"
+msgid "@count filters selected"
+msgstr "@count filter valda"
+
+msgctxt "search"
+msgid "1 filter selected"
+msgstr "1 filter valt"
+
+msgctxt "search"
+msgid "What would you like to know?"
+msgstr "Vad vill du veta?"
+
+msgctxt "search"
+msgid "Ask a question or enter a search term"
+msgstr "Ställ en fråga eller ange ett sökord"
+
+msgctxt "search"
+msgid "Clear search input"
+msgstr "Rensa sökinmatning"
+
+msgctxt "search"
+msgid "Search"
+msgstr "Sök"
+
+msgctxt "search"
+msgid "No search results. Clear your search and try again."
+msgstr "Inga sökresultat. Rensa din sökning och försök igen."
+
+msgctxt "search"
+msgid "Preview content"
+msgstr "Förhandsgranska innehåll"
+
+msgctxt "search"
+msgid "Last edited"
+msgstr "Senast redigerad"
+
+msgctxt "search"
+msgid "Search results"
+msgstr "Sökresultat"
+
+msgctxt "search"
+msgid "@total results."
+msgstr "@total resultat."
+
+msgctxt "search"
+msgid "Showing @shown"
+msgstr "Visar @shown"
+
+msgctxt "search"
+msgid "Show more search results"
+msgstr "Visa fler sökresultat"
+
+msgctxt "search"
+msgid "Something went wrong. Please refresh the page or try searching again in a moment."
+msgstr "Något gick fel. Uppdatera sidan eller försök söka igen om en stund."
+
+msgctxt "search"
+msgid "No relevant information was found for this query."
+msgstr "Ingen relevant information hittades för denna fråga."
+
+msgctxt "search"
+msgid "Result summary"
+msgstr "Resultatsammanfattning"
+
+msgctxt "search"
+msgid "Hide summary"
+msgstr "Dölj sammanfattning"
+
+msgctxt "search"
+msgid "Show summary"
+msgstr "Visa sammanfattning"
+
+msgctxt "search"
+msgid "This summary was generated using AI search. Sources include the University of Helsinki main page, Study Services, Flamma, and teaching guidelines."
+msgstr "Denna sammanfattning genererades med AI-sökning. Källor inkluderar Helsingfors universitets huvudsida, Studietjänster, Flamma och undervisningsriktlinjer."
+
+msgctxt "search"
+msgid "Sources"
+msgstr "Källor"
+
+msgctxt "search"
+msgid "An AI summary isn't available for this query."
+msgstr "En AI-sammanfattning är inte tillgänglig för denna fråga."
+
+msgctxt "search"
+msgid "Role:"
+msgstr "Roll:"
+
+msgctxt "search"
+msgid "Applicant"
+msgstr "Sökande"
+
+msgctxt "search"
+msgid "Student"
+msgstr "Student"
+
+msgctxt "search"
+msgid "Teacher"
+msgstr "Lärare"
+
+msgctxt "search"
+msgid "Researcher"
+msgstr "Forskare"
+
+msgctxt "search"
+msgid "Employee"
+msgstr "Anställd"
+
+msgctxt "search"
+msgid "Other"
+msgstr "Annan"
+
+msgctxt "search"
+msgid "Clear role selection"
+msgstr "Rensa rollval"
+
+msgctxt "search"
+msgid "Search results update"
+msgstr "Uppdatering av sökresultat"
+
+msgctxt "search"
+msgid "results found."
+msgstr "resultat hittades."
+
+msgctxt "search"
+msgid "@value removed from @filter filter"
+msgstr "@value borttaget från @filter-filter"
+
+msgctxt "search"
+msgid "@value selected in @filter filter"
+msgstr "@value valt i @filter-filter"
+
+msgctxt "search"
+msgid "@value deselected in @filter filter"
+msgstr "@value avvalt i @filter-filter"
+
+msgctxt "search"
+msgid "Select option"
+msgstr "Välj alternativ"
+
+msgctxt "search"
+msgid "Site"
+msgstr "Webbplats"
+
+msgctxt "search"
+msgid "Degree programme"
+msgstr "Utbildningsprogram"
+
+msgctxt "search"
+msgid "Faculty"
+msgstr "Fakultet"
+
+msgctxt "search"
+msgid "Filters"
+msgstr "Filter"
+
+msgctxt "search"
+msgid "No more results."
+msgstr "Inga fler resultat."
+
+msgctxt "search"
+msgid "more results loaded."
+msgstr "fler resultat laddade."
+
+msgctxt "search"
+msgid "now visible."
+msgstr "nu synligt."
+
+msgctxt "search"
+msgid "Apply Filters"
+msgstr "Tillämpa filter"
+
+msgctxt "search"
+msgid "Clear all filters"
+msgstr "Rensa alla filter"
+
+msgctxt "search"
+msgid "Clear filters"
+msgstr "Rensa filter"
+
+msgctxt "search"
+msgid "Cleared @filter filter"
+msgstr "Rensade @filter-filter"
+
+msgctxt "search"
+msgid "Selected Filters"
+msgstr "Valda filter"
+
+msgctxt "search"
+msgid "The search phrase language was detected to be different from the page language. <a href=\"@url\">Search in @language</a>"
+msgstr "Sökfrasens språk upptäcktes vara ett annat än sidans språk. <a href=\"@url\">Sök på @language</a>"
+
+msgctxt "search"
+msgid "Finnish"
+msgstr "Finska"
+
+msgctxt "search"
+msgid "Swedish"
+msgstr "Svenska"
+
+msgctxt "search"
+msgid "English"
+msgstr "Engelska"

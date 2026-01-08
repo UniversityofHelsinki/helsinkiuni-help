@@ -1,0 +1,28 @@
+uuid: 2dd57fbf-d90d-473f-81d5-6f33963e6db4
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.paragraph.footer
+    - field.field.paragraph.cards.field_body_text
+    - field.field.paragraph.cards.field_card_type
+    - field.field.paragraph.cards.field_paragraphs
+    - field.field.paragraph.cards.field_title
+    - paragraphs.paragraphs_type.cards
+id: paragraph.cards.footer
+targetEntityType: paragraph
+bundle: cards
+mode: footer
+content:
+  field_title:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  field_body_text: true
+  field_card_type: true
+  field_paragraphs: true

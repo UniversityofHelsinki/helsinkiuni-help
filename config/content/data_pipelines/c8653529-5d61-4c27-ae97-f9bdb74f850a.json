@@ -1,0 +1,75 @@
+{
+    "_links": {
+        "self": {
+            "href": "https:\/\/unihelp.ddev.site\/fi\/admin\/content\/datasets\/manage\/15?_format=hal_json"
+        },
+        "type": {
+            "href": "https:\/\/unihelp.ddev.site\/rest\/type\/data_pipelines\/json_uri_timestamp:uri"
+        }
+    },
+    "id": [
+        {
+            "value": 15
+        }
+    ],
+    "uuid": [
+        {
+            "value": "c8653529-5d61-4c27-ae97-f9bdb74f850a"
+        }
+    ],
+    "source": [
+        {
+            "value": "json_uri_timestamp:uri"
+        }
+    ],
+    "name": [
+        {
+            "value": "www.helsinki.fi dataset (SV)"
+        }
+    ],
+    "machine_name": [
+        {
+            "value": "www_helsinki_fi_dataset_sv"
+        }
+    ],
+    "pipeline": [
+        {
+            "value": "www_helsinki_fi_pipeline_sv"
+        }
+    ],
+    "published": [
+        {
+            "value": true
+        }
+    ],
+    "status": [
+        {
+            "value": "initial"
+        }
+    ],
+    "destinations": [
+        {
+            "target_id": "elasticsearch"
+        }
+    ],
+    "batch_size": [
+        {
+            "value": 100
+        }
+    ],
+    "invalid_values": [
+        {
+            "value": "retain"
+        }
+    ],
+    "json_uri_timestamp_uri": [
+        {
+            "uri": "https:\/\/www.helsinki.fi\/sv\/api\/unihelp",
+            "title": "",
+            "options": []
+        }
+    ],
+    "_dcd_metadata": {
+        "export_timestamp": 1763673642
+    }
+}

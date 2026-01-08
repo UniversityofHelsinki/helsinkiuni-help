@@ -1,0 +1,21 @@
+@use '@uh-design-system/component-library/dist/styles/mixins.scss' as mixins;
+
+.branding-block {
+  align-items: center;
+  display: flex;
+  margin-right: auto;
+
+  .logo {
+    display: flex;
+
+    svg {
+      height: auto;
+      width: 120px;
+      fill: var(--ds-palette-black-95);
+
+      @include mixins.dsBreakpointUpFrom('medium') {
+        width: 160px;
+      }
+    }
+  }
+}

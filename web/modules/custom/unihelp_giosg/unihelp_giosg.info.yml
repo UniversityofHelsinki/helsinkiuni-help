@@ -1,0 +1,6 @@
+name: 'UniHelp Giosg'
+type: module
+description: 'Provides Giosg chat widget integration on non-administrative pages'
+package: Unihelp
+core_version_requirement: ^10 || ^11
+

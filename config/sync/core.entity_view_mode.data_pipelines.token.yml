@@ -1,0 +1,11 @@
+uuid: 5d0b9582-19d8-414c-a71d-9cba236b87fe
+langcode: en
+status: true
+dependencies:
+  module:
+    - data_pipelines
+id: data_pipelines.token
+label: Token
+description: null
+targetEntityType: data_pipelines
+cache: true

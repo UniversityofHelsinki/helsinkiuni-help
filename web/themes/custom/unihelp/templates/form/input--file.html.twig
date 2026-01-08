@@ -1,0 +1,18 @@
+<label class="{{ attributes.class | join(' ') }} input-button" for="{{ attributes.id }}">
+  <ds-icon ds-name="attach_file_add"></ds-icon>
+  {{ element['#title'] }}
+  <input
+    type="file"
+    id="{{ attributes.id }}"
+    name="{{ attributes.name }}"
+    class="visually-hidden-file-input"
+    {{ attributes|without('type', 'id', 'name', 'class') }}
+    {% if element['#required'] %}required{% endif %}
+    {% if attributes.multiple %}multiple{% endif %}
+    data-drupal-selector="{{ attributes['data-drupal-selector'] }}"
+    {% if attributes['data-drupal-states'] is defined and attributes['data-drupal-states'] %}
+      data-drupal-states="{{ attributes['data-drupal-states']|raw }}"
+    {% endif %}
+  />
+</label>
+{{ children }}

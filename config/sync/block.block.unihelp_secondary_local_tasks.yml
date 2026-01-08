@@ -1,0 +1,22 @@
+uuid: 485f1f70-46f6-46a0-9347-1dd569ee4794
+langcode: en
+status: true
+dependencies:
+  theme:
+    - unihelp
+_core:
+  default_config_hash: ydSxdq7R66I8UMC460rOzlfzvlUL4VRbdwc6z9DWaUI
+id: unihelp_secondary_local_tasks
+theme: unihelp
+region: top
+weight: -6
+provider: null
+plugin: local_tasks_block
+settings:
+  id: local_tasks_block
+  label: 'Secondary tabs'
+  label_display: '0'
+  provider: core
+  primary: false
+  secondary: true
+visibility: {  }

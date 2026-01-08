@@ -1,0 +1,13 @@
+uuid: 53bde10d-b1e5-453a-8577-e95c7d1cf9fa
+langcode: en
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: 92bXZdyYJ5xqukdfmGRr_CYcwm1vfuS8b8aJ7X_G7E0
+id: taxonomy_term
+label: 'Taxonomy term'
+tags:
+  canonical_url: '[term:url]'
+  description: '[term:description]'
+  robots: noindex
+  title: '[term:name] | [site:name]'

@@ -1,0 +1,12 @@
+uuid: 894ef247-8091-4ff4-9e80-7a9a1e49430e
+langcode: en
+status: true
+dependencies: {  }
+id: giosg
+uc_id: A8nRgUy5dQAtaQ
+label: Giosg
+javascripts: {  }
+attachments: {  }
+libraries:
+  - unihelp_giosg/giosg_widget
+weight: 0

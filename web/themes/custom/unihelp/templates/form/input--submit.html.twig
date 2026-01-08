@@ -1,0 +1,14 @@
+<label class="{{ attributes.class | join(' ') }} submit-button" for="{{ attributes.id }}">
+  {{ element['#value'] }}
+  <input
+    type="submit"
+    id="{{ attributes.id }}"
+    name="{{ attributes.name }}"
+    class="{{ attributes.class | join(' ') }} visually-hidden-file-input"
+    {{ attributes|without('type', 'id', 'name', 'class') }}
+    {% if element['#required'] %}required{% endif %}
+    {% if attributes.multiple %}multiple{% endif %}
+  />
+  <ds-icon ds-name="send_fill"></ds-icon>
+</label>
+{{ children }}

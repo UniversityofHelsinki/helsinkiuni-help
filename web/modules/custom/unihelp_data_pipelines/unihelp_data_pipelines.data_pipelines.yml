@@ -1,0 +1,905 @@
+################################################################################
+# Unihelp Data Pipelines                                                       #
+#                                                                              #
+# YAML configuration for data pipelines used to extract, transform, and load   #
+# data into Elasticsearch for the Unihelp platform.                            #
+#                                                                              #
+################################################################################
+
+### START TEMPLATE
+#
+# Contains reusable yaml templates that could be re-used in the pipeline
+# definitions.
+#
+# Example usage:
+#   destinationSettings:
+#     unihelp_elasticsearch:
+#       settings:
+#          analysis:
+#            analyzer:
+#              language_analyzer: *finnish_analyzer
+#
+unihelp_template_pipeline:
+  label: 'Unihelp template pipeline (Template only! DO NOT USE!)'
+  destinationSettings:
+    unihelp_elasticsearch:
+      settings:
+          analysis:
+            analyzer:
+              # Define the reusable Finnish language analyzer yaml template.
+              # Extend and improve the finnish language analyzer.
+              finnish_analyzer: &finnish_analyzer
+                tokenizer: finnish
+                filter:
+                  - lowercase
+                  - raudikko
+                char_filter:
+                  - html_strip
+              # Define the reusable English language analyzer yaml template.
+              # Extend and improve the english language analyzer.
+              english_analyzer: &english_analyzer
+                type: english
+                char_filter:
+                  - html_strip
+              # Define the reusable Swedish language analyzer yaml template.
+              # Extend and improve the swedish language analyzer.
+              swedish_analyzer: &swedish_analyzer
+                type: swedish
+                char_filter:
+                  - html_strip
+
+      mappings:
+        # Define reusable dynamic template settings.
+        dynamic_templates: &dynamic_templates
+          # Match field patterns that should use keyword type.
+          - keyword_fields:
+              match:
+                - url
+                - type
+                - langcode
+                - site
+                - audience
+                - breadcrumbs
+              mapping:
+                type: keyword
+                ignore_above: 256
+          # Match field name that should use embedding type.
+          - embedding_fields:
+              match:
+                - embeddings
+              mapping:
+                type: nested
+                properties:
+                  text:
+                    type: text
+                    index: false
+                  embedding_vector:
+                    type: dense_vector
+                    dims: 1536
+                    index: true
+                    similarity: cosine
+          # Match all text fields that should use a language analyzer.
+          - language_analyzed_fields:
+              match_mapping_type: string
+              mapping:
+                type: text
+                # The specific language analyzer is defined per pipeline.
+                analyzer: language_analyzer
+                fields:
+                  keyword:
+                    type: keyword
+                    ignore_above: 256
+
+### END TEMPLATE
+
+#############################################################################
+# Studies Helsinki Pipelines                                                #
+#############################################################################
+
+# Studies Helsinki Articles/Instructions (EN) pipeline.
+studies_helsinki_articles_pipeline_en:
+  label: 'Studies Helsinki Articles Pipeline (EN)'
+  transforms:
+    field:
+      id:
+        - plugin: remap_field_name
+          as: '_id'
+      body:
+        - plugin: reduce
+          field: 'processed'
+      field_article_domain:
+        - plugin: reduce
+          field: meta.drupal_internal__target_id
+          fallback_value: ''
+        - plugin: map
+          map:
+            guide_student_helsinki_fi: studies.helsinki.fi
+            guide_teacher_helsinki_fi: teaching.helsinki.fi
+        - plugin: remap_field_name
+          as: site
+      field_article_paragraph:
+        - plugin: reduce_list_fields
+          fields:
+            - field_paragraph_title
+            - field_paragraph_body.processed
+            - field_paragraph_degree_programme:
+              - name
+            - field_paragraph_faculty:
+              - name
+      path:
+        - plugin: reduce
+          field: 'alias'
+          fallback_value: ''
+        - plugin: prefix
+          prefix_pattern: 'https://{site}/instructions'
+        - plugin: remap_field_name
+          as: url
+      # Generate the embeddings after we have done all field transformations.
+      embeddings: &studies_helsinki_embeddings
+        - plugin: generate_embedding_chunks
+          fields:
+            - body
+            - field_article_paragraph
+          context_fields:
+            - title
+          context_nested_fields:
+            - field_paragraph_degree_programme
+            - field_paragraph_title
+    record:
+      - plugin: skip
+        field: langcode
+        value: en
+        not_equals: TRUE
+      - plugin: skip
+        field: status
+        value: false
+      - plugin: skip_unmodified
+        index_name: studies_helsinki_articles_dataset_en
+        id_field: id
+        check_field: changed
+      - plugin: remove
+        fields:
+          - links
+  destinationSettings:
+    unihelp_elasticsearch:
+      settings:
+          analysis:
+            analyzer:
+              language_analyzer: *finnish_analyzer
+      mappings:
+        dynamic_templates: *dynamic_templates
+
+# Studies Helsinki Articles/Instructions (FI) pipeline.
+studies_helsinki_articles_pipeline_fi:
+  label: 'Studies Helsinki Articles Pipeline (FI)'
+  transforms:
+    field:
+      id:
+        - plugin: remap_field_name
+          as: '_id'
+      body:
+        - plugin: reduce
+          field: 'processed'
+      field_article_domain:
+        - plugin: reduce
+          field: meta.drupal_internal__target_id
+          fallback_value: ''
+        - plugin: map
+          map:
+            guide_student_helsinki_fi: studies.helsinki.fi
+            guide_teacher_helsinki_fi: teaching.helsinki.fi
+        - plugin: remap_field_name
+          as: site
+      field_article_paragraph:
+        - plugin: reduce_list_fields
+          fields:
+            - field_paragraph_title
+            - field_paragraph_body.processed
+            - field_paragraph_degree_programme:
+              - name
+            - field_paragraph_faculty:
+              - name
+      path:
+        - plugin: reduce
+          field: 'alias'
+          fallback_value: ''
+        - plugin: prefix
+          prefix_pattern: 'https://{site}/ohjeet'
+        - plugin: remap_field_name
+          as: url
+      # Generate the embeddings after we have done all field transformations.
+      embeddings: *studies_helsinki_embeddings
+    record:
+      - plugin: skip
+        field: langcode
+        value: fi
+        not_equals: TRUE
+      - plugin: skip
+        field: status
+        value: false
+      - plugin: skip_unmodified
+        index_name: studies_helsinki_articles_dataset_fi
+        id_field: id
+        check_field: changed
+      - plugin: remove
+        fields:
+          - links
+  destinationSettings:
+    unihelp_elasticsearch:
+      settings:
+          analysis:
+            analyzer:
+              language_analyzer: *finnish_analyzer
+      mappings:
+        dynamic_templates: *dynamic_templates
+
+# Studies Helsinki Articles/Instructions (SV) pipeline.
+studies_helsinki_articles_pipeline_sv:
+  label: 'Studies Helsinki Articles Pipeline (SV)'
+  transforms:
+    field:
+      id:
+        - plugin: remap_field_name
+          as: '_id'
+      body:
+        - plugin: reduce
+          field: 'processed'
+      field_article_domain:
+        - plugin: reduce
+          field: meta.drupal_internal__target_id
+          fallback_value: ''
+        - plugin: map
+          map:
+            guide_student_helsinki_fi: studies.helsinki.fi
+            guide_teacher_helsinki_fi: teaching.helsinki.fi
+        - plugin: remap_field_name
+          as: site
+      field_article_paragraph:
+        - plugin: reduce_list_fields
+          fields:
+            - field_paragraph_title
+            - field_paragraph_body.processed
+            - field_paragraph_degree_programme:
+              - name
+            - field_paragraph_faculty:
+              - name
+      path:
+        - plugin: reduce
+          field: 'alias'
+          fallback_value: ''
+        - plugin: prefix
+          prefix_pattern: 'https://{site}/instruktioner'
+        - plugin: remap_field_name
+          as: url
+      # Generate the embeddings after we have done all field transformations.
+      embeddings: *studies_helsinki_embeddings
+    record:
+      - plugin: skip
+        field: langcode
+        value: sv
+        not_equals: TRUE
+      - plugin: skip
+        field: status
+        value: false
+      - plugin: skip_unmodified
+        index_name: studies_helsinki_articles_dataset_sv
+        id_field: id
+        check_field: changed
+      - plugin: remove
+        fields:
+          - links
+  destinationSettings:
+    unihelp_elasticsearch:
+      settings:
+          analysis:
+            analyzer:
+              language_analyzer: *swedish_analyzer
+      mappings:
+        dynamic_templates: *dynamic_templates
+
+#############################################################################
+# Helsinki.Fi Pipelines                                                     #
+#############################################################################
+
+# Www.Helsinki.Fi (FI) pipeline.
+www_helsinki_fi_pipeline_fi:
+  label: 'Www.Helsinki.Fi Pipeline (fi)'
+  transforms:
+    field:
+      id:
+        - plugin: remap_field_name
+          as: '_id'
+      title:
+        - plugin: reduce
+          field: 'fi'
+          fallback_value: ''
+      rendered:
+        - plugin: reduce
+          field: 'fi'
+          fallback_value: ''
+        - plugin: strip_html
+          convert_headings_to_b: TRUE
+          keep_sanitized_html: TRUE
+          preserve_line_breaks: FALSE
+        - plugin: remap_field_name
+          as: body
+      url:
+        - plugin: reduce
+          field: 'fi'
+          fallback_value: ''
+      group_title:
+        - plugin: reduce
+          field: 'fi'
+          fallback_value: ''
+        - plugin: remap_field_name
+          as: group
+      bundle:
+        - plugin: remap_field_name
+          as: content_type
+      # Generate the embeddings after we have done all field transformations.
+      embeddings: &www_helsinki_embeddings
+        - plugin: generate_embedding_chunks
+          fields:
+            - body
+          context_fields:
+            - group
+            - title
+    record:
+      - plugin: skip_missing_field
+        field: id
+        skip_empty: TRUE
+      - plugin: skip_missing_field
+        field: title.fi
+        skip_empty: TRUE
+      - plugin: skip_missing_field
+        field: rendered.fi
+        skip_empty: TRUE
+      - plugin: skip_unmodified
+        index_name: www_helsinki_fi_dataset_fi
+        id_field: id
+        check_field: timestamp
+      - plugin: whitelist_fields
+        fields:
+          - id
+          - title.fi
+          - rendered.fi
+          - url.fi
+          - group_title.fi
+          - bundle
+      - plugin: add_field
+        field_name: site
+        value: 'www.helsinki.fi'
+  destinationSettings:
+    unihelp_elasticsearch:
+      settings:
+        analysis:
+          analyzer:
+            language_analyzer: *finnish_analyzer
+      mappings:
+        dynamic_templates: *dynamic_templates
+        properties:
+          content_type:
+            type: keyword
+          group:
+            type: keyword
+
+# Www.Helsinki.Fi (SV) pipeline.
+www_helsinki_fi_pipeline_sv:
+  label: 'Www.Helsinki.Fi Pipeline (sv)'
+  transforms:
+    field:
+      id:
+        - plugin: remap_field_name
+          as: '_id'
+      title:
+        - plugin: reduce
+          field: 'sv'
+          fallback_value: ''
+      rendered:
+        - plugin: reduce
+          field: 'sv'
+          fallback_value: ''
+        - plugin: strip_html
+          convert_headings_to_b: TRUE
+          keep_sanitized_html: TRUE
+          preserve_line_breaks: FALSE
+        - plugin: remap_field_name
+          as: body
+      url:
+        - plugin: reduce
+          field: 'sv'
+          fallback_value: ''
+      group_title:
+        - plugin: reduce
+          field: 'sv'
+          fallback_value: ''
+        - plugin: remap_field_name
+          as: group
+      bundle:
+        - plugin: remap_field_name
+          as: content_type
+      # Generate the embeddings after we have done all field transformations.
+      embeddings: *www_helsinki_embeddings
+    record:
+      - plugin: skip_missing_field
+        field: id
+        skip_empty: TRUE
+      - plugin: skip_missing_field
+        field: title.sv
+        skip_empty: TRUE
+      - plugin: skip_missing_field
+        field: rendered.sv
+        skip_empty: TRUE
+      - plugin: skip_unmodified
+        index_name: www_helsinki_fi_dataset_sv
+        id_field: id
+        check_field: timestamp
+      - plugin: whitelist_fields
+        fields:
+          - id
+          - title.sv
+          - rendered.sv
+          - url.sv
+          - group_title.sv
+          - bundle
+      - plugin: add_field
+        field_name: site
+        value: 'www.helsinki.fi'
+  destinationSettings:
+    unihelp_elasticsearch:
+      settings:
+        analysis:
+          analyzer:
+            language_analyzer: *swedish_analyzer
+      mappings:
+        dynamic_templates: *dynamic_templates
+        properties:
+          content_type:
+            type: keyword
+          group:
+            type: keyword
+
+# Www.Helsinki.Fi (EN) pipeline.
+www_helsinki_fi_pipeline_en:
+  label: 'Www.Helsinki.Fi Pipeline (en)'
+  transforms:
+    field:
+      id:
+        - plugin: remap_field_name
+          as: '_id'
+      title:
+        - plugin: reduce
+          field: 'en'
+          fallback_value: ''
+      rendered:
+        - plugin: reduce
+          field: 'en'
+          fallback_value: ''
+        - plugin: strip_html
+          convert_headings_to_b: TRUE
+          keep_sanitized_html: TRUE
+          preserve_line_breaks: FALSE
+        - plugin: remap_field_name
+          as: body
+      url:
+        - plugin: reduce
+          field: 'en'
+          fallback_value: ''
+      group_title:
+        - plugin: reduce
+          field: 'en'
+          fallback_value: ''
+        - plugin: remap_field_name
+          as: group
+      bundle:
+        - plugin: remap_field_name
+          as: content_type
+      # Generate the embeddings after we have done all field transformations.
+      embeddings: *www_helsinki_embeddings
+    record:
+      - plugin: skip_missing_field
+        field: id
+        skip_empty: TRUE
+      - plugin: skip_missing_field
+        field: title.en
+        skip_empty: TRUE
+      - plugin: skip_missing_field
+        field: rendered.en
+        skip_empty: TRUE
+      - plugin: skip_unmodified
+        index_name: www_helsinki_fi_dataset_en
+        id_field: id
+        check_field: timestamp
+      - plugin: whitelist_fields
+        fields:
+          - id
+          - title.en
+          - rendered.en
+          - url.en
+          - group_title.en
+          - bundle
+      - plugin: add_field
+        field_name: site
+        value: 'www.helsinki.fi'
+  destinationSettings:
+    unihelp_elasticsearch:
+      settings:
+        analysis:
+          analyzer:
+            language_analyzer: *english_analyzer
+      mappings:
+        dynamic_templates: *dynamic_templates
+        properties:
+          content_type:
+            type: keyword
+          group:
+            type: keyword
+
+#############################################################################
+# Flamma Pipelines                                                          #
+#############################################################################
+
+# Flamma (FI) pipeline.
+flamma_pipeline_fi:
+  label: 'Flamma Pipeline (fi)'
+  transforms:
+    field:
+      loc:
+        - plugin: scrape_url
+          spread: TRUE
+          selector:
+            content: 'body section[id^="portlet_com_liferay_journal_content_web_portlet"]'
+            title: 'body h1'
+            breadcrumb_container: '.breadcrumb'
+            breadcrumb_item: '.breadcrumb-item'
+          authentication_service: 'unihelp_data_pipelines.flamma.authentication'
+      url:
+        - plugin: hash_value
+          as: '_id'
+      # Generate the embeddings after we have done all field transformations.
+      embeddings: &flamma_embeddings
+        - plugin: generate_embedding_chunks
+          fields:
+            - body
+          context_fields:
+            - breadcrumbs
+            - title
+          context_cleanup: TRUE
+    record:
+      - plugin: skip_pattern
+        field: loc
+        skip_when_no_matches: TRUE
+        patterns: &url_skip_pattern
+          - ~/(fi|sv|en)/group/esimiestyo-ja-johtaminen(/|$)~
+          - ~/(fi|sv|en)/group/henkilostoasiat(/|$)~
+          - ~/(fi|sv|en)/group/it-ja-puhelin(/|$)~
+          - ~/(fi|sv|en)/group/kansainvalisyys(/|$)~
+          - ~/(fi|sv|en)/group/kirjasto-ja-kielipalvelut(/|$)~
+          - ~/(fi|sv|en)/group/matkustaminen(/|$)~
+          - ~/(fi|sv|en)/group/opetuksen-tuki(/|$)~
+          - ~/(fi|sv|en)/group/talous-ja-hankinnat(/|$)~
+          - ~/(fi|sv|en)/group/tilat(/|$)~
+          - ~/(fi|sv|en)/group/turvallisuus(/|$)~
+          - ~/(fi|sv|en)/group/tutkimuksen-tuki(/|$)~
+          - ~/(fi|sv|en)/group/viestinta-ja-tapahtumat(/|$)~
+          - ~/(fi|sv|en)/group/yliopisto(/|$)~
+      - plugin: skip_unmodified
+        index_name: flamma_dataset_fi
+        id_field: loc
+        check_field: lastmod
+        id_is_hashed: true
+      - plugin: add_field
+        field_name: site
+        value: 'flamma.helsinki.fi'
+  destinationSettings: &flamma_destination_settings
+    unihelp_elasticsearch:
+      settings:
+          analysis:
+            analyzer:
+              language_analyzer: *finnish_analyzer
+      mappings:
+        dynamic_templates: *dynamic_templates
+
+# Flamma (EN) pipeline.
+flamma_pipeline_en:
+  label: 'Flamma Pipeline (en)'
+  transforms:
+    field:
+      loc:
+        - plugin: scrape_url
+          spread: TRUE
+          selector:
+            content: 'body section[id^="portlet_com_liferay_journal_content_web_portlet"]'
+            title: 'body h1'
+            breadcrumb_container: '.breadcrumb'
+            breadcrumb_item: '.breadcrumb-item'
+          authentication_service: 'unihelp_data_pipelines.flamma.authentication'
+      url:
+        - plugin: hash_value
+          as: '_id'
+      # Generate the embeddings after we have done all field transformations.
+      embeddings: *flamma_embeddings
+    record:
+      - plugin: skip_pattern
+        field: loc
+        skip_when_no_matches: TRUE
+        patterns: *url_skip_pattern
+      - plugin: skip_unmodified
+        index_name: flamma_dataset_en
+        id_field: loc
+        check_field: lastmod
+        id_is_hashed: true
+      - plugin: add_field
+        field_name: site
+        value: 'flamma.helsinki.fi'
+  destinationSettings:
+    unihelp_elasticsearch:
+      settings:
+          analysis:
+            analyzer:
+              language_analyzer: *english_analyzer
+      mappings:
+        dynamic_templates: *dynamic_templates
+
+# Flamma (SV) pipeline.
+flamma_pipeline_sv:
+  label: 'Flamma Pipeline (sv)'
+  transforms:
+    field:
+      loc:
+        - plugin: scrape_url
+          spread: TRUE
+          selector:
+            content: 'body section[id^="portlet_com_liferay_journal_content_web_portlet"]'
+            title: 'body h1'
+            breadcrumb_container: '.breadcrumb'
+            breadcrumb_item: '.breadcrumb-item'
+          authentication_service: 'unihelp_data_pipelines.flamma.authentication'
+      url:
+        - plugin: hash_value
+          as: '_id'
+      # Generate the embeddings after we have done all field transformations.
+      embeddings: *flamma_embeddings
+    record:
+      - plugin: skip_pattern
+        field: loc
+        skip_when_no_matches: TRUE
+        patterns: *url_skip_pattern
+      - plugin: skip_unmodified
+        index_name: flamma_dataset_sv
+        id_field: loc
+        check_field: lastmod
+        id_is_hashed: true
+      - plugin: add_field
+        field_name: site
+        value: 'flamma.helsinki.fi'
+  destinationSettings:
+    unihelp_elasticsearch:
+      settings:
+          analysis:
+            analyzer:
+              language_analyzer: *swedish_analyzer
+      mappings:
+        dynamic_templates: *dynamic_templates
+
+#############################################################################
+# Www.Helsinki.Fi Sitemap Crawler Pipelines                                 #
+#############################################################################
+
+# Www.Helsinki.Fi sitemap-based crawler (FI) pipeline.
+www_helsinki_fi_crawler_fi:
+  label: 'Www.Helsinki.Fi Sitemap Crawler (fi)'
+  transforms:
+    field:
+      loc:
+        - plugin: scrape_url
+          spread: TRUE
+          selector:
+            content: '.hy-region--content .node'
+            title: 'h1'
+            breadcrumb_container: '.breadcrumb-container'
+            breadcrumb_item: '.breadcrumb-item'
+      url:
+        - plugin: hash_value
+          as: '_id'
+      # Generate the embeddings after we have done all field transformations.
+      embeddings: &www_helsinki_crawler_embeddings
+        - plugin: generate_embedding_chunks
+          fields:
+            - body
+          context_fields:
+            - breadcrumbs
+            - title
+          context_cleanup: TRUE
+    record:
+      - plugin: skip_pattern
+        field: loc
+        skip_when_no_matches: TRUE
+        patterns:
+          - ~/fi/bio-ja-ymparistotieteellinen-tiedekunta(/|$)~
+          - ~/fi/elainlaaketieteellinen-tiedekunta(/|$)~
+          - ~/fi/farmasian-tiedekunta(/|$)~
+          - ~/fi/hakeminen-ja-opetus(/|$)~
+          # - ~/fi/helsingin-yliopiston-kirjasto(/|$)~
+          - ~/fi/humanistinen-tiedekunta(/|$)~
+          - ~/fi/kasvatustieteellinen-tiedekunta(/|$)~
+          - ~/fi/koulutusohjelmat(/|$)~
+          - ~/fi/laaketieteellinen-tiedekunta(/|$)~
+          - ~/fi/maatalous-metsatieteellinen-tiedekunta(/|$)~
+          - ~/fi/matemaattis-luonnontieteellinen-tiedekunta(/|$)~
+          - ~/fi/oikeustieteellinen-tiedekunta(/|$)~
+          - ~/fi/teologinen-tiedekunta(/|$)~
+          - ~/fi/tiedekunnat-ja-yksikot(/|$)~
+          - ~/fi/tieteenalat(/|$)~
+          - ~/fi/tietotekniikkakeskus(/|$)~
+          - ~/fi/tilat(/|$)~
+          - ~/fi/tutkimus(/|$)~
+          - ~/fi/tutkimusasemat(/|$)~
+          - ~/fi/tutustu-meihin(/|$)~
+          - ~/fi/valtiotieteellinen-tiedekunta(/|$)~
+          - ~/fi/aleksanteri-instituutti(/|$)~
+          - ~/fi/helsingin-yliopiston-humanistis-yhteiskuntatieteellinen-instituutti(/|$)~
+          - ~/fi/helsingin-yliopiston-kestavyystieteen-instituutti(/|$)~
+          - ~/fi/hilife-elamantieteiden-instituutti(/|$)~
+          - ~/fi/kaupunkitutkimusinstituutti(/|$)~
+          - ~/fi/kriminologian-ja-oikeuspolitiikan-instituutti(/|$)~
+          - ~/fi/ruralia-instituutti(/|$)~
+          - ~/fi/seismologian-instituutti(/|$)~
+          - ~/fi/vaestotieteen-ja-vaeston-terveyden-instituutti(/|$)~
+          - ~/fi/kielikeskus(/|$)~
+      - plugin: skip_pattern
+        field: loc
+        skip_when_no_matches: FALSE
+        patterns:
+          - ~/ajankohtaista/~
+          - ~/uutiset/~
+          - ~/uutisarkisto/~
+      - plugin: skip_unmodified
+        index_name: www_helsinki_fi_crawler_dataset_fi
+        id_field: loc
+        check_field: lastmod
+        id_is_hashed: true
+      - plugin: add_field
+        field_name: site
+        value: 'www.helsinki.fi'
+  destinationSettings:
+    unihelp_elasticsearch:
+      settings:
+        analysis:
+          analyzer:
+            language_analyzer: *finnish_analyzer
+      mappings:
+        dynamic_templates: *dynamic_templates
+        properties:
+          site:
+            type: keyword
+
+# Www.Helsinki.Fi sitemap-based crawler (SV) pipeline.
+www_helsinki_fi_crawler_sv:
+  label: 'Www.Helsinki.Fi Sitemap Crawler (sv)'
+  transforms:
+    field:
+      loc:
+        - plugin: scrape_url
+          spread: TRUE
+          selector:
+            content: '.hy-region--content .node'
+            title: 'h1'
+            breadcrumb_container: '.breadcrumb-container'
+            breadcrumb_item: '.breadcrumb-item'
+      url:
+        - plugin: hash_value
+          as: '_id'
+      # Generate the embeddings after we have done all field transformations.
+      embeddings: *www_helsinki_crawler_embeddings
+    record:
+      - plugin: skip_pattern
+        field: loc
+        skip_when_no_matches: TRUE
+        patterns:
+          - ~/sv/agrikultur-forstvetenskapliga-fakulteten(/|$)~
+          - ~/sv/bio-och-miljovetenskapliga-fakulteten(/|$)~
+          - ~/sv/center-informationsteknologi(/|$)~
+          - ~/sv/fakulteter-och-enheter(/|$)~
+          - ~/sv/farmaceutiska-fakulteten(/|$)~
+          - ~/sv/forskning(/|$)~
+          # - ~/sv/helsingfors-universitets-bibliotek(/|$)~
+          - ~/sv/humanistiska-fakulteten(/|$)~
+          - ~/sv/juridiska-fakulteten(/|$)~
+          - ~/sv/matematisk-naturvetenskapliga-fakulteten(/|$)~
+          - ~/sv/medicinska-fakulteten(/|$)~
+          - ~/sv/om-oss(/|$)~
+          - ~/sv/pedagogiska-fakulteten(/|$)~
+          - ~/sv/statsvetenskapliga-fakulteten(/|$)~
+          - ~/sv/teologiska-fakulteten(/|$)~
+          - ~/sv/utbildning-och-undervisning(/|$)~
+          - ~/sv/veterinarmedicinska-fakulteten(/|$)~
+      - plugin: skip_pattern
+        field: loc
+        skip_when_no_matches: FALSE
+        patterns:
+          - ~/nyheter/~
+      - plugin: skip_unmodified
+        index_name: www_helsinki_fi_crawler_dataset_sv
+        id_field: loc
+        check_field: lastmod
+        id_is_hashed: true
+      - plugin: add_field
+        field_name: site
+        value: 'www.helsinki.fi'
+  destinationSettings:
+    unihelp_elasticsearch:
+      settings:
+        analysis:
+          analyzer:
+            language_analyzer: *swedish_analyzer
+      mappings:
+        dynamic_templates: *dynamic_templates
+        properties:
+          site:
+            type: keyword
+
+# Www.Helsinki.Fi sitemap-based crawler (EN) pipeline.
+www_helsinki_fi_crawler_en:
+  label: 'Www.Helsinki.Fi Sitemap Crawler (en)'
+  transforms:
+    field:
+      loc:
+        - plugin: scrape_url
+          spread: TRUE
+          selector:
+            content: '.hy-region--content .node'
+            title: 'h1'
+            breadcrumb_container: '.breadcrumb-container'
+            breadcrumb_item: '.breadcrumb-item'
+      url:
+        - plugin: hash_value
+          as: '_id'
+      # Generate the embeddings after we have done all field transformations.
+      embeddings: *www_helsinki_crawler_embeddings
+    record:
+      - plugin: skip_pattern
+        field: loc
+        skip_when_no_matches: TRUE
+        patterns:
+          - ~/en/about-us(/|$)~
+          - ~/en/admissions-and-education(/|$)~
+          - ~/en/center-information-technology(/|$)~
+          - ~/en/faculties-and-units(/|$)~
+          - ~/en/faculty-agriculture-and-forestry(/|$)~
+          - ~/en/faculty-arts(/|$)~
+          - ~/en/faculty-biological-and-environmental-sciences(/|$)~
+          - ~/en/faculty-educational-sciences(/|$)~
+          - ~/en/faculty-law(/|$)~
+          - ~/en/faculty-medicine(/|$)~
+          - ~/en/faculty-pharmacy(/|$)~
+          - ~/en/faculty-science(/|$)~
+          - ~/en/faculty-social-sciences(/|$)~
+          - ~/en/faculty-theology(/|$)~
+          - ~/en/faculty-veterinary-medicine(/|$)~
+          # - ~/en/helsinki-university-library(/|$)~
+          - ~/en/research(/|$)~
+      - plugin: skip_pattern
+        field: loc
+        skip_when_no_matches: FALSE
+        patterns:
+          - ~/news/~
+      - plugin: skip_unmodified
+        index_name: www_helsinki_fi_crawler_dataset_en
+        id_field: loc
+        check_field: lastmod
+        id_is_hashed: true
+      - plugin: add_field
+        field_name: site
+        value: 'www.helsinki.fi'
+  destinationSettings:
+    unihelp_elasticsearch:
+      settings:
+        analysis:
+          analyzer:
+            language_analyzer: *english_analyzer
+      mappings:
+        dynamic_templates: *dynamic_templates
+        properties:
+          site:
+            type: keyword

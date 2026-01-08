@@ -1,0 +1,31 @@
+uuid: 75acfd73-b2d1-43a4-afa7-9b71872982fc
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.footer
+    - field.storage.block_content.field_link_lists
+    - paragraphs.paragraphs_type.link_list
+  module:
+    - entity_reference_revisions
+id: block_content.footer.field_link_lists
+field_name: field_link_lists
+entity_type: block_content
+bundle: footer
+label: 'Link lists'
+description: 'You can add two link lists to be displayed in the middle column of the footer.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:paragraph'
+  handler_settings:
+    target_bundles:
+      link_list: link_list
+    negate: 0
+    target_bundles_drag_drop:
+      link_list:
+        weight: 2
+        enabled: true
+field_type: entity_reference_revisions

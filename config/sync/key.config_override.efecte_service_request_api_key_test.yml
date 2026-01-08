@@ -1,0 +1,14 @@
+uuid: 58f97167-54b9-42ea-8cca-861bd9582486
+langcode: en
+status: true
+dependencies:
+  config:
+    - key.key.efecte_api_key_test
+    - webform.webform.service_request
+id: efecte_service_request_api_key_test
+label: 'Efecte service request API key TEST'
+config_type: webform
+config_prefix: webform.webform
+config_name: service_request
+config_item: handlers.efecte_test.settings.efecte_api_key
+key_id: efecte_api_key_test

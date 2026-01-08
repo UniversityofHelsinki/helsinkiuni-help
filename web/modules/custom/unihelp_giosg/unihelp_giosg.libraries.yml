@@ -1,0 +1,5 @@
+# Library definitions for the UniHelp Giosg module.
+giosg_widget:
+  js:
+    js/giosg-widget.js: { preprocess: false, scope: footer }
+

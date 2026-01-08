@@ -1,0 +1,25 @@
+{%
+  set classes = [
+    'form-item',
+    'js-form-item',
+    'form-type-' ~ type|clean_class,
+    name ? 'form-item-' ~ name|clean_class,
+    disabled == 'disabled' ? 'form-disabled',
+    errors ? 'form-item--error'
+  ]
+%}
+<div{{ attributes.addClass(classes) }}>
+  {# Don't render the original label - ds-text-area handles it internally #}
+  {# Set errors variable for input template #}
+  {% set element = element|merge({'#form_errors': errors}) %}
+
+  {{ children }}
+
+  {# Don't render errors separately - DS component handles them #}
+
+  {% if description_display == 'after' and description.content %}
+    <div{{ description.attributes.addClass('form-item__description') }}>
+      {{ description.content }}
+    </div>
+  {% endif %}
+</div>

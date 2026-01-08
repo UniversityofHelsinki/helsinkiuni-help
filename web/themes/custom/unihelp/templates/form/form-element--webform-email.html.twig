@@ -1,0 +1,56 @@
+{#
+/**
+ * @file
+ * Theme implementation for webform email form elements.
+ *
+ * Available variables:
+ * - attributes: HTML attributes for the containing element.
+ * - errors: (optional) Any errors for this form element, may not be set.
+ * - prefix: (optional) The form element prefix, may not be set.
+ * - suffix: (optional) The form element suffix, may not be set.
+ * - required: The required marker, or empty if the associated form element is
+ *   not required.
+ * - type: The type of the element.
+ * - name: The name of the element.
+ * - label: A rendered label element.
+ * - label_display: Label display setting. It can be 'before', 'after', or
+ *   'invisible'.
+ * - description: (optional) A list of description properties containing:
+ *   - content: A description of the form element, may not be set.
+ *   - attributes: (optional) A list of HTML attributes to apply to the
+ *     description content wrapper. Will only be set when description is set.
+ * - description_display: Description display setting. It can be 'before' or
+ *   'after'.
+ * - disabled: True if the element is disabled.
+ * - title_display: Title display setting.
+ *
+ * @see template_preprocess_form_element()
+ */
+#}
+
+{# Webform email - use DS text input component #}
+{%
+  set classes = [
+    'form-item',
+    'js-form-item',
+    'form-type-' ~ type|clean_class,
+    name ? 'form-item-' ~ name|clean_class,
+    disabled == 'disabled' ? 'form-disabled',
+    errors ? 'form-item--error'
+  ]
+%}
+<div{{ attributes.addClass(classes) }}>
+  {# Don't render the original label - ds-text-input handles it internally #}
+  {# Set errors variable for input template #}
+  {% set element = element|merge({'#form_errors': errors}) %}
+  
+  {{ children }}
+  
+  {# Don't render errors separately - DS component handles them #}
+  
+  {% if description_display == 'after' and description.content %}
+    <div{{ description.attributes.addClass('form-item__description') }}>
+      {{ description.content }}
+    </div>
+  {% endif %}
+</div>

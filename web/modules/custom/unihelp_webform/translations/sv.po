@@ -1,0 +1,95 @@
+# Swedish translations for unihelp_webform module
+msgid ""
+msgstr ""
+"Project-Id-Version: unihelp_webform\n"
+"POT-Creation-Date: 2025-11-06 12:00+0000\n"
+"Language: sv\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# Plugin labels and descriptions
+msgid "Efecte"
+msgstr "Efecte"
+
+msgid "Unihelp"
+msgstr "Unihelp"
+
+msgid "Post data to Efecte."
+msgstr "Skicka data till Efecte."
+
+# Configuration form fields
+msgid "Efecte Endpoint base URL"
+msgstr "Efecte API bas-URL"
+
+msgid "Efecte API Key"
+msgstr "Efecte API-nyckel"
+
+msgid "Subject"
+msgstr "Ämne"
+
+msgid "The subject line for the Efecte ticket. You can use webform tokens like [webform_submission:values:field_name]."
+msgstr "Ämnesraden för Efecte-ärendet. Du kan använda formulärtokens som [webform_submission:values:faltnamn]."
+
+msgid "Message body template"
+msgstr "Mall för meddelandetext"
+
+msgid "Template for the message body. You can use webform tokens like [webform_submission:values:field_name]."
+msgstr "Mall för meddelandetexten. Du kan använda formulärtokens som [webform_submission:values:faltnamn]."
+
+msgid "Field mappings"
+msgstr "Fältmappningar"
+
+# Configuration form description (long text)
+msgid "Define conditional field mappings based on form field values in YAML format. Leave empty if no conditional routing is needed.<br><strong>Format:</strong><pre>-\n  fields:\n    supportGroup: \"SG-STUDENTS\"\n    unit: \"UNIT-ACADEMIC\"\n  condition:\n    - role: student\n-\n  fields:\n    categoryLevel1: \"CAT-123\"\n    supportGroup: \"SG-STAFF\"\n    unit: \"UNIT-ADMIN\"\n  condition:\n    - role: staff\n      department: IT\n-\n  fields:\n    supportGroup: \"SG-DOCTORAL\"\n    unit: \"UNIT-RESEARCH\"\n  condition:\n    - role: applicant_applied\n      programme_applicant_applied: doctoral_programme\n    - or\n    - role: applicant_not_applied\n      programme_applicant_not_applied: doctoral_programme\n-\n  fields:\n    supportGroup: \"SG-GENERAL\"\n    unit: \"UNIT-GENERAL\"\n  # No condition = always matches (useful as fallback)</pre>Use <code>fields</code> to define fields and their values. Use <code>condition</code> array with field conditions. Include <code>or</code> as array item for OR logic. Omit <code>condition</code> to always match (useful for fallback). Priority is determined by array order (first = highest priority)."
+msgstr "Definiera villkorliga fältmappningar baserat på formulärfältsvärden i YAML-format. Lämna tomt om ingen villkorlig routing behövs.<br><strong>Format:</strong><pre>-\n  fields:\n    supportGroup: \"SG-STUDENTS\"\n    unit: \"UNIT-ACADEMIC\"\n  condition:\n    - role: student\n-\n  fields:\n    categoryLevel1: \"CAT-123\"\n    supportGroup: \"SG-STAFF\"\n    unit: \"UNIT-ADMIN\"\n  condition:\n    - role: staff\n      department: IT\n-\n  fields:\n    supportGroup: \"SG-DOCTORAL\"\n    unit: \"UNIT-RESEARCH\"\n  condition:\n    - role: applicant_applied\n      programme_applicant_applied: doctoral_programme\n    - or\n    - role: applicant_not_applied\n      programme_applicant_not_applied: doctoral_programme\n-\n  fields:\n    supportGroup: \"SG-GENERAL\"\n    unit: \"UNIT-GENERAL\"\n  # Inget villkor = matchar alltid (användbart som reserv)</pre>Använd <code>fields</code> för att definiera fält och deras värden. Använd <code>condition</code>-array med fältvillkor. Inkludera <code>or</code> som array-element för ELLER-logik. Utelämna <code>condition</code> för att alltid matcha (användbart som reserv). Prioritet bestäms av array-ordning (första = högsta prioritet)."
+
+# Validation error messages
+msgid "Invalid YAML format. Must be an array of mappings."
+msgstr "Ogiltigt YAML-format. Måste vara en array av mappningar."
+
+msgid "Mapping @index must be an object with keys."
+msgstr "Mappning @index måste vara ett objekt med nycklar."
+
+msgid "Mapping @index is missing required field: fields (must be an array)"
+msgstr "Mappning @index saknar obligatoriskt fält: fields (måste vara en array)"
+
+msgid "Mapping @index: condition must be an array"
+msgstr "Mappning @index: condition måste vara en array"
+
+msgid "Mapping @index, condition @condition_index: empty condition object"
+msgstr "Mappning @index, villkor @condition_index: tomt villkorsobjekt"
+
+msgid "Mapping @index, condition @condition_index: must be either \"or\" or a condition object"
+msgstr "Mappning @index, villkor @condition_index: måste vara antingen \"or\" eller ett villkorsobjekt"
+
+msgid "Invalid YAML format: @error"
+msgstr "Ogiltigt YAML-format: @error"
+
+# Form validation messages
+msgid "Personal identity codes are not allowed in form submissions. Please remove any such codes from your input."
+msgstr "Personnummer är inte tillåtna i formulärinlämningar. Ta bort alla sådana koder från din inmatning."
+
+# Form submission messages
+msgid "There was an error submitting the form. Please try again later."
+msgstr "Det uppstod ett fel när formuläret skickades. Försök igen senare."
+
+msgid "Your request has been sent successfully."
+msgstr "Din förfrågan har skickats framgångsrikt."
+
+# Hook warning messages
+msgid "Warning: Production Efecte handler is enabled in a non-production environment (@env)."
+msgstr "Varning: Produktions Efecte-hanterare är aktiverad i en icke-produktionsmiljö (@env)."
+
+msgid "This form is disabled because a production Efecte handler is enabled in a non-production environment."
+msgstr "Detta formulär är inaktiverat eftersom en produktions Efecte-hanterare är aktiverad i en icke-produktionsmiljö."
+
+# Summary display
+msgid "Endpoint: %url<br>Field mappings: %mappings"
+msgstr "Slutpunkt: %url<br>Fältmappningar: %mappings"
+
+msgid "Enabled"
+msgstr "Aktiverad"
+
+msgid "None"
+msgstr "Ingen"

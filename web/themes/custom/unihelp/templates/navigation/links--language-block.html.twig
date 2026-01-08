@@ -1,0 +1,57 @@
+{#
+/**
+ * @file
+ * Language Switcher.
+ *
+ * Variables:
+ * - links: Array of language link items.
+ *   Each item contains:
+ *     - link: Render array for the language link.
+ *     - text: Language name.
+ *     - attributes: HTML attributes for the list item.
+ *     - text_attributes: HTML attributes for the span element if no link.
+ *     - active: TRUE if this is the current language.
+ * - current_language_name: Name of the current language.
+ *
+ * Usage:
+ * Renders a dropdown menu for language selection.
+ * The current language is shown in the toggle button.
+ * Other languages are listed in the dropdown.
+ *
+ * @see unihelp_preprocess_links__language_block()
+ */
+#}
+
+{% if links %}
+	<div class="language-switcher dropdown js-dropdown">
+		<button aria-controls="language-switcher-list" type="button" class="language-switcher__toggle js-dropdown-toggle" aria-expanded="{{ open ? 'true' : 'false' }}">
+			<ds-icon ds-name="language" ds-size="1.25rem"></ds-icon>
+			<span class="current-language">
+				{{ current_language_name|t|upper }}
+			</span>
+			<ds-icon ds-name="keyboard_arrow_down" ds-size="1.5rem"></ds-icon>
+		</button>
+		<ul id="language-switcher-list" class="language-switcher__list dropdown-list js-dropdown-list">
+			{% for item in links %}
+				<li class="language-switcher__list--item dropdown-list--item">
+					{% if item.active == true %}
+						<span class="language-link is-active" aria-current="true">
+							{{ item.text }}
+						</span>
+					{% else %}
+            <ds-link
+              ds-text="{{ item.text }}"
+              ds-variant="standalone"
+              ds-weight="normal"
+              class="language-link"
+              role="option"
+              ds-href="{{ item.link['#url'].toString }}"
+              lang="{{ item.langcode }}"
+              tabindex="-1">
+            </ds-link>
+					{% endif %}
+				</li>
+			{% endfor %}
+		</ul>
+	</div>
+{% endif %}

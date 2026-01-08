@@ -1,0 +1,6 @@
+# Library definitions for the UniHelp search module.
+app:
+  dependencies:
+    - core/drupal
+    - unihelp/ds-components
+    - unihelp/search-app

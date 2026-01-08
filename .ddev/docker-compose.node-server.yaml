@@ -1,0 +1,30 @@
+services:
+  node-server:
+    container_name: ddev-${DDEV_SITENAME}-node
+    image: node:22
+    environment:
+      - NODE_ENV=development
+      - PORT=3030
+      - ES_NODE=http://elasticsearch:9200
+    labels:
+      com.ddev.site-name: ${DDEV_SITENAME}
+      com.ddev.approot: ${DDEV_APPROOT}
+    working_dir: /var/www/html/search-service
+    volumes:
+      - ../search-service:/var/www/html/search-service:delegated
+    # Install deps before running dev server
+    command: ["sh", "-lc", "npm ci && npm run dev"]
+    restart: unless-stopped
+    ports:
+      - "3030:3030"
+    expose:
+      - "3030"
+    networks:
+      - default
+      - ddev_default
+
+  web:
+    depends_on:
+      - node-server
+    links:
+      - node-server:node-server

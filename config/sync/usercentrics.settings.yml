@@ -1,0 +1,18 @@
+_core:
+  default_config_hash: rNuOgrlTLvI0C85yYpISY68P-TZmGxo5SS3pou5IaUc
+enabled: true
+settings_id: skYNFbWYFZHQM0
+tcf_enabled: false
+preview: false
+disable_tracking: false
+sdp_enabled: true
+show_toggle_button: false
+toggle_button_icon: ''
+debug: false
+exclude_admin_paths: true
+exclude_admin_role: false
+auto_decorate_js_alter: true
+auto_decorate_page_attachments: true
+auto_decorate_library_info_alter: true
+exclude_urls: {  }
+disable_urls: {  }

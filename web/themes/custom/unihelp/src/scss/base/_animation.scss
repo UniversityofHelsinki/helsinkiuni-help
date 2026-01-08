@@ -1,0 +1,26 @@
+// Dissolve (fade in/out) transition
+@mixin dissolve-transition($duration: 0.4s, $timing: ease-in-out) {
+  transition: opacity $duration $timing, visibility $duration $timing;
+}
+
+.dissolve-enter {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.dissolve-enter-active {
+  opacity: 1;
+  visibility: visible;
+  @include dissolve-transition();
+}
+
+.dissolve-exit {
+  opacity: 1;
+  visibility: visible;
+}
+
+.dissolve-exit-active {
+  opacity: 0;
+  visibility: hidden;
+  @include dissolve-transition();
+}

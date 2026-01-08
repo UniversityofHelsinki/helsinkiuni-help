@@ -1,0 +1,25 @@
+{#
+/**
+ * @file
+ * Theme override for a 'radios' #type form element.
+ *
+ * Available variables
+ * - attributes: A list of HTML attributes for the wrapper element.
+ * - children: The rendered radios.
+ *
+ * @see template_preprocess_radios()
+ */
+#}
+{# <div{{ attributes }}>{{ children }}</div> #}
+
+
+<ds-radio-button-group
+  {% if element['#title'] %}ds-label="{{ element['#title'] }}"{% endif %}
+  {% if element['#description'] %}ds-assistive-text="{{ element['#description'] }}"{% endif %}
+  {% if element['#name'] %}ds-name="{{ element['#name'] }}"{% endif %}
+  {% if element['#default_value'] %}ds-value="{{ element['#default_value'] }}"{% endif %}
+  ds-direction=""
+  ds-error-text=""
+>
+  {{ children }}
+</ds-radio-button-group>

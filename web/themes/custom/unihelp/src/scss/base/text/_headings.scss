@@ -1,0 +1,138 @@
+@use '@uh-design-system/component-library/dist/styles/mixins.scss' as mixins;
+@use 'sass:map';
+
+// Using design system variables for font sizes and weights.
+// https://designsystem.helsinki.fi/2de013a32/p/818f5c-typography/b/95d709
+
+// Heading styles map
+$heading-styles: (
+  x2Large: (
+    font-size: var(--ds-fontSize-40),
+    font-weight: var(--ds-fontWeight-bold),
+    letter-spacing: -1.2px,
+    line-height: 48px,
+    responsive: (
+      breakpoint: medium,
+      font-size: var(--ds-fontSize-56),
+      letter-spacing: 0,
+      line-height: 64px,
+    ),
+  ),
+  xLarge: (
+    font-size: var(--ds-fontSize-32),
+    font-weight: var(--ds-fontWeight-bold),
+    letter-spacing: normal,
+    line-height: 36px,
+    responsive: (
+      breakpoint: medium,
+      font-size: var(--ds-fontSize-48),
+      letter-spacing: normal,
+      line-height: 52px,
+    ),
+  ),
+  large: (
+    font-size: var(--ds-fontSize-24),
+    font-weight: var(--ds-fontWeight-bold),
+    letter-spacing: normal,
+    line-height: 28px,
+    responsive: (
+      breakpoint: medium,
+      font-size: var(--ds-fontSize-32),
+      font-weight: var(--ds-fontWeight-semiboldPlus),
+      letter-spacing: normal,
+      line-height: 36px,
+    ),
+  ),
+  medium: (
+    font-size: var(--ds-fontSize-20),
+    font-weight: var(--ds-fontWeight-semiboldPlus),
+    letter-spacing: normal,
+    line-height: 24px,
+    responsive: (
+      breakpoint: medium,
+      font-size: var(--ds-fontSize-24),
+      letter-spacing: normal,
+      line-height: 28px,
+    ),
+  ),
+  small: (
+    font-size: var(--ds-fontSize-16),
+    font-weight: var(--ds-fontWeight-semibold),
+    letter-spacing: normal,
+    line-height: 20px,
+    responsive: (
+      breakpoint: medium,
+      font-size: var(--ds-fontSize-20),
+      letter-spacing: normal,
+      line-height: 24px,
+    ),
+  ),
+  xSmall: (
+    font-size: var(--ds-fontSize-14),
+    font-weight: var(--ds-fontWeight-semibold),
+    letter-spacing: normal,
+    line-height: 18px,
+    responsive: (
+      breakpoint: medium,
+      font-size: var(--ds-fontSize-18),
+      letter-spacing: normal,
+      line-height: 20px,
+    ),
+  ),
+  x2Small: (
+    font-size: var(--ds-fontSize-14),
+    font-weight: var(--ds-fontWeight-semibold),
+    letter-spacing: normal,
+    line-height: 16px,
+    responsive: (
+      breakpoint: medium,
+      font-size: var(--ds-fontSize-16),
+      letter-spacing: normal,
+      line-height: 18px,
+    ),
+  ),
+);
+
+// Mixin to apply heading styles based on size key
+//
+// Example usage:
+// @include heading(xLarge);
+//
+@mixin heading($size) {
+  $style: map.get($heading-styles, $size);
+  font-size: map.get($style, font-size);
+  font-weight: map.get($style, font-weight);
+  letter-spacing: map.get($style, letter-spacing);
+  line-height: map.get($style, line-height);
+
+  $responsive: map.get($style, responsive);
+  @if $responsive {
+    @include mixins.dsBreakpointUpFrom(map.get($responsive, breakpoint)) {
+      font-size: map.get($responsive, font-size);
+      @if map.has-key($responsive, font-weight) {
+        font-weight: map.get($responsive, font-weight);
+      }
+      letter-spacing: map.get($responsive, letter-spacing);
+      line-height: map.get($responsive, line-height);
+    }
+  }
+}
+
+h1 {
+  @include heading(x2Large);
+}
+h2 {
+  @include heading(xLarge);
+}
+h3 {
+  @include heading(large);
+}
+h4 {
+  @include heading(medium);
+}
+h5 {
+  @include heading(small);
+}
+h6 {
+  @include heading(xSmall);
+}

@@ -1,0 +1,43 @@
+uuid: 167ea0b3-156c-4c4f-af43-3f11fb56bf61
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.footer
+    - field.field.block_content.footer.field_contact_information
+    - field.field.block_content.footer.field_link_lists
+    - field.field.block_content.footer.field_social_links
+  module:
+    - entity_reference_revisions
+id: block_content.footer.default
+targetEntityType: block_content
+bundle: footer
+mode: default
+content:
+  field_contact_information:
+    type: basic_string
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_link_lists:
+    type: entity_reference_revisions_entity_view
+    label: hidden
+    settings:
+      view_mode: footer
+      link: ''
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_social_links:
+    type: entity_reference_revisions_entity_view
+    label: hidden
+    settings:
+      view_mode: default
+      link: ''
+    third_party_settings: {  }
+    weight: 2
+    region: content
+hidden:
+  langcode: true

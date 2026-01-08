@@ -1,0 +1,110 @@
+{% set TRUNCATION_LENGTH = 352 %}
+{% set body_text = content.field_description_text|render|striptags|trim %}
+{% set truncated = body_text|length > TRUNCATION_LENGTH %}
+{% set url_obj = content.field_link[0]['#url'] is defined ? content.field_link[0]['#url'] : null %}
+{% set url_obj = content.field_link[0]['#url'] is defined ? content.field_link[0]['#url'] : null %}
+
+{% if truncated %}
+	{% set short_text = body_text|slice(0, TRUNCATION_LENGTH) %}
+	{% set words = short_text|split(' ') %}
+	{% set display_text = words|slice(0, words|length - 1)|join(' ') ~ '...' %}
+{% else %}
+	{% set display_text = body_text %}
+{% endif %}
+
+{# Build base classes array #}
+{% set classes = ['card', 'card--paragraph', 'paragraph'] %}
+
+{# Add link classes if they exist #}
+{% if content.field_link[0]['#url'] is defined %}
+	{% set url_obj = content.field_link[0]['#url'] %}
+	{% if url_obj.options.attributes.class is defined %}
+		{% set classes = classes|merge(url_obj.options.attributes.class) %}
+	{% endif %}
+{% endif %}
+
+{% set link_type = 'link' %}
+{# Check if the url_obj is defined #}
+{% if url_obj is defined %}
+  {# If the URL is external, set link_type to 'link' #}
+  {% if url_obj.isExternal is defined and url_obj.isExternal() %}
+    {% set link_type = 'link' %}
+  {# If the route name is <nolink>, set link_type to 'nolink' #}
+  {% elseif url_obj.getRouteName is defined and url_obj.getRouteName() == '<nolink>' %}
+    {% set link_type = 'nolink' %}
+  {# Otherwise, treat as a normal link #}
+  {% else %}
+    {% set link_type = 'link' %}
+  {% endif %}
+{% endif %}
+
+{# Check if any class in the classes array starts with 'giosg-trigger-' (for fi, en, sv, etc.) #}
+{% set giosg_trigger = false %}
+{% for class in classes %}
+  {% if class starts with 'giosg-trigger-' %}
+    {% set giosg_trigger = true %}
+  {% endif %}
+{% endfor %}
+
+<div class="{{ classes|join(' ') }}">
+  {% if card_type == 'contact' %}
+    <ds-card
+      ds-heading="{{ content.field_title[0] }}"
+      ds-heading-level="3"
+      {% if link_type == 'link' %}
+        ds-url="{{ content.field_link[0]['#url'] }}"
+        {% if url_obj.isExternal is defined and url_obj.isExternal() %}
+          ds-url-target="_blank"
+        {% else %}
+          ds-url-target="_self"
+        {% endif %}
+      {% endif %}
+      ds-horizontal="true"
+      ds-variant="outlined"
+      ds-show-arrow="true">
+      {% if content.field_image is defined and content.field_image[0] is defined and content.field_image[0]['#item'] is defined and content.field_image[0]['#item'].entity is defined and content.field_image[0]['#item'].entity.uri.value is not empty %}
+        <div slot="image">
+          <ds-media
+            slot="image"
+            ds-src="{{ content.field_image[0]['#item'].entity.uri.value|image_style('card_image') }}"
+            ds-type="image"
+            ds-alt="{{ content.field_image[0]['#item'].alt }}"
+            ds-use-lazy="false"
+          ></ds-media>
+        </div>
+      {% endif %}
+      {% if display_text or giosg_trigger %}
+        <div slot="content" class="card-contact-content">
+          <span>{{ display_text }}</span>
+          {% if link_type == 'nolink' and giosg_trigger %}
+          <ds-button
+            ds-variant="supplementary"
+            ds-colour="blue"
+            ds-icon="chat_fill"
+            ds-size="medium"
+            class="giosg-trigger-button">
+            {{ content.field_link[0]['#title'] }}
+          </ds-button>
+          {% endif %}
+        </div>
+      {% endif %}
+    </ds-card>
+  {% else %}
+    <ds-card
+      ds-heading="{{ content.field_title[0] }}"
+      ds-heading-level="3"
+      ds-url="{{ content.field_link[0]['#url'] }}"
+      ds-eyebrow="{{ content.field_card_category[0] }}"
+      ds-subtitle="{{ content.field_link[0]['#title'] }}"
+      ds-horizontal="true"
+      ds-variant="outlined"
+      ds-show-arrow="true"
+      {% if url_obj.isExternal is defined and url_obj.isExternal() %}
+        ds-url-target="_blank"
+      {% else %}
+        ds-url-target="_self"
+      {% endif %}
+    >
+    </ds-card>
+  {% endif %}
+</div>

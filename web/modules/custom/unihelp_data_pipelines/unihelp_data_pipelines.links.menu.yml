@@ -1,0 +1,5 @@
+unihelp_data_pipelines.settings:
+  title: Unihelp Data Pipelines Settings
+  parent: system.admin_config_system
+  route_name: unihelp_data_pipelines.settings
+  weight: 10

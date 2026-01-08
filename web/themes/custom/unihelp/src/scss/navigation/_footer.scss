@@ -1,0 +1,30 @@
+@use '@base/text/body' as body;
+@use '@uh-design-system/component-library/dist/styles/mixins.scss' as mixins;
+
+.navigation--footer {
+  align-items: flex-start;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  @include mixins.dsBreakpointUpFrom('medium') {
+    align-items: center;
+    flex-direction: row;
+  }
+
+  .navigation--footer--links {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ds-spacing-small);
+    margin-bottom: var(--ds-spacing-small);
+
+    @include mixins.dsBreakpointUpFrom('medium') {
+      flex-direction: row;
+      margin-bottom: 0
+    }
+  }
+
+  .navigation--footer--copyright {
+    @include body.body-text(small);
+  }
+}

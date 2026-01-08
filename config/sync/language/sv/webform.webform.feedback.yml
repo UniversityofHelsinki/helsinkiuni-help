@@ -1,0 +1,28 @@
+elements: |
+  feedback_form:
+    '#title': Responsformulär
+  feedback_details:
+    '#title': Responsdetaljer
+  subject:
+    '#title': 'Vad gäller din respons?'
+    '#options':
+      search: Sökmotor
+      service_request: Servicebegäran
+      issue: 'Annat problem'
+      other: 'Annan respons'
+  message:
+    '#title': 'Skriv ditt meddelande här'
+    '#help': '<p>Obs! Skriv inte personuppgifter (t.ex. personnummer eller annan konfidentiell information).</p>'
+  contact:
+    '#title': Kontakt
+  email:
+    '#title': E-postadress
+    '#help': '<p>Ange den e-postadress där du vill få svar.</p>'
+  attachments:
+    '#title': Bilagor
+  attachment_files:
+    '#title': Bilagor
+settings:
+  confirmation_message: '<p>Responsen har skickats!</p><p>Om du har angett din e-postadress får du en bekräftelse på att vi har mottagit din respons. Vi svarar på ditt meddelande så snart som möjligt.</p>'
+  form_exception_message: '<p>Detta formulär är för närvarande inte tillgängligt. Försök igen senare.</p>'
+title: 'HelsinkiUni Help respons'

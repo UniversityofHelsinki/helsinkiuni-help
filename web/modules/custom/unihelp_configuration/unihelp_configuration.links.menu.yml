@@ -1,0 +1,6 @@
+unihelp_configuration.configuration:
+  title: 'Unihelp Site Configuration'
+  description: 'Configure Unihelp site settings.'
+  parent: system.admin_config_system
+  route_name: unihelp_configuration.configuration
+  weight: 100

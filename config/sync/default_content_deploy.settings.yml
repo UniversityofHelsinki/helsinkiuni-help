@@ -1,0 +1,16 @@
+content_directory: ../config/content
+text_dependencies: false
+skip_export_timestamp: false
+skip_entity_types:
+  - block_content
+  - comment
+  - file
+  - menu_link_content
+  - node
+  - path_alias
+  - redirect
+  - taxonomy_term
+  - user
+batch_ttl: 14400
+skip_computed_fields: false
+skip_processed_values: false

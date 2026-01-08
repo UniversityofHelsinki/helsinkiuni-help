@@ -1,0 +1,17 @@
+{#
+/**
+ * @file
+ * Theme override to display the side navigation block.
+ */
+#}
+
+{% set block_name = 'navigation--footer' %}
+
+{% block content %}
+	<nav class="{{ block_name }}" role="navigation" slot="menu">
+    <div class="{{ block_name }}--links">
+      {{ content }}
+    </div>
+    <span class="{{ block_name }}--copyright">© {{ 'University of Helsinki'|t }} 2025</span>
+	</nav>
+{% endblock %}

@@ -1,0 +1,16 @@
+uuid: 5ee7235f-82ed-4886-adb6-255faebcf25d
+langcode: en
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: IBHw3OvyY86ph13aIz4pWnYjFOD5Yo5kGeCvcLq_IbQ
+id: matomo_self_hosted
+uc_id: u6fxocwTs
+label: 'Matomo (self hosted)'
+javascripts:
+  - matomo.it.helsinki.fi
+  - matomo.js
+attachments: {  }
+libraries:
+  - matomo/matomo
+weight: 0

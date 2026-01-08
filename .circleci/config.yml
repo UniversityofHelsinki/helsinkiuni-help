@@ -1,0 +1,328 @@
+version: 2.1
+
+orbs:
+  # Include the Silta orb.
+  # @see https://circleci.com/developer/orbs/orb/silta/silta
+  silta: silta/silta@1
+
+executors:
+  silta:
+    docker:
+      - image: wunderio/silta-cicd:circleci-php8.3-node22-composer2-v1
+
+commands:
+  npm-install-build:
+    description: "NPM build command."
+    parameters:
+      path:
+        description: "package.json path"
+        type: string
+        default: "."
+      install-command:
+        type: string
+        default: "npm ci"
+      build-command:
+        description: "NPM build command."
+        type: string
+        default: "npm run build"
+      cache-version:
+        description: "CircleCI cache key prefix."
+        type: string
+        default: "v1.0"
+      npm-config-platform:
+        description: "Platform flag for npm install"
+        type: string
+        default: "linuxmusl"
+    steps:
+      - restore_cache:
+          keys:
+            - <<parameters.cache-version>>-npm-{{ checksum "<<parameters.path>>/package-lock.json" }}
+
+      - run:
+          name: Install frontend dependencies
+          environment:
+            npm_config_platform: <<parameters.npm-config-platform>>
+          command: |
+            cd '<<parameters.path>>'
+            <<parameters.install-command>>
+
+      - save_cache:
+          paths:
+            - <<parameters.path>>/node_modules
+          key: <<parameters.cache-version>>-npm-{{ checksum "<<parameters.path>>/package-lock.json" }}
+
+  expand-envvars-in-silta-config:
+    description: "Expand environment variables in Silta config file"
+    parameters:
+      file-name:
+        description: "Name of Silta config file to expand"
+        type: string
+        default: "silta.yml"
+    steps:
+      - run:
+          name: Expand environment variables in Silta config
+          command: |
+            envvars_file="./silta/<<parameters.file-name>>"
+            echo "Expanding ES_HOST in ${envvars_file}..."
+
+            drupal_release_name=`silta ci release name`
+            node_release_name=`silta ci release name --release-suffix search-service`
+
+            if [ ${#node_release_name} -ge 30 ]; then
+              node_release_name="$(printf "$node_release_name" | cut -c 1-27)$(printf "$node_release_name" | shasum -a 256 | cut -c 1-3 )"
+            fi
+
+            project_name=client-fi-uh-unihelp
+            elasticsearch_host=$drupal_release_name-es.$project_name.svc.cluster.local
+
+            echo "export ES_HOST=$elasticsearch_host" >> "$BASH_ENV"
+
+            echo "Expanding special variable ES_HOST = $elasticsearch_host ..."
+            sed -i -e "s/<|ES_HOST|>/$elasticsearch_host/g" $envvars_file
+
+            echo "Expanding search api base URL in ${envvars_file}..."
+
+            unihelp_search_api_base_url=$node_release_name.unihelp-search-service.$CLUSTER_DOMAIN
+
+            echo "Expanding special variable UNIHELP_SEARCH_API_BASE_URL= $unihelp_search_api_base_url ..."
+            sed -i -e "s/<|UNIHELP_SEARCH_API_BASE_URL|>/$unihelp_search_api_base_url/g" $envvars_file
+
+            unihelp_drupal_base_url=$drupal_release_name.unihelp.$CLUSTER_DOMAIN
+
+            echo "Expanding special variable UNIHELP_DRUPAL_BASE_URL = $unihelp_drupal_base_url"
+            sed -i -e "s/<|UNIHELP_DRUPAL_BASE_URL|>/$unihelp_drupal_base_url/g" $envvars_file
+  symlink-silta-config:
+    description: Symlink Silta config
+    parameters:
+      target:
+        default: "drupal"
+        type: string
+    steps:
+      - run:
+          name: Symlink Silta config
+          command: |
+            echo "Symlink Silta config to ~/project/<<parameters.target>>/silta ..."
+            ln -s ~/project/silta ~/project/<<parameters.target>>/silta
+
+# Define shared branch filters as reusable anchors.
+branch-filters:
+  ignored-branches: &ignored-branches
+    branches:
+      ignore:
+        - production
+        - main
+        - /dependabot\/.*/
+
+workflows:
+  commit:
+    jobs:
+      - approval:
+          type: approval
+          name: approve-deployment
+          filters:
+            <<: *ignored-branches
+
+      - silta/drupal-validate:
+          name: validate
+          executor: silta
+          post-validation:
+            - run: echo "You can add additional validation here!"
+
+      - silta/analyze:
+          name: analyze
+          context: analyze
+          sources: web
+
+      # Build job for feature environments.
+      # Other jobs defined below extend this job.
+      - silta/drupal-build: &build
+          name: build
+          executor: silta
+          codebase-build:
+            - silta/drupal-composer-install
+            - silta/npm-install-build:
+                build-command: npm run build
+                path: web/themes/custom/unihelp
+            - silta/docker-login
+            - silta/build-docker-image:
+                dockerfile: silta/elasticsearch.Dockerfile
+                tag: 8.15.0_2
+                identifier: elasticsearch
+                expose_image: false
+          context: silta_dev
+          requires:
+            - validate
+            - analyze
+            - approve-deployment
+          filters:
+            <<: *ignored-branches
+
+      # Deploy job for feature environments.
+      - silta/drupal-deploy: &deploy
+          name: deploy
+          executor: silta
+          silta_config: silta/silta.yml,silta/silta.secrets
+          pre-release:
+            - expand-envvars-in-silta-config
+            - silta/decrypt-files:
+                files: silta/silta.secrets
+                # SEC_UNIHELP_SILTA_DEV holds the secret key for decryption purposes.
+                # This is stored in CircleCI as an environment variable and also in LastPass.
+                secret_key_env: SEC_UNIHELP_SILTA_DEV
+          context: silta_dev
+          # Make sure that `requires` is always set to override the default value in `main` and `production` build jobs.
+          # This is to avoid requiring the `approve-deployment` job which breaks the deployment.
+          # This is because the `main` and `production` environments are filtered out from the default `build` job.
+          # Use `requires: []` to override the default value when no other jobs are required.
+          requires:
+            - build
+          filters:
+            <<: *ignored-branches
+
+      # Build job for main environment.
+      - silta/drupal-build:
+          <<: *build
+          name: build-main
+          requires:
+            - validate
+            - analyze
+          filters:
+            branches:
+              only:
+                - main
+
+      # Deploy job for main environment.
+      # Extends the job defined for feature environments.
+      - silta/drupal-deploy:
+          <<: *deploy
+          name: deploy-main
+          silta_config: silta/silta.yml,silta/silta.secrets,silta/silta-main.yml
+          pre-release:
+            - expand-envvars-in-silta-config
+            - silta/decrypt-files:
+                files: silta/silta.secrets
+                # SEC_UNIHELP_SILTA_DEV holds the secret key for decryption purposes.
+                # This is stored in CircleCI as an environment variable and also in LastPass.
+                secret_key_env: SEC_UNIHELP_SILTA_DEV
+          requires:
+            - build-main
+          filters:
+            branches:
+              only:
+                - main
+
+      # Build job for production environment.
+      # Extends the job defined for feature environments.
+      - silta/drupal-build:
+          <<: *build
+          name: build-prod
+          context: silta_finland
+          requires:
+            - validate
+            - analyze
+          filters:
+            branches:
+              only: production
+
+      # Deploy job for production environment.
+      # Extends the job defined for feature environments.
+      - silta/drupal-deploy:
+          <<: *deploy
+          name: deploy-prod
+          silta_config: silta/silta.yml,silta/silta-prod.yml,silta/silta-prod.secrets
+          pre-release:
+            - expand-envvars-in-silta-config
+            - silta/decrypt-files:
+                files: silta/silta-prod.secrets
+                # SEC_UNIHELP_SILTA_FINLAND holds the secret key for decryption purposes.
+                # This is stored in CircleCI as an environment variable and also in LastPass.
+                secret_key_env: SEC_UNIHELP_SILTA_FINLAND
+          context: silta_finland
+          requires:
+            - build-prod
+          filters:
+            branches:
+              only: production
+
+      # silta/frontend-build-deploy is defined here https://github.com/wunderio/silta-circleci/blob/master/orb/jobs/%40frontend.yml
+      - silta/frontend-build-deploy: &node-build-deploy
+          name: node deploy
+          context: silta_dev
+          executor: silta
+          silta_config: silta/silta-node.yml,silta/silta-node.secrets
+          release-suffix: search-service
+          codebase-build:
+            - symlink-silta-config:
+                target: search-service
+            - expand-envvars-in-silta-config:
+                file-name: silta-node.yml
+            # silta/npm-install-build command is defined here https://github.com/wunderio/silta-circleci/blob/master/orb/commands/@npm.yml
+            # but this uses local custom command instead of silta/npm-install-build until SLT-847 is implemented
+            - npm-install-build:
+                path: search-service
+            - silta/decrypt-files:
+                files: silta/silta-node.secrets
+                # SEC_UNIHELP_SILTA_DEV holds the secret key for decryption purposes.
+                # This is stored in CircleCI as an environment variable and also in LastPass.
+                secret_key_env: SEC_UNIHELP_SILTA_DEV
+          image_build_steps:
+            - silta/build-docker-image:
+                dockerfile: "silta/node.Dockerfile"
+                path: "./search-service"
+                identifier: "node"
+                docker-hash-prefix: v1
+          filters:
+            branches:
+              ignore:
+                - /dependabot\/.*/
+          requires:
+            - deploy
+
+      - silta/frontend-build-deploy:
+          <<: *node-build-deploy
+          name: node-deploy-main
+          context: silta_dev
+          silta_config: silta/silta-node.yml,silta/silta-node.secrets
+          release-suffix: search-service
+          requires:
+            - deploy-main
+          filters:
+            branches:
+              only:
+                - main
+
+      - silta/frontend-build-deploy:
+          <<: *node-build-deploy
+          name: node-deploy-prod
+          context: silta_finland
+          silta_config: silta/silta-node.yml,silta/silta-node-prod.yml,silta/silta-node-prod.secrets
+          release-suffix: search-service
+          codebase-build:
+            - symlink-silta-config:
+                target: search-service
+            - expand-envvars-in-silta-config:
+                file-name: silta-node.yml
+            - npm-install-build:
+                path: search-service
+            - silta/decrypt-files:
+                files: silta/silta-node-prod.secrets
+                # SEC_UNIHELP_SILTA_FINLAND holds the secret key for decryption purposes.
+                # This is stored in CircleCI as an environment variable and also in LastPass.
+                secret_key_env: SEC_UNIHELP_SILTA_FINLAND
+          requires:
+            - deploy-prod
+          filters:
+            branches:
+              only:
+                - production
+
+      # This enables validation on dependabot PRs
+      # Build job for dependabot environments.
+      # Extends the job defined for feature environments.
+      #- silta/drupal-build:
+      #    <<: *build
+      #    name: build-dependabot
+      #    skip-deployment: true
+      #    filters:
+      #      branches:
+      #        only: /dependabot\/.*/

@@ -1,0 +1,6 @@
+@use '../mixins/mixins' as mx;
+
+ol,
+ul {
+  @include mx.listReset;
+}

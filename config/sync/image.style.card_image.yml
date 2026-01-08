@@ -1,0 +1,15 @@
+uuid: bffae123-317d-4473-9311-1030576eb3c5
+langcode: fi
+status: true
+dependencies: {  }
+name: card_image
+label: 'Card image'
+effects:
+  93744ca1-37d3-40c1-84ff-7f016a36ce77:
+    uuid: 93744ca1-37d3-40c1-84ff-7f016a36ce77
+    id: image_scale_and_crop
+    weight: 2
+    data:
+      width: 300
+      height: 188
+      anchor: center-top

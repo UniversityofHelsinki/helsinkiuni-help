@@ -1,0 +1,27 @@
+services:
+  unihelp_data_pipelines.source_resource.json_api_uri:
+    class: Drupal\unihelp_data_pipelines\Source\Resource\JsonApiUri
+    arguments:
+      - '@http_client'
+      - '@cache.default'
+      - '@datetime.time'
+      - 86400
+  unihelp_data_pipelines.source_resource.json_uri_timestamp:
+    class: Drupal\unihelp_data_pipelines\Source\Resource\JsonUriTimestamp
+    arguments:
+      - '@http_client'
+      - '@cache.default'
+      - '@datetime.time'
+      - 86400
+  unihelp_data_pipelines.flamma.authentication:
+    class: Drupal\unihelp_data_pipelines\FlammaAuthentication
+    arguments:
+      - '@unihelp_data_pipelines.flamma.login_service'
+      - '@logger.factory'
+      - '@settings'
+  unihelp_data_pipelines.flamma.login_service:
+    class: Drupal\unihelp_data_pipelines\FlammaLoginService
+    arguments:
+      - '@http_client'
+      - '@cache.default'
+      - '@logger.factory'

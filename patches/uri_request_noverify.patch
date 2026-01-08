@@ -1,0 +1,31 @@
+From 3a4d13f80cc7fdea8b2f175feeeb891a2ad9d9ed Mon Sep 17 00:00:00 2001
+From: Marc Galang <marc.galang@wunder.io>
+Date: Mon, 29 Sep 2025 16:32:04 +0300
+Subject: [PATCH] Add option to skip SSL verification in non-production environment
+
+---
+ src/Source/Resource/Uri.php | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/src/Source/Resource/Uri.php b/src/Source/Resource/Uri.php
+index e4484b6..2d04fb2 100644
+--- a/src/Source/Resource/Uri.php
++++ b/src/Source/Resource/Uri.php
+@@ -87,13 +87,15 @@ final class Uri extends SourceResourceBase {
+    * {@inheritdoc}
+    */
+   public function getResource(DatasetInterface $dataset, string $field_name): mixed {
++    $options = [];
+     if (!empty($uri = self::getFieldValue($dataset, $field_name))) {
+       $cid = sprintf('dataset:%s', $dataset->getMachineName());
+       if ($cached = $this->cacheBackend->get($cid)) {
+         return $this->getResourceFromData($cached->data);
+       }
+       try {
+-        $response = $this->client->request('GET', $uri);
++        $options['verify'] = getenv('ENVIRONMENT_NAME') === 'production' ? TRUE : FALSE;
++        $response = $this->client->request('GET', $uri, $options);
+         $data = (string) $response->getBody();
+         $this->cacheBackend->set($cid, $data, $this->time->getCurrentTime() + $this->cacheLifetime, $dataset->getCacheTags());
+         return $this->getResourceFromData($data);
+

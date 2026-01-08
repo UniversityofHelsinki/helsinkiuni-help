@@ -1,0 +1,22 @@
+uuid: 158948e2-bd02-4e4e-9188-b3b6d1bee441
+langcode: en
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - unihelp
+_core:
+  default_config_hash: eYL19CLDyinGTWYQfBD1DswWzglEotE_kHnHx3AxTXM
+id: unihelp_powered
+theme: unihelp
+region: footer_bottom
+weight: 0
+provider: null
+plugin: system_powered_by_block
+settings:
+  id: system_powered_by_block
+  label: 'Powered by Drupal'
+  label_display: '0'
+  provider: system
+visibility: {  }

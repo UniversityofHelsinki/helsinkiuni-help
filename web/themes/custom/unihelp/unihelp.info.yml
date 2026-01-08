@@ -1,0 +1,25 @@
+name: UniHelp
+description: UniHelp Drupal 11 theme - Based on stable.
+type: theme
+core_version_requirement: ^8 || ^9 || ^10 || ^11
+screenshot: unihelp.png
+base theme: stable9
+
+# Enable interface translation for theme
+interface translation project: unihelp
+interface translation server pattern: themes/custom/unihelp/translations/%language.po
+
+# Define Libraries
+libraries:
+  - unihelp/global-styling
+
+libraries-override:
+
+# Define regions
+# @todo Add Content bottom region
+regions:
+  top: Top
+  header: Header
+  content: Content
+  footer: Footer
+  footer_bottom: Footer Bottom

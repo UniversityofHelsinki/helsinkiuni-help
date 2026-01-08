@@ -1,0 +1,19 @@
+uuid: c86daf3b-df58-45dd-a861-2b7323f61c4f
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_title
+    - paragraphs.paragraphs_type.cards
+id: paragraph.cards.field_title
+field_name: field_title
+entity_type: paragraph
+bundle: cards
+label: Title
+description: 'Title field of Cards paragraph'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

@@ -1,0 +1,84 @@
+label: Tiedostot
+display:
+  default:
+    display_title: Oletus
+    display_options:
+      title: Tiedostot
+      fields:
+        fid:
+          label: FId
+        filename:
+          label: Nimi
+        filemime:
+          label: 'MIME tyyppi'
+        filesize:
+          label: Koko
+        status:
+          label: Tila
+          settings:
+            format_custom_false: Tilapäinen
+            format_custom_true: Pysyvä
+        created:
+          label: Latauspäivämäärä
+        changed:
+          label: Muutospäivämäärä
+        count:
+          label: Käytetään
+          format_plural_string: !!binary MSBwbGFjZQNAY291bnQgcGxhY2Vz
+        operations:
+          label: Toimenpiteet
+      pager:
+        options:
+          tags:
+            next: 'Seuraava ›'
+            previous: '‹ Edellinen'
+          expose:
+            items_per_page_label: 'Merkintöjä sivua kohti'
+            items_per_page_options_all_label: '- Kaikki -'
+      exposed_form:
+        options:
+          submit_button: Suodatus
+          reset_button_label: Palauta
+          exposed_sorts_label: Lajittele
+      empty:
+        area_text_custom:
+          content: 'Tiedostoja ei ole saatavilla.'
+      filters:
+        filename:
+          expose:
+            label: 'Tiedoston nimi'
+        filemime:
+          expose:
+            label: 'MIME tyyppi'
+        status:
+          expose:
+            label: Tila
+  page_1:
+    display_options:
+      menu:
+        title: Tiedostot
+  page_2:
+    display_title: 'Tiedoston käyttö'
+    display_options:
+      title: 'Tiedoston käyttö'
+      fields:
+        entity_label:
+          label: Entiteetti
+        type:
+          label: 'Entiteetin tyyppi'
+        module:
+          label: 'Käytön kirjannut moduuli'
+        count:
+          label: Käyttömäärä
+      pager:
+        options:
+          tags:
+            next: 'Seuraava ›'
+            previous: '‹ Edellinen'
+          expose:
+            items_per_page_label: 'Merkintöjä sivua kohti'
+            items_per_page_options_all_label: '- Kaikki -'
+      arguments:
+        fid:
+          exception:
+            title: Kaikki

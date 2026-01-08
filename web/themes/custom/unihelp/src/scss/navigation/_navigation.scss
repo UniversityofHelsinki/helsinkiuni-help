@@ -1,0 +1,243 @@
+@use '@uh-design-system/component-library/dist/styles/mixins.scss' as mixins;
+
+.navigation--heading {
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
+
+#mobileNav {
+  display: flex;
+
+  @include mixins.dsBreakpointUpFrom('medium') {
+    display: none;
+  }
+}
+
+// Desktop nav
+.site-nav {
+  display: none;
+
+  @include mixins.dsBreakpointUpFrom('medium') {
+    display: block;
+    height: 100%;
+  }
+}
+
+.nav {
+  &__list {
+    display: flex;
+    flex-direction: column;
+    list-style: none;
+    margin: 0;
+    height: 100%;
+    gap: 0;
+
+    ds-link-with-arrow {
+      width: 100%;
+
+      a {
+        width: 100%;
+        justify-content: space-between;
+      }
+    }
+
+    @include mixins.dsBreakpointUpFrom('medium') {
+      flex-direction: row;
+    }
+  }
+
+  &__item {
+    position: relative;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+
+    @include mixins.dsBreakpointUpFrom('medium') {
+      align-items: center;
+      flex-direction: unset;
+    }
+  }
+
+  &__nolink {
+    text-transform: uppercase;
+  }
+
+  &__link {
+    display: flex;
+    align-items: center;
+    text-transform: uppercase;
+    padding: 0 var(--ds-spacing-2xSmall);
+  }
+
+  &__sublink {
+    padding: var(--ds-spacing-2xSmall);
+  }
+
+  &__item {
+    &.is-active > .nav__link {
+      font-weight: 600;
+    }
+  }
+
+  &__parent {
+    display: flex;
+    align-items: center;
+
+    > .nav__link {
+      padding-right: 0;
+    }
+  }
+
+  &__toggle {
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    font-size: 0.9rem;
+    line-height: 1;
+    padding: var(--ds-spacing-3xSmall);
+  }
+
+  &__submenu {
+    width: max-content;
+
+    .nav__item {
+      margin: 0 1rem;
+    }
+
+    a {
+      padding: var(--ds-spacing-small);
+      width: 100%;
+    }
+  }
+}
+
+.hamburger {
+  @include mixins.dsBreakpointUpFrom('medium') {
+    display: none;
+  }
+}
+
+.drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  height: 100vh;
+  width: 100%;
+  background: white;
+  z-index: 1000;
+  transform: translateX(100%);
+  transition: transform 0.5s ease-in-out;
+  display: flex;
+  flex-direction: column;
+
+  @include mixins.dsBreakpointUpFrom('small') {
+    width: min(88vw, 360px);
+  }
+
+  &.is-open {
+    transform: translateX(0);
+    box-shadow: -20px 0 40px rgba(0, 0, 0, 0.2);
+  }
+
+  &__overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: 101;
+  }
+
+  &__nav {
+    padding: var(--ds-spacing-small);
+  }
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding: var(--ds-spacing-small);
+  }
+
+  &__logo {
+    text-decoration: none;
+    color: var(--ds-textColor-default);
+    font-weight: 700;
+  }
+
+  &__close {
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    flex-direction: row;
+    font-weight: var(--ds-fontWeight-semibold);
+    padding: var(--ds-spacing-2xSmall);
+
+    &:hover {
+      background: var(--ds-bgColor-neutral-hover);
+    }
+
+    &:active {
+      background: var(--ds-bgColor-neutral-active);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--ds-palette-black);
+      outline-offset: 2px;
+    }
+  }
+
+  &__submenu {
+    display: flex;
+    flex-direction: column;
+    border-bottom: 1px solid var(--ds-borderColor-default);
+    padding-bottom: var(--ds-spacing-2xSmall);
+  }
+
+  &__nolink {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 1.25rem var(--ds-spacing-2xSmall);
+    text-transform: uppercase;
+    font-weight: var(--ds-fontWeight-semibold);
+  }
+
+  &__link {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    color: unset;
+    padding: var(--ds-spacing-2xSmall) 0;
+
+    span {
+      color: var(--ds-textColor-link);
+    }
+
+    &--1st-level {
+      font-size: 1.25rem;
+      text-transform: uppercase;
+    }
+
+    &--below {
+      justify-content: flex-start;
+
+      &--icon {
+        margin-right: var(--ds-spacing-2xSmall);
+      }
+    }
+
+    ds-icon {
+      background: var(--ds-palette-primary);
+    }
+  }
+
+  .toolbar-vertical & {
+    margin-top: var(--ds-spacing-xLarge);
+  }
+}

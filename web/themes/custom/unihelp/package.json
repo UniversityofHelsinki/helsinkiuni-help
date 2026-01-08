@@ -1,0 +1,44 @@
+{
+  "name": "unihelp",
+  "version": "2.0.0",
+  "description": "Node Packages / Webpack configuration for UniHelp Drupal 11 theme",
+  "author": "Wunder",
+  "license": "MIT",
+  "repository": "https://github.com/wunderio/client-fi-uh-unihelp",
+  "scripts": {
+    "dev": "webpack --watch",
+    "build": "webpack --mode production && npm run copy-fonts",
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "copy-fonts": "cp node_modules/@uh-design-system/component-library/dist/fonts/*.ttf ./fonts/",
+    "postinstall": "find node_modules/ -name \"*.info\" -type f -delete"
+  },
+  "browserslist": [
+    "last 4 version",
+    "not dead"
+  ],
+  "devDependencies": {
+    "@babel/core": "^7.26.0",
+    "@babel/preset-env": "^7.26.0",
+    "@babel/preset-react": "^7.27.1",
+    "babel-loader": "^10.0.0",
+    "breakpoint-sass": "^3.0.0",
+    "copy-webpack-plugin": "^13.0.1",
+    "css-loader": "^7.1.2",
+    "glob": "^11.0.3",
+    "mini-css-extract-plugin": "^2.7.6",
+    "sass": "^1.91.0",
+    "sass-loader": "^16.0.5",
+    "webpack": "^5.91.0",
+    "webpack-cli": "^6.0.1"
+  },
+  "dependencies": {
+    "@uh-design-system/component-library": "1.1.0",
+    "browserslist": "^4.6.0",
+    "dompurify": "^3.2.7",
+    "prop-types": "^15.8.1",
+    "react": "19.1.1",
+    "react-dom": "19.1.1",
+    "react-markdown": "^10.1.0",
+    "styled-components": "^6.1.19"
+  }
+}

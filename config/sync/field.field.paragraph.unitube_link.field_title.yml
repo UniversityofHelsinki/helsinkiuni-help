@@ -1,0 +1,19 @@
+uuid: 5beedecb-6062-4924-8a70-4936296ee5b0
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_title
+    - paragraphs.paragraphs_type.unitube_link
+id: paragraph.unitube_link.field_title
+field_name: field_title
+entity_type: paragraph
+bundle: unitube_link
+label: Title
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

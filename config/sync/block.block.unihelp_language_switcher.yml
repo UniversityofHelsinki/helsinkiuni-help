@@ -1,0 +1,20 @@
+uuid: 5e9f41ff-3672-47d0-af93-69934cc20b74
+langcode: en
+status: true
+dependencies:
+  module:
+    - language
+  theme:
+    - unihelp
+id: unihelp_language_switcher
+theme: unihelp
+region: header
+weight: -6
+provider: null
+plugin: 'language_block:language_content'
+settings:
+  id: 'language_block:language_content'
+  label: 'Language switcher (Content)'
+  label_display: visible
+  provider: language
+visibility: {  }

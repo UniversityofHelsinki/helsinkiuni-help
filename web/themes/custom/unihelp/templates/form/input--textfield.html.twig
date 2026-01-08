@@ -1,0 +1,25 @@
+{# Textfield input - always use DS text input component with text type #}
+<ds-text-input
+  ds-id="{{ attributes.id }}"
+  ds-name="{{ attributes.name }}"
+  ds-type="text"
+  ds-label="{{ element['#title'] }}"
+  ds-assistive-text="{{ element['#help']['#markup'] }}"
+  style="width: 100%;"
+  {% for name, value in attributes %}
+    {% if name starts with 'data-' %}
+      {{ name }}="{{ value|raw }}"
+    {% endif %}
+  {% endfor %}
+  {% if attributes.value %}ds-value="{{ attributes.value }}"{% endif %}
+  {% if attributes.placeholder %}ds-placeholder="{{ attributes.placeholder }}"{% endif %}
+  {% if element['#_required'] %}ds-required="true"{% endif %}
+  {% if attributes.disabled %}ds-disabled="true"{% endif %}
+  {% if attributes.readonly %}ds-readonly="true"{% endif %}
+  {% if attributes.maxlength %}ds-max-length="{{ attributes.maxlength }}"{% endif %}
+  {% if attributes.autocomplete %}ds-autocomplete="{{ attributes.autocomplete }}"{% endif %}
+  {% if attributes.form %}ds-form="{{ attributes.form }}"{% endif %}
+  {% if attributes['aria-label'] %}ds-aria-label="{{ attributes['aria-label'] }}"{% endif %}
+  {% if attributes['aria-describedby'] %}ds-aria-describedby="{{ attributes['aria-describedby'] }}"{% endif %}
+  {% if attributes['aria-labelledby'] %}ds-aria-labelledby="{{ attributes['aria-labelledby'] }}"{% endif %}
+></ds-text-input>

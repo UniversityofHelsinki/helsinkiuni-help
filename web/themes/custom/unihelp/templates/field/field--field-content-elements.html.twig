@@ -1,0 +1,5 @@
+<div{{ attributes.addClass('content-elements') }}>
+  {% for item in items %}
+    <div{{ item.attributes.addClass('content-element') }}>{{ item.content }}</div>
+  {% endfor %}
+</div>

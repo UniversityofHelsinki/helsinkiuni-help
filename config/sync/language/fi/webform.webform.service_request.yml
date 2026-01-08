@@ -1,0 +1,91 @@
+elements: |
+  has_user_account:
+    '#title': 'Onko sinulla Helsingin yliopiston tunnukset?'
+  user_account_login_text:
+    '#markup': '<h2>Jätä palvelupyyntö palvelupyyntöportaalissa</h2><p>Palvelupyynnön jättämistä varten sinun on kirjauduttava yliopiston tunnuksilla.</p><p><a href="https://help.helsinki.fi/ess/home/panel:categorization/1113928387/1113927439" target="_blank">Jätä palvelupyyntö</a></p>'
+  request_form:
+    '#title': Palvelupyyntölomake
+    '#description': '<p>Jos sinulla ei ole Helsingin yliopiston tunnuksia voit laittaa palvelupyynnön alla olevalla lomakkeella.</p>'
+  role:
+    '#title': Olen...
+    '#options':
+      applicant_applied: 'Hakija: Olen jättänyt hakemuksen'
+      applicant_not_applied: 'Hakija: Suunnittelen hakemista Helsingin yliopistoon'
+      student_open_university: 'Avoimen yliopiston opiskelija'
+      other: Muu
+  contact:
+    '#title': Yhteystiedot
+  first_name:
+    '#title': Etunimi
+  last_name:
+    '#title': Sukunimi
+  email:
+    '#title': Sähköpostiosoite
+    '#help': '<p>Kirjoita sähköpostiosoite, johon haluat vastauksen.</p>'
+  request_details:
+    '#title': 'Palvelupyynnön tiedot'
+  programme_applicant_applied:
+    '#title': 'Mihin hakuun olet hakenut?'
+  programme_applicant_not_applied:
+    '#title': 'Mihin hakuun olet hakemassa?'
+  subject_applicant_applied:
+    '#title': 'Mihin asiaan kysymyksesi liittyy?'
+    '#options':
+      application_form: Hakemuslomake
+      language_skills: Kielitaito
+      attachments: Liitteet
+      results: 'Tulosten julkaisu/opiskelupaikan vastaanotto'
+      exam: Valintakokeet
+      exam_individual: 'Valintakokeet: yksilölliset järjestelyt'
+      other: 'Jokin muu'
+  subject_applicant_not_applied:
+    '#title': 'Mihin asiaan kysymyksesi liittyy?'
+    '#options':
+      application_form: Hakemuslomake
+      language_skills: Kielitaito
+      attachments: Liitteet
+      application_criteria: Hakukelpoisuus
+      exam: Valintakokeet
+      exam_individual: 'Valintakokeet: yksilölliset järjestelyt'
+      additional_competence: 'Pätevyyksien hankkiminen ja lisätutkintojen suorittaminen'
+      other: 'Jokin muu'
+  subject_student_open_university:
+    '#title': 'Mihin asiaan kysymyksesi liittyy?'
+    '#options':
+      question: 'Kysyttävää opinnoista'
+      registration: Ilmoittautuminen
+      certificate: Todistukset
+      other: 'Muu asia'
+  information_international_bachelor_language_skills:
+    '#message_message': '<p>Olethan lukenut kansainväliseen hakuun liittyvän ohjeen? <a href="https://www.helsinki.fi/en/admissions-and-education/apply-bachelors-and-masters-programmes/apply-bachelors-programmes/proving-your-english-language-skills" target="_blank">Siirry ohjeisiin →</a></p>'
+  information_international_bachelor_attachments:
+    '#message_message': '<p>Olethan lukenut kansainväliseen hakuun liittyvän ohjeen? <a href="https://www.helsinki.fi/en/admissions-and-education/apply-bachelors-and-masters-programmes/apply-bachelors-programme-science/required-application-enclosures" target="_blank">Siirry ohjeisiin →</a></p>'
+  information_international_bachelor_results:
+    '#message_message': '<p>Olethan lukenut kansainväliseen hakuun liittyvän ohjeen? <a href="https://www.helsinki.fi/en/admissions-and-education/apply-bachelors-and-masters-programmes/apply-bachelors-programmes/guide-accepted-and-rejected-applicants" target="_blank">Siirry ohjeisiin →</a></p>'
+  information_international_master_language_skills:
+    '#message_message': '<p>Olethan lukenut kansainväliseen hakuun liittyvän ohjeen? <a href="https://www.helsinki.fi/fi/hakeminen-ja-opetus/hae-kandi-ja-maisteriohjelmiin/haku-kansainvalisiin-maisteriohjelmiin/kielitaidon-osoittaminen" target="_blank">Siirry ohjeisiin →</a></p>'
+  information_international_master_attachments:
+    '#message_message': '<p>Olethan lukenut kansainväliseen hakuun liittyvän ohjeen? <a href="https://www.helsinki.fi/fi/hakeminen-ja-opetus/hae-kandi-ja-maisteriohjelmiin/haku-kansainvalisiin-maisteriohjelmiin/hakemuksen-liitteet" target="_blank">Siirry ohjeisiin →</a></p>'
+  information_international_master_results:
+    '#message_message': '<p>Olethan lukenut kansainväliseen hakuun liittyvän ohjeen? <a href="https://www.helsinki.fi/fi/hakeminen-ja-opetus/hae-kandi-ja-maisteriohjelmiin/haku-kansainvalisiin-maisteriohjelmiin/ohjeita-hyvaksytyille-ja-hylatyille" target="_blank">Siirry ohjeisiin →</a></p>'
+  message:
+    '#title': 'Kirjoita viestisi tähän'
+    '#help': '<div class="webform-element-description" id="edit-message--description">Huom! Ethän kirjoita henkilötietoja (esim. henkilötunnusta tai muita luottamuksellisia tietoja).</div>'
+  contacted_before:
+    '#title': 'Oletko ollut yhteydessä meihin aiemmin?'
+    '#help': '<p>Kerro myös, olitko yhteydessä puhelimitse, chatin kautta vai sähköpostilla.</p>'
+  attachments:
+    '#title': Liitteet
+  attachment_files:
+    '#title': Liitetiedostot
+  privacy_policy_agree:
+    '#title': 'Hyväksyn tietojeni käsittelyn tietosuojaselosteen mukaisesti'
+    '#description': '<p><a href="https://www.helsinki.fi/fi/tutustu-meihin/tietojen-kasittely-yliopistolla/tietosuoja" target="_blank">Tietosuojaseloste</a></p>'
+  actions:
+    '#title': ''
+    '#submit__label': 'Lähetä viesti'
+title: 'HelsinkiUni Help -palvelupyyntö'
+settings:
+  confirmation_title: 'Palvelupyyntö lähetetty onnistuneesti!'
+  confirmation_message: '<p>Palvelupyyntö lähetetty onnistuneesti!</p><p>Saat ilmoittamaasi sähköpostiin vahvistuksen palvelupyynnön vastaanottamisesta. Vastaamme viestiisi mahdollisimman pian.</p>'
+  form_exception_message: '<p>Tämä lomake ei ole tällä hetkellä käytettävissä. Yritä myöhemmin uudelleen.</p>'

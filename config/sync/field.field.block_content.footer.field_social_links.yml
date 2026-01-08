@@ -1,0 +1,34 @@
+uuid: 7b320316-500c-4c16-9a46-24e2fcd844e4
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.footer
+    - field.storage.block_content.field_social_links
+    - paragraphs.paragraphs_type.social_link
+  module:
+    - entity_reference_revisions
+id: block_content.footer.field_social_links
+field_name: field_social_links
+entity_type: block_content
+bundle: footer
+label: 'Social links'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:paragraph'
+  handler_settings:
+    target_bundles:
+      social_link: social_link
+    negate: 0
+    target_bundles_drag_drop:
+      link_list:
+        weight: 3
+        enabled: false
+      social_link:
+        weight: 4
+        enabled: true
+field_type: entity_reference_revisions

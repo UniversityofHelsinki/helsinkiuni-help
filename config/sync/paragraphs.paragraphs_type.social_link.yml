@@ -1,0 +1,10 @@
+uuid: 107b7477-53cf-4112-8552-f921ab607dca
+langcode: en
+status: true
+dependencies: {  }
+id: social_link
+label: 'Social link'
+icon_uuid: null
+icon_default: null
+description: '<em>Social link</em> is a paragraph for a link with icon for social media.'
+behavior_plugins: {  }

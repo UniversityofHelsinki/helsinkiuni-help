@@ -1,0 +1,74 @@
+@use '@uh-design-system/component-library/dist/styles/mixins.scss' as mixins;
+
+$max-width: 1920px;
+$header-height: 76px;
+$content-wide-max-width: 1376px;
+$content-small-max-width: 800px;
+
+header,
+main,
+footer {
+  .layout-content {
+    max-width: $max-width;
+    padding: 0 var(--ds-spacing-small);
+    margin: 0 auto;
+
+    @include mixins.dsBreakpointUpFrom('small') {
+      padding: 0 var(--ds-spacing-large);
+    }
+  }
+}
+
+.container {
+  max-width: $content-small-max-width;
+  margin: 0 auto;
+}
+
+.main {
+  .layout-content {
+    max-width: $max-width;
+    width: 100%;
+  }
+}
+
+.body {
+  @extend .container;
+}
+
+header {
+  box-shadow: 0px 4px 6px 0px rgba(0, 0, 0, 0.15);
+}
+
+.region {
+  &--header {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    min-height: $header-height;
+
+    @include mixins.dsBreakpointUpFrom('medium') {
+      height: $header-height;
+    }
+
+    &__navigation {
+      display: flex;
+      flex-direction: row-reverse;
+      align-items: center;
+
+      @include mixins.dsBreakpointUpFrom('medium') {
+        flex-direction: row;
+      }
+    }
+  }
+}
+
+// @todo: Remove these styles when content-bottom region is implemented
+#block-unihelp-search,
+#block-unihelp-page-title {
+  max-width: $content-small-max-width;
+  margin: 0 auto;
+}
+
+.node--content {
+  margin: 0 auto;
+}

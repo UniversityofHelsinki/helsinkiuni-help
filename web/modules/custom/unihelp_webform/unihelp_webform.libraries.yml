@@ -1,0 +1,7 @@
+analytics:
+  version: 1.x
+  js:
+    js/analytics.js: {}
+  dependencies:
+    - core/drupal
+    - core/drupalSettings

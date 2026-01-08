@@ -1,0 +1,38 @@
+@use 'sass:math';
+
+$base-font-size: 16px;
+$light: 300;
+$regular: 400;
+$semibold: 600;
+$bold: 700;
+
+// Calculate rem (root em) units from pixels for font-size and line-height
+// Example usage:
+// @include font-size(16px); // sets font-size to 1rem
+@mixin font-size($font-size, $line-height: '') {
+  font-size: math.div($font-size, $base-font-size) * 1rem;
+  @if $line-height != '' {
+    line-height: math.div($line-height, $font-size) * $font-size;
+  }
+}
+
+// Mixin - font weight
+// Example usage:
+// font-weight: font-weight($bold);
+@mixin font-weight($font-weight) {
+  font-weight: $font-weight;
+}
+
+// Function to convert spacing to rem units
+// Example usage: 
+// margin-bottom: rem($spacing-small);
+@function rem($value) {
+  $base: 16px;
+  @return math.div($value, $base) * 1rem;
+}
+
+@mixin listReset {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}

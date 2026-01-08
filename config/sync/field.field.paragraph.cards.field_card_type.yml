@@ -1,0 +1,23 @@
+uuid: b69ef85a-d7c5-49ee-bcd0-3d9b476d6211
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_card_type
+    - paragraphs.paragraphs_type.cards
+  module:
+    - options
+id: paragraph.cards.field_card_type
+field_name: field_card_type
+entity_type: paragraph
+bundle: cards
+label: 'card type'
+description: "Select the card type that best fits your content:\r\n\r\nContact: Displays heading, image, and body text.\r\nArticle: Displays Category, heading, subtitle, and an arrow indicating its a link."
+required: false
+translatable: false
+default_value:
+  -
+    value: contact
+default_value_callback: ''
+settings: {  }
+field_type: list_string

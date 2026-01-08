@@ -1,0 +1,315 @@
+# Finnish translations for unihelp theme
+msgid ""
+msgstr ""
+"Project-Id-Version: unihelp\n"
+"POT-Creation-Date: 2025-11-10 12:00+0000\n"
+"Language: fi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# Form validation messages (i18n/index.js)
+msgctxt "form"
+msgid "This field is required."
+msgstr "Tämä kenttä on pakollinen."
+
+msgctxt "form"
+msgid "Please enter a valid email address."
+msgstr "Syötä kelvollinen sähköpostiosoite."
+
+msgctxt "form"
+msgid "Please enter a valid phone number."
+msgstr "Syötä kelvollinen puhelinnumero."
+
+msgctxt "form"
+msgid "This field is too short."
+msgstr "Tämä kenttä on liian lyhyt."
+
+msgctxt "form"
+msgid "This field is too long."
+msgstr "Tämä kenttä on liian pitkä."
+
+msgctxt "form"
+msgid "Please match the requested format."
+msgstr "Noudata vaadittua muotoa."
+
+msgctxt "form"
+msgid "Please check this field."
+msgstr "Tarkista tämä kenttä."
+
+msgctxt "form"
+msgid "Fill in this field."
+msgstr "Täytä tämä kenttä."
+
+# Search UI (i18n/index.js)
+msgctxt ""
+msgid "University of Helsinki"
+msgstr "Helsingin yliopisto"
+
+msgctxt ""
+msgid "This AI-powered search engine crawls the University of Helsinki website (helsinki.fi), the Studies Service and Instructions for Teaching websites as well as the Flamma intranet for information. The search does not cover the Helsinki University Library or IT Centre websites."
+msgstr "Hakukone etsii tietoa tekoälyn avulla Helsingin yliopiston pääsivustolta (helsinki.fi), Opiskelu-palvelun ohjeista, Flammasta ja Opetustyön ohjeista. Haku ei hae ohjeita tai tietoa Helsingin yliopiston kirjaston tai IT-Helpdeskin sivuilta."
+
+msgctxt ""
+msgid "Give feedback"
+msgstr "Anna palautetta"
+
+msgctxt "search"
+msgid "Read more"
+msgstr "Lue lisää"
+
+msgctxt "search"
+msgid "Please note that this is an AI-generated summary and it may occasionally contain errors. It is always a good idea to verify important information from the original sources."
+msgstr "Huomaathan että tämä on tekoälyn tuottama tiivistelmä ja se voi toisinaan sisältää virheitä. Tärkeät tiedot on aina hyvä tarkistaa alkuperäisistä lähteistä."
+
+msgctxt "search"
+msgid "Close"
+msgstr "Sulje"
+
+msgctxt "search"
+msgid "This is an AI-generated summary, which may contain errors."
+msgstr "Tämä on tekoälyn tekemä tiivistelmä, joka voi sisältää virheitä."
+
+msgctxt "search"
+msgid "The information has been retrieved from the University of Helsinki main website (helsinki.fi), Flamma, and Study Services."
+msgstr "Tiedot on haettu Helsingin yliopiston pääsivulta (helsinki.fi), Flamma ja Opiskelu-palvelusta."
+
+msgctxt "search"
+msgid "Attention:"
+msgstr "Huomio:"
+
+msgctxt "search"
+msgid "This summary was generated using AI and may contain errors. Sources include the University of Helsinki website (helsinki.fi), as well as Flamma and Study Services."
+msgstr "Tämä tiivistelmä on laadittu tekoälyn avulla, ja se saattaa sisältää virheitä. Lähteinä on käytetty Helsingin yliopiston verkkosivustoa (helsinki.fi) sekä Flamma- ja Opiskelu-palveluita."
+
+msgctxt "search"
+msgid "Filter accordion expanded."
+msgstr "Suodatinhaitari avattu."
+
+msgctxt "search"
+msgid "Filter accordion collapsed."
+msgstr "Suodatinhaitari suljettu."
+
+msgctxt "search"
+msgid "Filters changed"
+msgstr "Suodattimet muutettu"
+
+msgctxt "search"
+msgid "Select filters to use the function."
+msgstr "Valitse suodattimet käyttääksesi toimintoa."
+
+msgctxt "search"
+msgid "No filters selected"
+msgstr "Ei suodattimia valittuna"
+
+msgctxt "search"
+msgid "Clear active filters"
+msgstr "Tyhjennä aktiiviset suodattimet"
+
+msgctxt "search"
+msgid "All"
+msgstr "Kaikki"
+
+msgctxt "search"
+msgid "@count filters selected"
+msgstr "@count suodatinta valittuna"
+
+msgctxt "search"
+msgid "1 filter selected"
+msgstr "1 suodatin valittuna"
+
+msgctxt "search"
+msgid "What would you like to know?"
+msgstr "Mitä haluaisit tietää?"
+
+msgctxt "search"
+msgid "Ask a question or enter a search term"
+msgstr "Kysy kysymys tai syötä hakusana"
+
+msgctxt "search"
+msgid "Clear search input"
+msgstr "Tyhjennä hakukenttä"
+
+msgctxt "search"
+msgid "Search"
+msgstr "Haku"
+
+msgctxt "search"
+msgid "No search results. Clear your search and try again."
+msgstr "Ei hakutuloksia. Tyhjennä hakusi ja yritä uudelleen."
+
+msgctxt "search"
+msgid "Preview content"
+msgstr "Esikatsele sisältöä"
+
+msgctxt "search"
+msgid "Last edited"
+msgstr "Viimeksi muokattu"
+
+msgctxt "search"
+msgid "Search results"
+msgstr "Hakutulokset"
+
+msgctxt "search"
+msgid "@total results."
+msgstr "@total tulosta."
+
+msgctxt "search"
+msgid "Showing @shown"
+msgstr "Näytetään @shown"
+
+msgctxt "search"
+msgid "Show more search results"
+msgstr "Näytä lisää hakutuloksia"
+
+msgctxt "search"
+msgid "Something went wrong. Please refresh the page or try searching again in a moment."
+msgstr "Jotain meni pieleen. Päivitä sivu tai yritä hakea uudelleen hetken kuluttua."
+
+msgctxt "search"
+msgid "No relevant information was found for this query."
+msgstr "Tälle kyselylle ei löytynyt asiaankuuluvia tietoja."
+
+msgctxt "search"
+msgid "Result summary"
+msgstr "Tulosten yhteenveto"
+
+msgctxt "search"
+msgid "Hide summary"
+msgstr "Piilota yhteenveto"
+
+msgctxt "search"
+msgid "Show summary"
+msgstr "Näytä yhteenveto"
+
+msgctxt "search"
+msgid "This summary was generated using AI search. Sources include the University of Helsinki main page, Study Services, Flamma, and teaching guidelines."
+msgstr "Tämä yhteenveto luotiin tekoälyhaun avulla. Lähteet sisältävät Helsingin yliopiston etusivun, opintotoimiston, Flamman ja opetusohjeistuksen."
+
+msgctxt "search"
+msgid "Sources"
+msgstr "Lähteet"
+
+msgctxt "search"
+msgid "An AI summary isn't available for this query."
+msgstr "Tekoäly-yhteenveto ei ole saatavilla tälle kyselylle."
+
+msgctxt "search"
+msgid "Role:"
+msgstr "Rooli:"
+
+msgctxt "search"
+msgid "Applicant"
+msgstr "Hakija"
+
+msgctxt "search"
+msgid "Student"
+msgstr "Opiskelija"
+
+msgctxt "search"
+msgid "Teacher"
+msgstr "Opettaja"
+
+msgctxt "search"
+msgid "Researcher"
+msgstr "Tutkija"
+
+msgctxt "search"
+msgid "Employee"
+msgstr "Työntekijä"
+
+msgctxt "search"
+msgid "Other"
+msgstr "Muu"
+
+msgctxt "search"
+msgid "Clear role selection"
+msgstr "Tyhjennä roolivalinta"
+
+msgctxt "search"
+msgid "Search results update"
+msgstr "Hakutulosten päivitys"
+
+msgctxt "search"
+msgid "results found."
+msgstr "tulosta löytyi."
+
+msgctxt "search"
+msgid "@value removed from @filter filter"
+msgstr "@value poistettu @filter -suodattimesta"
+
+msgctxt "search"
+msgid "@value selected in @filter filter"
+msgstr "@value valittu @filter -suodattimeen"
+
+msgctxt "search"
+msgid "@value deselected in @filter filter"
+msgstr "@value poistettu valinnasta @filter -suodattimesta"
+
+msgctxt "search"
+msgid "Select option"
+msgstr "Valitse vaihtoehto"
+
+msgctxt "search"
+msgid "Site"
+msgstr "Sivusto"
+
+msgctxt "search"
+msgid "Degree programme"
+msgstr "Koulutusohjelma"
+
+msgctxt "search"
+msgid "Faculty"
+msgstr "Tiedekunta"
+
+msgctxt "search"
+msgid "Filters"
+msgstr "Suodattimet"
+
+msgctxt "search"
+msgid "No more results."
+msgstr "Ei enempää tuloksia."
+
+msgctxt "search"
+msgid "more results loaded."
+msgstr "lisää tuloksia ladattu."
+
+msgctxt "search"
+msgid "now visible."
+msgstr "nyt näkyvissä."
+
+msgctxt "search"
+msgid "Apply Filters"
+msgstr "Käytä suodattimia"
+
+msgctxt "search"
+msgid "Clear all filters"
+msgstr "Tyhjennä kaikki suodattimet"
+
+msgctxt "search"
+msgid "Clear filters"
+msgstr "Tyhjennä suodattimet"
+
+msgctxt "search"
+msgid "Cleared @filter filter"
+msgstr "Tyhjennetty @filter -suodatin"
+
+msgctxt "search"
+msgid "Selected Filters"
+msgstr "Valitut suodattimet"
+
+msgctxt "search"
+msgid "The search phrase language was detected to be different from the page language. <a href=\"@url\">Search in @language</a>"
+msgstr "Hakulauseen kieli poikkeaa sivun ja hakutulosten kielestä. <a href=\"@url\">Hae kielellä @language</a>."
+
+msgctxt "search"
+msgid "Finnish"
+msgstr "suomi"
+
+msgctxt "search"
+msgid "Swedish"
+msgstr "ruotsi"
+
+msgctxt "search"
+msgid "English"
+msgstr "englanti"

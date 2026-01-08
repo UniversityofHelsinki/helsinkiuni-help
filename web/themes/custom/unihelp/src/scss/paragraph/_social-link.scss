@@ -1,0 +1,9 @@
+.paragraph--social-link {
+  align-items: center;
+  display: flex;
+  gap: var(--ds-spacing-xSmall);
+
+  .field--link {
+    color: var(--ds-textColor-white);
+  }
+}
